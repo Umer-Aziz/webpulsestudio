@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
+import { openCalendly } from "@/app/lib/calendly";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -140,10 +141,36 @@ export default function Contact() {
                 About Your Next Website
               </span>
             </h2>
-            <p className="mb-8 text-lg leading-relaxed text-white/65">
+            <p className="mb-6 text-lg leading-relaxed text-white/65">
               Tell us what you need and we&apos;ll reply with a clear, no-pressure proposal
               tailored to your business goals.
             </p>
+
+            {/* Primary CTA — Calendly */}
+            <motion.button
+              type="button"
+              onClick={openCalendly}
+              whileHover={{ scale: 1.03, boxShadow: "0 0 32px rgba(59,130,246,0.4)" }}
+              whileTap={{ scale: 0.97 }}
+              className="mb-2 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#3b82f6] hover:bg-[#2563eb] px-6 py-4 text-sm font-semibold text-white transition-colors duration-200 shadow-lg shadow-blue-500/25 cursor-pointer"
+            >
+              <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Book a Strategy Call — Pick a Time Now
+              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </motion.button>
+            <p className="mb-6 text-center text-xs text-white/30">Free. No commitment. Typically 20 minutes.</p>
+
+            {/* Divider */}
+            <div className="mb-6 flex items-center gap-3">
+              <div className="h-px flex-1 bg-white/10" />
+              <span className="text-white/30 text-xs font-medium">or leave a message below</span>
+              <div className="h-px flex-1 bg-white/10" />
+            </div>
 
             {/* Contact details */}
             <div className="flex flex-col gap-3.5">

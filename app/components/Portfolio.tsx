@@ -88,7 +88,7 @@ const categories: Category[] = [
 ];
 
 const proofMetrics = [
-  { value: "60+", label: "Websites Delivered" },
+  { value: "50+", label: "Websites Delivered" },
   { value: "162%", label: "Avg Enquiry Growth" },
   { value: "4.9/5", label: "Client Satisfaction" },
 ];

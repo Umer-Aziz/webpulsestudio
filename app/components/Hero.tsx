@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useInView, animate } from "framer-motion";
+import { openCalendly } from "@/app/lib/calendly";
 
 /* ─── Rotating phrases ───────────────────────────────────────── */
 const rotatingPhrases = [
@@ -458,17 +459,18 @@ export default function Hero() {
               transition={{ duration: 0.65, delay: 0.32 }}
               className="flex flex-col sm:flex-row gap-3 mb-7 sm:mb-10"
             >
-              <motion.a
-                href="#contact"
+              <motion.button
+                type="button"
+                onClick={openCalendly}
                 whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(59,130,246,0.4)" }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center gap-2 bg-[#3b82f6] hover:bg-[#2563eb] text-white px-7 py-3.5 rounded-full font-semibold text-sm transition-colors duration-200 shadow-lg shadow-blue-500/25"
+                className="inline-flex items-center justify-center gap-2 bg-[#3b82f6] hover:bg-[#2563eb] text-white px-7 py-3.5 rounded-full font-semibold text-sm transition-colors duration-200 shadow-lg shadow-blue-500/25 cursor-pointer"
               >
                 Book Strategy Call
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
-              </motion.a>
+              </motion.button>
               <motion.a
                 href="#portfolio"
                 whileHover={{ scale: 1.05 }}

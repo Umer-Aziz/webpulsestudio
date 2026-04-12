@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
+import { openCalendly } from "@/app/lib/calendly";
 
 /* ─── Nav link data ───────────────────────────────────────────── */
 const navLinks = [
@@ -162,15 +163,15 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden lg:block">
-            <motion.a
-              href={getHref("contact")}
-              onClick={(e) => handleAnchorClick(e, "contact")}
+            <motion.button
+              type="button"
+              onClick={openCalendly}
               className="inline-flex items-center gap-2 bg-[#3b82f6] hover:bg-[#2563eb] text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-colors duration-200 shadow-lg shadow-blue-500/20 cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
             >
               Book Strategy Call
-            </motion.a>
+            </motion.button>
           </div>
 
           {/* Mobile hamburger */}
@@ -224,16 +225,16 @@ export default function Navbar() {
                   {link.label}
                 </motion.a>
               ))}
-              <motion.a
-                href={getHref("contact")}
-                onClick={(e) => handleAnchorClick(e, "contact")}
+              <motion.button
+                type="button"
+                onClick={() => { setMobileOpen(false); openCalendly(); }}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="mt-4 bg-[#3b82f6] text-white px-5 py-3 rounded-full font-semibold text-center text-sm cursor-pointer"
+                className="mt-4 bg-[#3b82f6] text-white px-5 py-3 rounded-full font-semibold text-sm cursor-pointer"
               >
                 Book Strategy Call
-              </motion.a>
+              </motion.button>
             </div>
           </motion.div>
         )}

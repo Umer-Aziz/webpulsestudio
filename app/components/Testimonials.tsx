@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { openCalendly } from "@/app/lib/calendly";
 
 interface Testimonial {
   name: string;
@@ -187,17 +188,18 @@ export default function Testimonials() {
           <p className="text-[#475569] text-center sm:text-left">
             Join <span className="font-bold text-[#0f172a]">50+ Yorkshire businesses</span> already growing online with WebPulse Studio.
           </p>
-          <motion.a
-            href="#contact"
+          <motion.button
+            type="button"
+            onClick={openCalendly}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-5 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#1e293b]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-5 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#1e293b] cursor-pointer"
           >
             Book Strategy Call
             <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M7 17L17 7M17 7H8m9 0v9" />
             </svg>
-          </motion.a>
+          </motion.button>
         </motion.div>
       </div>
     </section>

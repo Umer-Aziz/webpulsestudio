@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { openCalendly } from "@/app/lib/calendly";
 
 interface Plan {
   name: string;
@@ -273,18 +274,19 @@ export default function Pricing() {
               </ul>
 
               {/* CTA */}
-              <motion.a
-                href="#contact"
+              <motion.button
+                type="button"
+                onClick={openCalendly}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                className={`relative z-10 block rounded-xl py-3.5 text-center text-sm font-semibold transition-colors duration-200 ${
+                className={`relative z-10 block w-full rounded-xl py-3.5 text-center text-sm font-semibold transition-colors duration-200 cursor-pointer ${
                   plan.popular
                     ? "bg-[#3b82f6] hover:bg-[#2563eb] text-white"
                     : "bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a]"
                 }`}
               >
                 {plan.cta}
-              </motion.a>
+              </motion.button>
 
               <p
                 className={`relative z-10 mt-3 text-center text-xs ${
@@ -342,14 +344,15 @@ export default function Pricing() {
               everything you need to stay ahead.
             </p>
           </div>
-          <motion.a
-            href="#contact"
+          <motion.button
+            type="button"
+            onClick={openCalendly}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
-            className="flex-shrink-0 bg-[#3b82f6] hover:bg-[#2563eb] text-white px-6 py-3 rounded-xl font-semibold text-sm transition-colors duration-200 whitespace-nowrap"
+            className="flex-shrink-0 bg-[#3b82f6] hover:bg-[#2563eb] text-white px-6 py-3 rounded-xl font-semibold text-sm transition-colors duration-200 whitespace-nowrap cursor-pointer"
           >
             Book Strategy Call
-          </motion.a>
+          </motion.button>
         </motion.div>
       </div>
     </section>

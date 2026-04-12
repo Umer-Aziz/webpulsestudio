@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { openCalendly } from "@/app/lib/calendly";
 
 interface ProcessStep {
   number: string;
@@ -210,17 +211,18 @@ export default function HowItWorks() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
-          <motion.a
-            href="#contact"
+          <motion.button
+            type="button"
+            onClick={openCalendly}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-8 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-[#1e293b]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-8 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-[#1e293b] cursor-pointer"
           >
             Book Strategy Call
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
-          </motion.a>
+          </motion.button>
         </motion.div>
       </div>
     </section>

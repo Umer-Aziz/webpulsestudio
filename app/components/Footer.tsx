@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { openCalendly } from "@/app/lib/calendly";
 
 const navLinks = [
   { href: "#services", label: "Services" },
@@ -159,14 +160,15 @@ export default function Footer() {
               </a>
               <p className="text-sm text-white/58">Leeds, Yorkshire, UK</p>
 
-              <motion.a
-                href="#contact"
+              <motion.button
+                type="button"
+                onClick={openCalendly}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#3b82f6] px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#2563eb]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#3b82f6] px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#2563eb] cursor-pointer"
               >
                 Book Strategy Call
-              </motion.a>
+              </motion.button>
             </div>
           </div>
         </div>

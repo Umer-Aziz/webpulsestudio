@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { openCalendly } from "@/app/lib/calendly";
 
 interface FaqItem {
   question: string;
@@ -102,17 +103,18 @@ export default function FAQ() {
               Everything clients usually ask before starting, explained simply so you can move forward with confidence.
             </p>
 
-            <motion.a
-              href="#contact"
+            <motion.button
+              type="button"
+              onClick={openCalendly}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#1e293b]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#1e293b] cursor-pointer"
             >
               Book Strategy Call
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M7 17L17 7M17 7H8m9 0v9" />
               </svg>
-            </motion.a>
+            </motion.button>
           </motion.div>
 
           <motion.div
