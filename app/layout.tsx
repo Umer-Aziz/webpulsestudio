@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import BackToTop from "@/app/components/BackToTop";
 import StructuredData from "@/app/components/StructuredData";
+import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
 
 const inter = Inter({
@@ -68,6 +69,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased overflow-x-hidden" suppressHydrationWarning>
+        <Analytics/>
         <StructuredData />
         {children}
         <BackToTop />
