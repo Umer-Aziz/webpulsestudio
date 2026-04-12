@@ -318,41 +318,107 @@ export default function Pricing() {
           ))}
         </motion.div>
 
-        {/* Care plan banner */}
+        {/* ── Care Plan — featured card ── */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.25 }}
-          className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#1e293b] bg-[#0b1220] p-7 md:flex-row md:items-center"
+          className="relative overflow-hidden rounded-3xl border border-[#1e3a5f] bg-[#060e1c]"
         >
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-8 h-8 rounded-lg bg-[#3b82f6]/20 flex items-center justify-center">
-                <svg className="w-4 h-4 text-[#60a5fa]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
+          {/* Atmosphere glows */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(ellipse 75% 65% at 0% 50%, rgba(59,130,246,0.18), transparent 58%), radial-gradient(ellipse 55% 55% at 100% 50%, rgba(6,182,212,0.12), transparent 58%)",
+            }}
+          />
+          {/* Top accent line */}
+          <div
+            className="absolute left-0 right-0 top-0 h-[2px]"
+            style={{
+              background: "linear-gradient(90deg, #3b82f6 0%, #06b6d4 50%, transparent 100%)",
+            }}
+          />
+
+          <div className="relative z-10 p-7 lg:p-10">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+
+              {/* ── Left: copy + features ── */}
+              <div className="flex-1">
+                {/* Status badges */}
+                <div className="mb-5 flex flex-wrap items-center gap-2">
+                  <span className="rounded-full border border-[#3b82f6]/30 bg-[#3b82f6]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#60a5fa]">
+                    Optional Add-On
+                  </span>
+                  <span className="rounded-full border border-[#22c55e]/25 bg-[#22c55e]/10 px-3 py-1 text-[11px] font-bold text-[#4ade80]">
+                    ✓ No lock-in · Cancel anytime
+                  </span>
+                </div>
+
+                <h3 className="mb-1 text-2xl font-black leading-tight text-white lg:text-3xl">
+                  Website Care Plan
+                </h3>
+                <p className="mb-4 text-xl font-bold text-[#60a5fa]">£149 / month</p>
+
+                <p className="mb-7 max-w-xl text-sm leading-relaxed text-white/60">
+                  Your website is your 24/7 sales asset — don&apos;t let it go stale or go down.
+                  We handle every maintenance task every month so you can focus on running your
+                  business, not managing hosting panels.
+                </p>
+
+                {/* Features grid — outcome-focused copy */}
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {[
+                    "Monthly security scans & hardening",
+                    "Daily automated cloud backups",
+                    "Performance monitoring & monthly report",
+                    "Plugin & software updates handled",
+                    "Priority support — fixes within 24 hrs",
+                    "Minor content edits included",
+                  ].map((item) => (
+                    <div key={item} className="flex items-center gap-2.5">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3b82f6]/18">
+                        <svg className="h-3 w-3 text-[#60a5fa]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                        </svg>
+                      </span>
+                      <span className="text-sm text-white/75">{item}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <h3 className="text-white font-bold text-lg">
-                Website Care Plan - <span className="text-[#60a5fa]">£149/month</span>
-              </h3>
+
+              {/* ── Right: price card + CTA ── */}
+              <div className="lg:w-60 shrink-0">
+                <div className="mb-4 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-center">
+                  <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/40">
+                    Monthly Fee
+                  </p>
+                  <p className="text-5xl font-black text-white">£149</p>
+                  <p className="mt-1 text-sm text-white/35">per month</p>
+                  <div className="my-4 h-px bg-white/10" />
+                  <p className="text-[11px] leading-relaxed text-white/45">
+                    Add to any package or start as a standalone service after launch.
+                  </p>
+                </div>
+
+                <motion.button
+                  type="button"
+                  onClick={openCalendly}
+                  whileHover={{ scale: 1.04, boxShadow: "0 0 28px rgba(59,130,246,0.4)" }}
+                  whileTap={{ scale: 0.97 }}
+                  className="mb-2 w-full cursor-pointer rounded-xl bg-[#3b82f6] px-6 py-3.5 text-center text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#2563eb]"
+                >
+                  Add Care Plan →
+                </motion.button>
+                <p className="text-center text-xs text-white/28">
+                  No commitment · Cancel any time
+                </p>
+              </div>
             </div>
-            <p className="text-white/65 text-sm max-w-2xl">
-              Keep your site in peak condition with monthly security scans, content updates,
-              performance reports, plugin updates, cloud backups and priority support —
-              everything you need to stay ahead.
-            </p>
           </div>
-          <motion.button
-            type="button"
-            onClick={openCalendly}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-            className="flex-shrink-0 bg-[#3b82f6] hover:bg-[#2563eb] text-white px-6 py-3 rounded-xl font-semibold text-sm transition-colors duration-200 whitespace-nowrap cursor-pointer"
-          >
-            Book Strategy Call
-          </motion.button>
         </motion.div>
       </div>
     </section>

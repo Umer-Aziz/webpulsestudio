@@ -1,5 +1,6 @@
 import Navbar from "@/app/components/Navbar";
 import Hero from "@/app/components/Hero";
+import TrustBar from "@/app/components/TrustBar";
 import Services from "@/app/components/Services";
 import HowItWorks from "@/app/components/HowItWorks";
 import Portfolio from "@/app/components/Portfolio";
@@ -16,6 +17,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <TrustBar />
         <Services />
         <HowItWorks />
         <Portfolio />

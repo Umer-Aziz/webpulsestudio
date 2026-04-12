@@ -64,6 +64,7 @@ export default function RootLayout({
     <html lang="en-GB" className={`${inter.variable} scroll-smooth`}>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
         <link
           rel="stylesheet"
           href="https://assets.calendly.com/assets/external/widget.css"

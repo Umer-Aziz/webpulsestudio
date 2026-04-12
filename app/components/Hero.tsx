@@ -374,7 +374,7 @@ export default function Hero() {
         style={{ background: "linear-gradient(to bottom, transparent, #0a0a0a)" }}
       />
 
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28 pb-8 sm:pb-12 lg:pb-16">
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 lg:pt-32 pb-20 sm:pb-24 lg:pb-28">
         <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-6 lg:gap-8 xl:gap-14 items-center">
 
           {/* ── LEFT: Text content ── */}
