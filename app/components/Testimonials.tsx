@@ -1,206 +1,171 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { openCalendly } from "@/app/lib/calendly";
 
-interface Testimonial {
-  name: string;
-  role: string;
-  company: string;
-  location: string;
-  quote: string;
-  rating: number;
-  initials: string;
-  avatarColor: string;
-  outcome: string;
-}
-
-const testimonials = [
+const benefits = [
   {
-    name: "Sarah Thompson",
-    role: "Director",
-    company: "Fresh Start Physio",
-    location: "Leeds",
-    quote:
-      "Webpulse Studio completely transformed our online presence. Within six weeks of launch we'd tripled our enquiry volume and our Google rating climbed to 4.9 stars. The process was so easy — they just got on with it.",
-    rating: 5,
-    initials: "ST",
-    avatarColor: "#3b82f6",
-    outcome: "Result: 3x enquiry growth in six weeks",
+    title: "20% Off",
+    description: "Any package, founding clients only",
+    iconGradient: "from-[#1d4ed8] to-[#3b82f6]",
+    glowColor: "rgba(59,130,246,0.2)",
+    borderHover: "rgba(59,130,246,0.35)",
+    icon: (
+      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M13 10l-2 5-2-5m2-7l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+      </svg>
+    ),
   },
   {
-    name: "Mike Henderson",
-    role: "Owner",
-    company: "Henderson's Plumbing",
-    location: "Bradford",
-    quote:
-      "I was spending a fortune on leaflets and getting nowt for it. Since Webpulse built my site I'm on page one of Google for 'emergency plumber Bradford' and my phone hasn't stopped. Best money I've ever spent on the business.",
-    rating: 5,
-    initials: "MH",
-    avatarColor: "#06b6d4",
-    outcome: "Result: Consistent page-one rankings for local searches",
+    title: "Priority Build",
+    description: "Jump to the front of the queue",
+    iconGradient: "from-[#0891b2] to-[#06b6d4]",
+    glowColor: "rgba(6,182,212,0.2)",
+    borderHover: "rgba(6,182,212,0.35)",
+    icon: (
+      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+    ),
   },
   {
-    name: "Emma Clarke",
-    role: "Head Chef & Co-owner",
-    company: "The Rustic Fork",
-    location: "Harrogate",
-    quote:
-      "We opened The Rustic Fork during a tough time for hospitality. Webpulse gave us a site that felt genuinely premium — our online bookings went up 89% and we were featured in the local press. Couldn't recommend them more highly.",
-    rating: 5,
-    initials: "EC",
-    avatarColor: "#f97316",
-    outcome: "Result: 89% increase in online bookings",
+    title: "Shape Our Story",
+    description: "Your review helps us grow",
+    iconGradient: "from-[#6366f1] to-[#8b5cf6]",
+    glowColor: "rgba(99,102,241,0.2)",
+    borderHover: "rgba(99,102,241,0.35)",
+    icon: (
+      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+      </svg>
+    ),
   },
-] satisfies Testimonial[];
-
-function Stars({ count }: { count: number }) {
-  return (
-    <div className="flex gap-0.5">
-      {Array.from({ length: count }).map((_, i) => (
-        <svg key={i} className="w-4 h-4 text-[#f59e0b]" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-        </svg>
-      ))}
-    </div>
-  );
-}
+];
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="relative overflow-hidden bg-[#f5f9ff] py-24 lg:py-32">
+    <section id="testimonials" className="relative overflow-hidden bg-[#060d1a] py-24 lg:py-32">
+
+      {/* Atmosphere */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 76% 56% at 0% -16%, rgba(59,130,246,0.12), transparent 62%), radial-gradient(ellipse 48% 42% at 100% 8%, rgba(6,182,212,0.08), transparent 60%)",
+            "radial-gradient(ellipse 85% 60% at 15% -12%, rgba(59,130,246,0.24), transparent 60%), radial-gradient(ellipse 60% 52% at 88% 8%, rgba(6,182,212,0.15), transparent 58%), radial-gradient(ellipse 55% 45% at 50% 108%, rgba(99,102,241,0.18), transparent 62%)",
         }}
       />
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.18]"
+        className="pointer-events-none absolute inset-0 opacity-[0.14]"
         style={{
           backgroundImage:
-            "repeating-linear-gradient(140deg, rgba(15,23,42,0.02) 0 1px, transparent 1px 20px)",
+            "repeating-linear-gradient(140deg, rgba(148,163,184,0.04) 0 1px, transparent 1px 22px), repeating-linear-gradient(40deg, rgba(148,163,184,0.04) 0 1px, transparent 1px 26px)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.055]"
+        style={{
+          backgroundImage: "radial-gradient(rgba(255,255,255,0.45) 0.75px, transparent 0.75px)",
+          backgroundSize: "3px 3px",
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
         <motion.div
-          className="text-center mb-14"
+          className="text-center mb-16"
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
         >
-          <span className="mb-4 inline-flex rounded-full border border-[#bfdbfe] bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563eb] shadow-sm">
-            Client Stories
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#3b82f6]/40 bg-[#3b82f6]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#93c5fd]">
+            <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#60a5fa]" />
+            Limited Availability
           </span>
-          <h2 className="mb-5 text-3xl sm:text-4xl lg:text-5xl font-black text-[#020617] leading-tight">
-            Trusted by Yorkshire
-            <span className="block bg-gradient-to-r from-[#2563eb] via-[#0891b2] to-[#6366f1] bg-clip-text text-transparent">
-              Business Owners
+          <h2 className="mb-5 text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+            Become a{" "}
+            <span className="bg-gradient-to-r from-[#60a5fa] via-[#38bdf8] to-[#a5b4fc] bg-clip-text text-transparent">
+              Founding Client
             </span>
           </h2>
-          <p className="text-[#475569] text-lg max-w-2xl mx-auto">
-            Honest feedback from clients who wanted a better website and a clearer route to consistent enquiries.
+          <p className="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">
+            We're accepting a small number of founding clients who get premium quality at a reduced rate — in exchange for an honest review after launch.
           </p>
         </motion.div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {testimonials.map((t, i) => (
+        {/* Benefit cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 mb-14">
+          {benefits.map((benefit, i) => (
             <motion.div
-              key={t.name}
+              key={benefit.title}
               initial={{ opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.55, delay: i * 0.1 }}
-              whileHover={{ y: -5 }}
-              className={`group relative overflow-hidden rounded-2xl border border-[#dbe5f5] bg-white p-6 lg:p-7 transition-shadow duration-300 hover:shadow-[0_24px_55px_-36px_rgba(15,23,42,0.45)] ${
-                i === 0 ? "md:col-span-2" : ""
-              }`}
+              transition={{ duration: 0.55, delay: i * 0.12 }}
+              whileHover={{ y: -6 }}
+              className="group relative overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.05] p-7 lg:p-8 backdrop-blur-md transition-all duration-300 hover:border-white/[0.16] hover:bg-white/[0.08]"
             >
+              {/* Top accent line */}
               <div
-                className="absolute left-0 right-0 top-0 h-[2px]"
+                className="absolute left-0 right-0 top-0 h-[1px] rounded-t-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-300"
                 style={{
-                  background: `linear-gradient(90deg, ${t.avatarColor}, transparent 75%)`,
+                  background: `linear-gradient(90deg, transparent 0%, ${benefit.borderHover} 50%, transparent 100%)`,
                 }}
               />
 
-              <div className="flex items-center justify-between mb-5">
-                <Stars count={t.rating} />
-                <span
-                  className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em]"
-                  style={{
-                    color: t.avatarColor,
-                    background: `${t.avatarColor}14`,
-                    border: `1px solid ${t.avatarColor}35`,
-                  }}
-                >
-                  {t.company}
-                </span>
-              </div>
-
-              <p className={`text-[#334155] leading-relaxed flex-1 mb-5 ${i === 0 ? "text-base" : "text-sm"}`}>
-                &ldquo;{t.quote}&rdquo;
-              </p>
-
+              {/* Hover glow */}
               <div
-                className="mb-5 rounded-xl border px-3 py-2 text-xs font-semibold"
+                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"
                 style={{
-                  color: t.avatarColor,
-                  background: `${t.avatarColor}12`,
-                  borderColor: `${t.avatarColor}30`,
+                  background: `radial-gradient(ellipse 70% 55% at 50% -5%, ${benefit.glowColor}, transparent 70%)`,
                 }}
-              >
-                {t.outcome}
-              </div>
+              />
 
-              {/* Author */}
-              <div className="flex items-center gap-3 pt-4 border-t border-[#eef2f8]">
+              <div className="relative z-10">
+                {/* Gradient icon */}
                 <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 text-white text-sm font-bold"
-                  style={{ background: t.avatarColor }}
+                  className={`mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${benefit.iconGradient} shadow-lg`}
                 >
-                  {t.initials}
+                  {benefit.icon}
                 </div>
-                <div>
-                  <div className="text-[#0f172a] font-semibold text-sm">{t.name}</div>
-                  <div className="text-[#64748b] text-xs">
-                    {t.role} · {t.company}, {t.location}
-                  </div>
-                </div>
+
+                <h3 className="mb-2.5 text-xl font-black text-white">{benefit.title}</h3>
+                <p className="text-white/55 text-sm leading-relaxed">{benefit.description}</p>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Trust strip */}
+        {/* CTA + urgency */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          className="flex flex-col items-center gap-5"
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-12 rounded-2xl border border-[#dbe7ff] bg-white px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm"
+          transition={{ duration: 0.55, delay: 0.4 }}
         >
-          <p className="text-[#475569] text-center sm:text-left">
-            Join <span className="font-bold text-[#0f172a]">50+ Yorkshire businesses</span> already growing online with WebPulse Studio.
-          </p>
-          <motion.button
-            type="button"
-            onClick={openCalendly}
-            whileHover={{ scale: 1.03 }}
+          <motion.a
+            href="#contact"
+            whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-5 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#1e293b] cursor-pointer"
+            className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#1d4ed8] via-[#2563eb] to-[#3b82f6] px-8 py-4 text-sm font-bold text-white shadow-[0_8px_32px_rgba(37,99,235,0.45)] transition-shadow duration-300 hover:shadow-[0_12px_44px_rgba(37,99,235,0.62)]"
           >
-            Book Strategy Call
-            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <span>Claim Founding Client Spot</span>
+            <svg className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M7 17L17 7M17 7H8m9 0v9" />
             </svg>
-          </motion.button>
+          </motion.a>
+
+          <div className="flex items-center gap-2.5">
+            <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#f97316]" />
+            <p className="text-sm text-white/50">
+              Only{" "}
+              <span className="font-bold text-[#fb923c]">3 founding client spots</span>{" "}
+              remaining
+            </p>
+          </div>
         </motion.div>
+
       </div>
     </section>
   );

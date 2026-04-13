@@ -54,10 +54,10 @@ const trustSignals: TrustSignal[] = [
 ];
 
 const proofStats = [
-  { value: "50+", label: "Projects launched" },
-  { value: "98%", label: "Client recommendation" },
-  { value: "5-star", label: "Average review score" },
-  { value: "2-4 weeks", label: "Typical delivery" },
+  { value: "2–4 Weeks", label: "Typical delivery" },
+  { value: "Direct", label: "No outsourcing, ever" },
+  { value: "Yorkshire", label: "Leeds-based studio" },
+  { value: "Founding", label: "First clients open now" },
 ];
 
 export default function About() {

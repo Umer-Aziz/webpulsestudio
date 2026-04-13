@@ -1,126 +1,68 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
-type Category = "All" | "Health & Wellness" | "Trades" | "Restaurants" | "Professional Services";
-
-interface Project {
-  id: number;
-  name: string;
-  category: Category;
-  tagline: string;
-  result1: string;
-  result2: string;
-  gradient: string;
-  accentColor: string;
-}
-
-const projects: Project[] = [
+const approachCards = [
   {
-    id: 1,
-    name: "Fresh Start Physio",
-    category: "Health & Wellness",
-    tagline: "Leeds physiotherapy clinic",
-    result1: "↑ 156% more enquiries",
-    result2: "★ 4.9 Google rating",
-    gradient: "linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%)",
-    accentColor: "#3b82f6",
+    title: "Strategy First",
+    description:
+      "We start every project by understanding your customers, competitors and goals before writing a single line of code",
+    iconGradient: "from-[#2563eb] to-[#3b82f6]",
+    shadowColor: "rgba(37,99,235,0.18)",
+    number: "01",
+    icon: (
+      <svg className="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+      </svg>
+    ),
   },
   {
-    id: 2,
-    name: "Henderson's Plumbing",
-    category: "Trades",
-    tagline: "Bradford emergency plumber",
-    result1: "↑ 3× more call volume",
-    result2: "Page 1 Google in 6 weeks",
-    gradient: "linear-gradient(135deg, #1a2f1a 0%, #0d1a0d 100%)",
-    accentColor: "#22c55e",
+    title: "Design That Converts",
+    description:
+      "Every layout decision is made with one goal: turning visitors into enquiries",
+    iconGradient: "from-[#0891b2] to-[#06b6d4]",
+    shadowColor: "rgba(8,145,178,0.18)",
+    number: "02",
+    icon: (
+      <svg className="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+      </svg>
+    ),
   },
   {
-    id: 3,
-    name: "The Rustic Fork",
-    category: "Restaurants",
-    tagline: "Harrogate farm-to-table bistro",
-    result1: "↑ 89% online bookings",
-    result2: "Featured in Harrogate Advertiser",
-    gradient: "linear-gradient(135deg, #2d1a0e 0%, #1a0e06 100%)",
-    accentColor: "#f97316",
-  },
-  {
-    id: 4,
-    name: "Leeds Law Partners",
-    category: "Professional Services",
-    tagline: "City-centre solicitors",
-    result1: "↑ 2× lead generation",
-    result2: "↓ 40% bounce rate",
-    gradient: "linear-gradient(135deg, #1e1a3f 0%, #110e26 100%)",
-    accentColor: "#8b5cf6",
-  },
-  {
-    id: 5,
-    name: "Serenity Yoga Studio",
-    category: "Health & Wellness",
-    tagline: "Sheffield wellness centre",
-    result1: "Fully booked in 2 months",
-    result2: "↑ 210% social referrals",
-    gradient: "linear-gradient(135deg, #2d1f3d 0%, #1a1225 100%)",
-    accentColor: "#ec4899",
-  },
-  {
-    id: 6,
-    name: "Harrogate Builders",
-    category: "Trades",
-    tagline: "Premium residential builders",
-    result1: "↑ 4× quote requests",
-    result2: "Top 3 for 'builders Harrogate'",
-    gradient: "linear-gradient(135deg, #1f2d1a 0%, #111a0d 100%)",
-    accentColor: "#06b6d4",
+    title: "Built to Grow",
+    description:
+      "We build on solid technical foundations so your site performs faster and ranks better from day one",
+    iconGradient: "from-[#6366f1] to-[#8b5cf6]",
+    shadowColor: "rgba(99,102,241,0.18)",
+    number: "03",
+    icon: (
+      <svg className="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+      </svg>
+    ),
   },
 ];
 
-const categories: Category[] = [
-  "All",
-  "Health & Wellness",
-  "Trades",
-  "Restaurants",
-  "Professional Services",
-];
-
-const proofMetrics = [
-  { value: "50+", label: "Websites Delivered" },
-  { value: "162%", label: "Avg Enquiry Growth" },
-  { value: "4.9/5", label: "Client Satisfaction" },
-];
+const categories = ["All", "Health & Wellness", "Trades", "Restaurants", "Professional Services"];
 
 export default function Portfolio() {
-  const [active, setActive] = useState<Category>("All");
-
-  const filtered =
-    active === "All" ? projects : projects.filter((p) => p.category === active);
-
   return (
-    <section id="portfolio" className="relative overflow-hidden bg-[#090f18] py-24 lg:py-32">
-      {/* Atmosphere */}
+    <section id="portfolio" className="relative overflow-hidden bg-[#f5f9ff] py-24 lg:py-32">
+
+      {/* Background decoration */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 85% 55% at 5% -10%, rgba(59,130,246,0.2), transparent 62%), radial-gradient(ellipse 65% 50% at 98% 8%, rgba(6,182,212,0.16), transparent 60%), radial-gradient(ellipse 55% 45% at 50% 110%, rgba(99,102,241,0.14), transparent 64%)",
+            "radial-gradient(ellipse 76% 52% at 0% -18%, rgba(59,130,246,0.1), transparent 62%), radial-gradient(ellipse 52% 42% at 100% 6%, rgba(6,182,212,0.07), transparent 60%)",
         }}
       />
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.2]"
+        className="pointer-events-none absolute inset-0 opacity-[0.16]"
         style={{
           backgroundImage:
-            "repeating-linear-gradient(140deg, rgba(148,163,184,0.04) 0 1px, transparent 1px 18px), repeating-linear-gradient(40deg, rgba(148,163,184,0.04) 0 1px, transparent 1px 22px)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.38) 0.8px, transparent 0.8px)",
-          backgroundSize: "3px 3px",
+            "repeating-linear-gradient(140deg, rgba(15,23,42,0.025) 0 1px, transparent 1px 24px)",
         }}
       />
 
@@ -128,186 +70,142 @@ export default function Portfolio() {
 
         {/* Header */}
         <motion.div
-          className="mb-12 text-center lg:mb-14"
+          className="text-center mb-14"
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
         >
-          <span className="mb-4 inline-flex items-center rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7dd3fc]">
+          <span className="mb-4 inline-flex rounded-full border border-[#bfdbfe] bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563eb] shadow-sm">
             Our Work
           </span>
-          <h2 className="mb-5 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
-            Recent Work Built To
-            <span className="block bg-gradient-to-r from-[#93c5fd] via-[#67e8f9] to-[#a5b4fc] bg-clip-text text-transparent">
-              Look Premium and Perform
+          <h2 className="mb-5 text-3xl sm:text-4xl lg:text-5xl font-black text-[#020617] leading-tight">
+            Recent Work
+            <span className="block bg-gradient-to-r from-[#2563eb] via-[#0891b2] to-[#6366f1] bg-clip-text text-transparent">
+              Built to Perform
             </span>
           </h2>
-          <p className="mx-auto max-w-2xl text-lg text-white/65">
-            Real websites for Yorkshire businesses, combining brand-level design with
-            measurable growth in enquiries, bookings and qualified leads.
+          <p className="text-[#475569] text-lg max-w-2xl mx-auto">
+            Here&apos;s how we think about building websites that actually grow businesses
           </p>
-
-          <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {proofMetrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-2xl border border-white/12 bg-white/[0.045] px-4 py-3 text-center backdrop-blur-sm"
-              >
-                <p className="text-xl font-black text-white">{metric.value}</p>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
-                  {metric.label}
-                </p>
-              </div>
-            ))}
-          </div>
         </motion.div>
 
-        {/* Filter tabs */}
+        {/* Filter tabs — Coming Soon */}
         <motion.div
-          className="mb-12 flex justify-center"
+          className="mb-12 flex flex-col items-center gap-3"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#0b1220]/70 p-2 shadow-[0_18px_45px_-30px_rgba(2,6,23,1)] backdrop-blur-sm">
-            {categories.map((cat) => (
-              <button
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#94a3b8] shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#3b82f6]" />
+            Portfolio filtering coming soon
+          </span>
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-[#e2e8f0] bg-white p-2 shadow-sm">
+            {categories.map((cat, i) => (
+              <div
                 key={cat}
-                onClick={() => setActive(cat)}
-                className={`cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200 ${
-                  active === cat
-                    ? "bg-[#2563eb] text-white shadow-lg shadow-blue-500/30"
-                    : "border border-transparent text-white/60 hover:border-white/10 hover:bg-white/[0.05] hover:text-white"
+                className={`relative flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold select-none ${
+                  i === 0
+                    ? "bg-[#2563eb] text-white shadow-sm"
+                    : "text-[#94a3b8] cursor-default"
                 }`}
               >
                 {cat}
-              </button>
+                {i !== 0 && (
+                  <span className="rounded-full bg-[#f1f5f9] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-[#94a3b8]">
+                    Soon
+                  </span>
+                )}
+              </div>
             ))}
           </div>
         </motion.div>
 
-        {/* Project grid */}
-        <motion.div
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-          layout
-        >
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project, i) => {
-              const isFeatured = active === "All" && i === 0;
-
-              return (
-                <motion.div
-                  key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.93 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.93 }}
-                transition={{ duration: 0.38 }}
-                whileHover={{ y: -8 }}
-                className={`group relative cursor-default overflow-hidden rounded-3xl border border-white/12 bg-white/[0.045] backdrop-blur-md ${
-                  isFeatured ? "lg:col-span-2" : ""
-                }`}
+        {/* Approach cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 mb-14">
+          {approachCards.map((card, i) => (
+            <motion.div
+              key={card.title}
+              initial={{ opacity: 0, y: 36 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.55, delay: i * 0.12 }}
+              whileHover={{ y: -7 }}
+              className="group relative overflow-hidden rounded-3xl bg-white border border-[#e2ecf8] shadow-[0_8px_40px_-12px_rgba(15,23,42,0.12)] transition-all duration-300 hover:shadow-[0_22px_60px_-14px_rgba(15,23,42,0.22)]"
+            >
+              {/* Gradient top panel */}
+              <div
+                className={`relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br ${card.iconGradient}`}
               >
+                {/* Grid texture */}
                 <div
-                  className="pointer-events-none absolute inset-0 opacity-[0.07]"
+                  className="absolute inset-0 opacity-[0.11]"
                   style={{
                     backgroundImage:
-                      "linear-gradient(0deg, rgba(255,255,255,0.9) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.9) 1px, transparent 1px)",
-                    backgroundSize: "28px 28px",
+                      "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
+                    backgroundSize: "26px 26px",
+                  }}
+                />
+                {/* Radial vignette */}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 80% 80% at 50% 50%, transparent 40%, rgba(0,0,0,0.28) 100%)",
                   }}
                 />
 
-                {/* Preview */}
-                <div
-                  className={`relative flex items-end p-5 ${isFeatured ? "h-56" : "h-48"}`}
-                  style={{ background: project.gradient }}
-                >
-                  {/* Gradient overlay */}
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(15,23,42,0.16) 0%, rgba(15,23,42,0.68) 100%)",
-                    }}
-                  />
+                {/* Number badge */}
+                <span className="absolute top-4 right-4 rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[11px] font-black tracking-widest text-white/75 backdrop-blur-sm">
+                  {card.number}
+                </span>
 
-                  {/* pseudo screenshot */}
-                  <div className="absolute left-5 right-5 top-5 rounded-xl border border-white/15 bg-black/20 p-3 backdrop-blur-sm">
-                    <div className="mb-2 flex items-center gap-1.5">
-                      <div className="h-2 w-2 rounded-full bg-white/30" />
-                      <div className="h-2 w-2 rounded-full bg-white/30" />
-                      <div className="h-2 w-2 rounded-full bg-white/30" />
-                      <div className="ml-2 h-2 w-24 rounded-full bg-white/20" />
-                    </div>
-                    <div className="mb-2 h-2.5 w-1/2 rounded bg-white/30" />
-                    <div className="mb-1.5 h-2 w-2/3 rounded bg-white/15" />
-                    <div className="h-2 w-1/2 rounded bg-white/10" />
-                  </div>
-
-                  {/* Browser mockup bar */}
-                  <div className="relative z-10 flex w-full items-end justify-between gap-3">
-                    <span className="rounded-full border border-white/20 bg-black/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/85">
-                      Case Study
-                    </span>
-                    <span
-                      className="rounded-full px-2.5 py-1 text-xs font-semibold"
-                      style={{
-                        background: `${project.accentColor}30`,
-                        color: "#ffffff",
-                        border: `1px solid ${project.accentColor}66`,
-                      }}
-                    >
-                      {project.category}
-                    </span>
-                  </div>
+                {/* Icon */}
+                <div className="relative z-10 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/20 bg-white/15 shadow-[0_8px_28px_rgba(0,0,0,0.22)] backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+                  {card.icon}
                 </div>
+              </div>
 
-                {/* Body */}
-                <div className="p-5 lg:p-6">
-                  <div className="mb-4 flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="mb-1 text-lg font-bold text-white lg:text-xl">{project.name}</h3>
-                      <p className="text-sm text-white/55">{project.tagline}</p>
-                    </div>
-                    <div
-                      className="mt-0.5 h-2.5 w-2.5 flex-shrink-0 rounded-full"
-                      style={{ background: project.accentColor }}
-                    />
-                  </div>
+              {/* Card body */}
+              <div className="p-7 lg:p-8">
+                <h3 className="mb-3 text-xl font-black text-[#0f172a]">{card.title}</h3>
+                <p className="text-[#475569] text-[0.94rem] leading-relaxed">{card.description}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
 
-                  <div className="mb-4 grid grid-cols-1 gap-2">
-                    {[project.result1, project.result2].map((r) => (
-                      <div
-                        key={r}
-                        className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2.5"
-                      >
-                        <span className="text-sm font-semibold text-white/90">{r}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-white/10 pt-3">
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-white/45">
-                      Strategy + Design + Build
-                    </span>
-                    <span
-                      className="inline-flex items-center gap-1 text-xs font-semibold"
-                      style={{ color: project.accentColor }}
-                    >
-                      View approach
-                      <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M7 17L17 7M17 7H8m9 0v9" />
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-              );
-            })}
-          </AnimatePresence>
+        {/* Yorkshire banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, delay: 0.32 }}
+          className="flex flex-col items-center gap-5 rounded-3xl border border-[#bfdbfe] bg-gradient-to-r from-[#eff6ff] via-white to-[#ecfeff] px-8 py-9 text-center shadow-[0_4px_28px_-6px_rgba(59,130,246,0.14)] sm:flex-row sm:text-left"
+        >
+          <div className="flex-1">
+            <p className="mb-1 text-lg font-bold text-[#0f172a]">
+              Currently onboarding our first Yorkshire clients
+            </p>
+            <p className="text-[#64748b] text-sm">
+              Want to be featured here?
+            </p>
+          </div>
+          <motion.a
+            href="#contact"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className="flex-shrink-0 inline-flex items-center gap-2 rounded-full bg-[#2563eb] px-6 py-3 text-sm font-bold text-white shadow-[0_6px_22px_rgba(37,99,235,0.35)] transition-colors duration-200 hover:bg-[#1d4ed8]"
+          >
+            Start Your Project
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M7 17L17 7M17 7H8m9 0v9" />
+            </svg>
+          </motion.a>
         </motion.div>
+
       </div>
     </section>
   );
