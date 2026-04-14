@@ -106,6 +106,8 @@ export default function Footer() {
                 <motion.a
                   key={s.label}
                   href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={s.label}
                   whileHover={{ scale: 1.06, y: -1 }}
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 bg-white/[0.05] text-white/55 transition-colors duration-200 hover:border-[#60a5fa]/50 hover:bg-[#3b82f6]/16 hover:text-[#dbeafe]"
