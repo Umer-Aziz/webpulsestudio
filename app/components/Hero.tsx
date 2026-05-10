@@ -128,217 +128,319 @@ function FloatingBadge({
   );
 }
 
-/* ─── Browser / website mockup ──────────────────────────────── */
-function BrowserMockup() {
+/* ─── Score ring (SVG arc) ───────────────────────────────────── */
+function ScoreRing({ score, size = 96 }: { score: number; size?: number }) {
+  const r = size * 0.4;
+  const circ = 2 * Math.PI * r;
+  const circleRef = useRef<SVGCircleElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(wrapRef, { once: true });
+
+  useEffect(() => {
+    if (!isInView || !circleRef.current) return;
+    const target = circ - (score / 100) * circ;
+    if (circleRef.current) circleRef.current.style.strokeDashoffset = String(circ);
+    const ctrl = animate(circ, target, {
+      duration: 1.6,
+      delay: 0.9,
+      ease: "easeOut",
+      onUpdate(v) {
+        if (circleRef.current) circleRef.current.style.strokeDashoffset = String(v);
+      },
+    });
+    return ctrl.stop;
+  }, [isInView, score, circ]);
+
+  return (
+    <div ref={wrapRef} className="relative shrink-0 flex items-center justify-center" style={{ width: size, height: size }}>
+      <svg
+        className="absolute inset-0 -rotate-90"
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+      >
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#06b6d4" />
+            <stop offset="100%" stopColor="#22c55e" />
+          </linearGradient>
+        </defs>
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="6" />
+        <circle
+          ref={circleRef}
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="url(#ringGrad)"
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeDasharray={circ}
+          strokeDashoffset={circ}
+        />
+      </svg>
+      <div className="text-center z-10">
+        <div className="text-white font-black leading-none" style={{ fontSize: size * 0.22 }}>
+          <Counter target={score} duration={1.6} />
+        </div>
+        <div className="text-white/30 font-bold tracking-widest mt-0.5" style={{ fontSize: size * 0.085 }}>
+          SCORE
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Animated metric bar ────────────────────────────────────── */
+function MetricBar({
+  label,
+  value,
+  color,
+  delay,
+}: {
+  label: string;
+  value: number;
+  color: string;
+  delay: number;
+}) {
+  const barRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(wrapRef, { once: true });
+
+  useEffect(() => {
+    if (!isInView || !barRef.current) return;
+    if (barRef.current) barRef.current.style.width = "0%";
+    const ctrl = animate(0, value, {
+      duration: 1.2,
+      delay,
+      ease: "easeOut",
+      onUpdate(v) {
+        if (barRef.current) barRef.current.style.width = `${v}%`;
+      },
+    });
+    return ctrl.stop;
+  }, [isInView, value, delay]);
+
+  return (
+    <div ref={wrapRef}>
+      <div className="flex justify-between items-center mb-1.5">
+        <span className="text-white/40 text-[10px] font-medium">{label}</span>
+        <span className="font-bold text-[10px]" style={{ color }}>
+          {value}/100
+        </span>
+      </div>
+      <div className="h-1 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.06)" }}>
+        <div
+          ref={barRef}
+          className="h-full rounded-full"
+          style={{ width: "0%", background: `linear-gradient(90deg, ${color}55, ${color})` }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/* ─── Traffic sparkline ──────────────────────────────────────── */
+function TrafficChart() {
+  const pts = [18, 28, 22, 38, 32, 46, 41, 55, 50, 63, 59, 80];
+  const W = 260;
+  const H = 46;
+  const lo = Math.min(...pts);
+  const hi = Math.max(...pts);
+  const norm = (v: number) => H - 6 - ((v - lo) / (hi - lo)) * (H - 14);
+  const lineD = pts
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${(i / (pts.length - 1)) * W} ${norm(p)}`)
+    .join(" ");
+  const areaD = `${lineD} L ${W} ${H} L 0 ${H} Z`;
+
+  return (
+    <div>
+      <div className="flex justify-between items-center mb-2">
+        <span className="text-white/30 text-[10px]">Organic traffic · 12 weeks</span>
+        <span className="text-emerald-400 text-[10px] font-semibold">+187%</span>
+      </div>
+      <svg
+        width="100%"
+        viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="none"
+        style={{ height: H, display: "block" }}
+      >
+        <defs>
+          <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="lineFill" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#06b6d4" />
+            <stop offset="100%" stopColor="#3b82f6" />
+          </linearGradient>
+        </defs>
+        <path d={areaD} fill="url(#areaFill)" />
+        <path d={lineD} fill="none" stroke="url(#lineFill)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={W} cy={norm(pts[pts.length - 1])} r="3" fill="#3b82f6" />
+        <circle cx={W} cy={norm(pts[pts.length - 1])} r="5.5" fill="#3b82f6" fillOpacity="0.18" />
+      </svg>
+    </div>
+  );
+}
+
+/* ─── Performance dashboard (hero mockup) ────────────────────── */
+function PerformanceDashboard() {
   return (
     <div className="relative">
-      {/* Glow behind the mockup */}
+      {/* Ambient glow behind card */}
       <div
-        className="absolute inset-[-5%] rounded-3xl blur-3xl pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(59,130,246,0.15), rgba(6,182,212,0.1))",
-        }}
+        className="absolute pointer-events-none"
+       
       />
 
-      {/* Browser frame */}
+      {/* Main card */}
       <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.55, ease: "easeOut" }}
-        className="relative rounded-2xl overflow-hidden shadow-2xl"
+        initial={{ opacity: 0, y: 44, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="relative overflow-hidden"
         style={{
-          border: "1px solid rgba(255,255,255,0.1)",
-          background: "#161b27",
+          borderRadius: 22,
+          background: "linear-gradient(150deg, rgba(28, 33, 43, 0.98) 0%, rgba(8,11,20,0.99) 100%)",
+          border: "1px solid rgba(255,255,255,0.08)",
         }}
       >
-        {/* Browser chrome */}
+        {/* Subtle dot grid */}
         <div
-          className="px-4 py-3 flex items-center gap-3 border-b"
-          style={{ background: "#1e2433", borderColor: "rgba(255,255,255,0.06)" }}
+          className="absolute inset-0 pointer-events-none opacity-[0.35]"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+          }}
+        />
+
+        {/* Top-right inner glow */}
+        <div
+          className="absolute top-0 right-0 pointer-events-none"
+          style={{
+            width: 220,
+            height: 220,
+            background: "radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%)",
+            transform: "translate(35%, -35%)",
+          }}
+        />
+
+        {/* ── Header ── */}
+        <div
+          className="relative flex items-center justify-between px-6 py-5"
+          style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}
         >
-          <div className="flex gap-1.5">
-            <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-            <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
-            <div className="w-3 h-3 rounded-full bg-[#28c840]" />
+          <div className="flex items-center gap-3">
+            <div
+              className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
+              style={{
+                background: "rgba(59,130,246,0.14)",
+                border: "1px solid rgba(59,130,246,0.22)",
+              }}
+            >
+              <svg className="w-4 h-4 text-[#3b82f6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+            <div>
+              <div className="text-white/90 text-sm font-semibold">Site Performance</div>
+              <div className="text-white/25 text-[11px] mt-0.5 font-mono tracking-tight">
+                webpulsestudio.co.uk
+              </div>
+            </div>
           </div>
           <div
-            className="flex-1 rounded-md px-3 py-1.5 flex items-center gap-2"
-            style={{ background: "#0d1117" }}
+            className="flex items-center gap-1.5 rounded-full px-2.5 py-1"
+            style={{
+              background: "rgba(34,197,94,0.08)",
+              border: "1px solid rgba(34,197,94,0.18)",
+            }}
           >
-            <svg className="w-3 h-3 shrink-0" fill="none" stroke="rgba(255,255,255,0.25)" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" strokeWidth={2} />
-              <path d="M12 8v4l3 3" strokeLinecap="round" strokeWidth={2} />
-            </svg>
-            <span className="text-white/30 text-xs">webpulsestudio.co.uk/preview</span>
+            <span className="relative flex w-1.5 h-1.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full w-1.5 h-1.5 bg-emerald-400" />
+            </span>
+            <span className="text-emerald-400 text-[10px] font-bold tracking-widest">LIVE</span>
           </div>
         </div>
 
-        {/* Website content */}
-        <div style={{ background: "#0d1117" }}>
-          {/* Mini navbar */}
-          <div
-            className="px-5 py-3 flex items-center justify-between border-b"
-            style={{ background: "rgba(10,10,10,0.8)", borderColor: "rgba(255,255,255,0.05)" }}
-          >
-            <div className="w-20 h-2.5 rounded-full" style={{ background: "rgba(59,130,246,0.55)" }} />
-            <div className="flex gap-3">
-              {[52, 44, 56].map((w, i) => (
-                <div key={i} className="h-2 rounded-full" style={{ width: w, background: "rgba(255,255,255,0.12)" }} />
-              ))}
-            </div>
-            <div className="w-[72px] h-6 rounded-full" style={{ background: "rgba(59,130,246,0.5)" }} />
+        {/* ── Score ring + Metric bars ── */}
+        <div className="relative flex items-center gap-6 px-6 py-6">
+          <ScoreRing score={96} size={114} />
+          <div className="flex-1 space-y-4">
+            <MetricBar label="Page Speed" value={96} color="#22c55e" delay={0.85} />
+            <MetricBar label="SEO Score" value={98} color="#3b82f6" delay={1.0} />
+            <MetricBar label="Mobile UX" value={100} color="#06b6d4" delay={1.15} />
           </div>
+        </div>
 
-          {/* Hero area */}
-          <div
-            className="px-5 pt-6 pb-5"
-            style={{ background: "linear-gradient(135deg, #0e1d38 0%, #0a0d1e 100%)" }}
-          >
-            <div className="w-[55%] h-4 rounded-md mb-2" style={{ background: "rgba(255,255,255,0.22)" }} />
-            <div className="w-[40%] h-4 rounded-md mb-1.5" style={{ background: "rgba(59,130,246,0.65)" }} />
-            <div className="w-[65%] h-2.5 rounded-md mb-1" style={{ background: "rgba(255,255,255,0.1)" }} />
-            <div className="w-[50%] h-2.5 rounded-md mb-5" style={{ background: "rgba(255,255,255,0.07)" }} />
-            <div className="flex gap-2">
-              <div className="h-7 w-[88px] rounded-full" style={{ background: "rgba(59,130,246,0.75)" }} />
-              <div className="h-7 w-[72px] rounded-full border" style={{ borderColor: "rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.04)" }} />
-            </div>
-          </div>
+        {/* ── Sparkline chart ── */}
+        <div className="relative px-6 pb-5">
+          <TrafficChart />
+        </div>
 
-          {/* Stats row */}
-          <div
-            className="px-5 py-3 flex justify-around border-y"
-            style={{ background: "rgba(255,255,255,0.015)", borderColor: "rgba(255,255,255,0.04)" }}
-          >
-            {[40, 36, 44].map((w, i) => (
-              <div key={i} className="flex flex-col items-center gap-1">
-                <div className="h-3 rounded" style={{ width: w, background: "rgba(255,255,255,0.22)" }} />
-                <div className="h-2 rounded w-12" style={{ background: "rgba(255,255,255,0.08)" }} />
+        {/* ── Stats row ── */}
+        <div
+          className="relative grid grid-cols-3 px-6 py-5"
+          style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
+        >
+          {[
+            { label: "Conversion", value: "4.2%", delta: "+1.8%" },
+            { label: "Load Time", value: "0.9s", delta: "2× faster" },
+            { label: "Leads / mo", value: "47", delta: "+23" },
+          ].map((s, i) => (
+            <div
+              key={s.label}
+              className={i > 0 ? "border-l pl-4" : ""}
+              style={{ borderColor: "rgba(255,255,255,0.05)" }}
+            >
+              <div className="text-white/30 text-[10px] font-semibold uppercase tracking-widest mb-1">
+                {s.label}
               </div>
+              <div className="text-white text-base font-black">{s.value}</div>
+              <div className="text-emerald-400 text-[10px] font-semibold">{s.delta}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* ── Social proof strip ── */}
+        <div
+          className="relative flex items-center gap-3 px-6 py-4"
+          style={{
+            borderTop: "1px solid rgba(255,255,255,0.05)",
+            background: "rgba(255,255,255,0.012)",
+          }}
+        >
+          <div className="flex">
+            {["#3b82f6", "#06b6d4", "#f97316", "#8b5cf6"].map((c, i) => (
+              <div
+                key={i}
+                className="w-6 h-6 rounded-full border-2 shrink-0"
+                style={{
+                  background: c,
+                  borderColor: "#090c14",
+                  marginLeft: i > 0 ? -6 : 0,
+                  zIndex: 4 - i,
+                  position: "relative",
+                }}
+              />
             ))}
           </div>
-
-          {/* Service cards */}
-          <div className="px-5 py-4">
-            <div className="w-24 h-2.5 rounded mb-3" style={{ background: "rgba(255,255,255,0.15)" }} />
-            <div className="grid grid-cols-3 gap-2">
-              {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className="rounded-xl p-2.5 border"
-                  style={{
-                    background: "rgba(255,255,255,0.02)",
-                    borderColor: "rgba(255,255,255,0.06)",
-                  }}
-                >
-                  <div
-                    className="w-6 h-6 rounded-lg mb-2"
-                    style={{ background: i % 2 === 0 ? "rgba(59,130,246,0.3)" : "rgba(6,182,212,0.3)" }}
-                  />
-                  <div className="w-full h-2 rounded mb-1" style={{ background: "rgba(255,255,255,0.15)" }} />
-                  <div className="w-2/3 h-1.5 rounded" style={{ background: "rgba(255,255,255,0.07)" }} />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Testimonial strip */}
-          <div
-            className="px-5 py-3 flex items-center gap-3 border-t"
-            style={{ background: "rgba(10,10,10,0.5)", borderColor: "rgba(255,255,255,0.04)" }}
-          >
-            <div className="flex">
-              {["#3b82f6", "#06b6d4", "#f97316"].map((c, i) => (
-                <div
-                  key={i}
-                  className="w-6 h-6 rounded-full border-2"
-                  style={{
-                    background: c,
-                    borderColor: "#0d1117",
-                    marginLeft: i > 0 ? -6 : 0,
-                    zIndex: 3 - i,
-                    position: "relative",
-                  }}
-                />
-              ))}
-            </div>
-            <div className="flex-1">
-              <div className="h-2 w-28 rounded mb-1" style={{ background: "rgba(255,255,255,0.15)" }} />
-              <div className="h-1.5 w-20 rounded" style={{ background: "rgba(255,255,255,0.07)" }} />
-            </div>
-            <div className="flex gap-0.5">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <svg key={i} className="w-2.5 h-2.5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-              ))}
-            </div>
+          <span className="text-white/28 text-xs flex-1">
+            <span className="text-white/55 font-semibold">24 happy clients</span> across the UK
+          </span>
+          <div className="flex items-center gap-0.5">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <svg key={i} className="w-3 h-3 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+            ))}
           </div>
         </div>
       </motion.div>
 
-      {/* ─── Floating badge: Google Rating ─── */}
-      <FloatingBadge
-        className="-top-5 -right-3 xl:-right-8"
-        entryDelay={1.1}
-        floatDuration={3.5}
-        floatAmount={-9}
-      >
-        <div className="flex items-center gap-2.5 px-3.5 py-2.5">
-          <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style={{ background: "rgba(59,130,246,0.2)" }}>
-            <svg className="w-4 h-4 text-[#3b82f6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </div>
-          <div>
-            <div className="text-white text-xs font-bold">Leeds Based</div>
-            <div className="text-white/40 text-[10px] mt-0.5">Leeds, Yorkshire, UK</div>
-          </div>
-        </div>
-      </FloatingBadge>
-
-      {/* ─── Floating badge: Enquiries ─── */}
-      <FloatingBadge
-        className="-bottom-5 -left-3 xl:-left-8"
-        entryDelay={1.4}
-        floatDuration={4.2}
-        floatAmount={10}
-        floatDelay={0.7}
-      >
-        <div className="flex items-center gap-2.5 px-3.5 py-2.5">
-          <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style={{ background: "rgba(139,92,246,0.2)" }}>
-            <svg className="w-4 h-4 text-[#8b5cf6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          </div>
-          <div>
-            <div className="text-white text-xs font-bold">Fixed Pricing</div>
-            <div className="text-white/40 text-[10px] mt-0.5">No surprises, no hidden fees</div>
-          </div>
-        </div>
-      </FloatingBadge>
-
-      {/* ─── Floating badge: Live fast ─── */}
-      <FloatingBadge
-        className="top-[36%] -right-3 xl:-right-10"
-        entryDelay={1.7}
-        floatDuration={3.8}
-        floatAmount={-12}
-        floatDelay={1.2}
-      >
-        <div className="flex items-center gap-2.5 px-3.5 py-2.5">
-          <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style={{ background: "rgba(59,130,246,0.2)" }}>
-            <svg className="w-4 h-4 text-[#3b82f6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <div>
-            <div className="text-white text-xs font-bold">UK Registered</div>
-            <div className="text-white/40 text-[10px] mt-0.5">Aurapulse Ltd, England &amp; Wales</div>
-          </div>
-        </div>
-      </FloatingBadge>
     </div>
   );
 }
@@ -376,7 +478,7 @@ export default function Hero() {
       />
 
       <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 lg:pt-32 pb-20 sm:pb-24 lg:pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-6 lg:gap-8 xl:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[50fr_50fr] gap-6 lg:gap-8 xl:gap-10 items-center">
 
           {/* ── LEFT: Text content ── */}
           <div>
@@ -409,11 +511,6 @@ export default function Hero() {
             >
               We Build Websites
               <br />
-              {/* Rotating gradient phrase */}
-              {/*
-                Mobile (block): full-width container, spacer hidden → no overflow.
-                Desktop (sm:inline-flex): spacer holds width to avoid layout shift.
-              */}
               <span
                 className="block sm:inline-flex relative overflow-hidden"
                 style={{ height: "1.2em" }}
@@ -566,24 +663,25 @@ export default function Hero() {
                 ))}
               </div>
               <p className="text-white/40 text-xs">
-                Be one of the first — <span className="text-white/70 font-semibold">founding client spots</span> are open now
+                Be one of the first —{" "}
+                <span className="text-white/70 font-semibold">founding client spots</span> are open now
               </p>
             </motion.div>
           </div>
 
-          {/* ── RIGHT: Browser mockup — two-column desktop ── */}
+          {/* ── RIGHT: Performance dashboard — desktop ── */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.4 }}
-            className="hidden lg:block relative px-6 xl:px-10 py-6 xl:py-8"
+            className="hidden lg:block relative px-2 xl:px-4 py-6 xl:py-8"
             style={{ overflowX: "clip" }}
           >
-            <BrowserMockup />
+            <PerformanceDashboard />
           </motion.div>
         </div>
 
-        {/* ── Tablet mockup — shown only on md (768–1023px) ── */}
+        {/* ── Tablet: condensed performance card — md only ── */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -591,63 +689,79 @@ export default function Hero() {
           className="hidden md:block lg:hidden mt-10 max-w-lg mx-auto relative"
           style={{ overflowX: "clip" }}
         >
-          {/* Condensed mockup without floating badges — just the frame */}
           <div className="relative">
             <div
-              className="absolute inset-[-5%] rounded-3xl blur-3xl pointer-events-none"
-              style={{ background: "linear-gradient(135deg, rgba(59,130,246,0.12), rgba(6,182,212,0.08))" }}
+              className="absolute pointer-events-none"
+              style={{
+                inset: "-8%",
+                borderRadius: 32,
+                background: "radial-gradient(ellipse at 60% 30%, rgba(59,130,246,0.16), rgba(6,182,212,0.08) 50%, transparent 70%)",
+                filter: "blur(16px)",
+              }}
             />
             <div
-              className="relative rounded-2xl overflow-hidden shadow-2xl"
-              style={{ border: "1px solid rgba(255,255,255,0.1)", background: "#161b27" }}
+              className="relative overflow-hidden"
+              style={{
+                borderRadius: 18,
+                background: "linear-gradient(150deg, rgba(18,24,38,0.98), rgba(8,11,20,0.99))",
+                border: "1px solid rgba(255,255,255,0.08)",
+                boxShadow: "0 30px 60px -15px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06)",
+              }}
             >
-              {/* Browser chrome */}
-              <div className="px-4 py-2.5 flex items-center gap-3 border-b" style={{ background: "#1e2433", borderColor: "rgba(255,255,255,0.06)" }}>
-                <div className="flex gap-1.5">
-                  {["#ff5f57","#febc2e","#28c840"].map((c) => <div key={c} className="w-2.5 h-2.5 rounded-full" style={{ background: c }} />)}
+              {/* Dot grid */}
+              <div
+                className="absolute inset-0 pointer-events-none opacity-30"
+                style={{
+                  backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px)",
+                  backgroundSize: "22px 22px",
+                }}
+              />
+
+              {/* Header */}
+              <div className="relative flex items-center justify-between px-4 py-3.5" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-lg flex items-center justify-center" style={{ background: "rgba(59,130,246,0.14)", border: "1px solid rgba(59,130,246,0.2)" }}>
+                    <svg className="w-3 h-3 text-[#3b82f6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                  </div>
+                  <span className="text-white/85 text-xs font-semibold">Site Performance</span>
                 </div>
-                <div className="flex-1 rounded-md px-3 py-1 text-xs text-white/30" style={{ background: "#0d1117" }}>
-                  webpulsestudio.co.uk/preview
+                <div className="flex items-center gap-1.5 rounded-full px-2 py-0.5" style={{ background: "rgba(34,197,94,0.08)", border: "1px solid rgba(34,197,94,0.16)" }}>
+                  <span className="relative flex w-1.5 h-1.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full w-1.5 h-1.5 bg-emerald-400" />
+                  </span>
+                  <span className="text-emerald-400 text-[9px] font-bold tracking-widest">LIVE</span>
                 </div>
               </div>
-              {/* Mini hero area */}
-              <div className="px-4 pt-4 pb-3" style={{ background: "linear-gradient(135deg,#0e1d38,#0a0d1e)" }}>
-                <div className="w-2/3 h-3 rounded mb-2" style={{ background: "rgba(255,255,255,0.2)" }} />
-                <div className="w-1/2 h-3 rounded mb-3" style={{ background: "rgba(59,130,246,0.6)" }} />
-                <div className="flex gap-2">
-                  <div className="h-6 w-20 rounded-full" style={{ background: "rgba(59,130,246,0.7)" }} />
-                  <div className="h-6 w-16 rounded-full border" style={{ borderColor: "rgba(255,255,255,0.15)" }} />
+
+              {/* Score + bars */}
+              <div className="relative flex items-center gap-4 px-4 py-4">
+                <ScoreRing score={96} size={80} />
+                <div className="flex-1 space-y-3">
+                  <MetricBar label="Page Speed" value={96} color="#22c55e" delay={0.85} />
+                  <MetricBar label="SEO Score" value={98} color="#3b82f6" delay={1.0} />
+                  <MetricBar label="Mobile UX" value={100} color="#06b6d4" delay={1.15} />
                 </div>
               </div>
-              {/* Mini cards row */}
-              <div className="px-4 py-3 grid grid-cols-3 gap-2">
-                {[0,1,2].map((i) => (
-                  <div key={i} className="rounded-lg p-2 border" style={{ background: "rgba(255,255,255,0.02)", borderColor: "rgba(255,255,255,0.06)" }}>
-                    <div className="w-5 h-5 rounded mb-1.5" style={{ background: i%2===0 ? "rgba(59,130,246,0.3)" : "rgba(6,182,212,0.3)" }} />
-                    <div className="w-full h-1.5 rounded mb-1" style={{ background: "rgba(255,255,255,0.15)" }} />
-                    <div className="w-2/3 h-1.5 rounded" style={{ background: "rgba(255,255,255,0.07)" }} />
+
+              {/* Mini stats */}
+              <div className="relative grid grid-cols-3 px-4 py-3" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+                {[
+                  { label: "Conversion", value: "4.2%", delta: "+1.8%" },
+                  { label: "Load Time", value: "0.9s", delta: "2× faster" },
+                  { label: "Leads/mo", value: "47", delta: "+23" },
+                ].map((s, i) => (
+                  <div key={s.label} className={i > 0 ? "border-l pl-3" : ""} style={{ borderColor: "rgba(255,255,255,0.05)" }}>
+                    <div className="text-white/30 text-[8px] font-semibold uppercase tracking-widest mb-0.5">{s.label}</div>
+                    <div className="text-white text-xs font-black">{s.value}</div>
+                    <div className="text-emerald-400 text-[8px] font-semibold">{s.delta}</div>
                   </div>
                 ))}
               </div>
             </div>
-            {/* Two mini floating badges on tablet */}
-            <div className="absolute -top-4 -right-2 glass-card rounded-xl px-3 py-2 shadow-xl text-xs">
-              <div className="flex items-center gap-2">
-                <svg className="w-3 h-3 text-[#3b82f6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span className="text-white font-semibold">Leeds Based</span>
-              </div>
-            </div>
-            <div className="absolute -bottom-4 -left-2 glass-card rounded-xl px-3 py-2 shadow-xl text-xs">
-              <div className="flex items-center gap-1.5">
-                <svg className="w-3 h-3 text-[#06b6d4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-                <span className="text-white font-semibold">2–4 Week Build</span>
-              </div>
-            </div>
+
           </div>
         </motion.div>
       </div>

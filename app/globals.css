@@ -11,6 +11,16 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+@media (min-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+}
+
 body {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   background: #0a0a0a;

@@ -110,16 +110,24 @@ export default function Navbar() {
     e: React.MouseEvent<HTMLAnchorElement>,
     hash: string
   ) => {
-    setMobileOpen(false);
-    if (!isHome) return; // let the browser navigate to /#hash
-
     e.preventDefault();
-    const el = document.getElementById(hash);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      // Update URL without reload
-      history.pushState(null, "", `#${hash}`);
+    setMobileOpen(false);
+
+    if (!isHome) {
+      window.location.href = `/#${hash}`;
+      return;
     }
+
+    const scrollToSection = () => {
+      const el = document.getElementById(hash);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.pushState(null, "", `#${hash}`);
+    };
+
+    window.requestAnimationFrame(() => {
+      window.setTimeout(scrollToSection, 0);
+    });
   };
 
   /* Logo click — scroll to top on home, navigate to / on other pages */
