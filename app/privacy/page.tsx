@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const lastUpdated = "1 April 2025";
+const lastUpdated = "11 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -52,8 +52,7 @@ export default function PrivacyPage() {
 
             <PolicySection title="1. Who We Are">
               <p>
-                Webpulse Studio is a web design agency registered in England &amp; Wales, based in
-                Leeds, Yorkshire. Our registered address is available on request. For all data
+                Webpulse Studio is a trading name of Aurapulse Ltd, registered in England &amp; Wales (company number 16647513). Our registered office is 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ. For all data
                 enquiries, contact us at{" "}
                 <a href="mailto:hello@webpulsestudio.co.uk" className="text-[#3b82f6] hover:underline">
                   hello@webpulsestudio.co.uk
@@ -97,6 +96,7 @@ export default function PrivacyPage() {
               </ul>
             </PolicySection>
 
+            <p>When you request newsletter updates, we send your email address to Brevo to request confirmation. Marketing subscriptions require your consent and confirmation via email. You can withdraw consent using the unsubscribe link or by contacting us. We use short-lived rate-limit counters to prevent abuse.</p>
             <PolicySection title="4. Legal Basis for Processing (UK GDPR)">
               <p>We process your data under one of the following lawful bases:</p>
               <ul>
@@ -123,6 +123,8 @@ export default function PrivacyPage() {
               <ul>
                 <li><strong>Web3Forms</strong> — contact form submission handling.</li>
                 <li><strong>Google Analytics</strong> — aggregated website analytics (with consent).</li>
+                <li><strong>Brevo</strong> — newsletter email delivery, double opt-in confirmation, subscriber records and unsubscribe preferences.</li>
+                <li><strong>Upstash</strong> — hashed email and network identifiers used for short-lived newsletter abuse prevention.</li>
                 <li><strong>Vercel</strong> — website hosting infrastructure.</li>
                 <li><strong>Accounting software</strong> — invoicing and financial records.</li>
               </ul>
@@ -140,7 +142,8 @@ export default function PrivacyPage() {
                 <li>Enquiry data not resulting in a project: 12 months.</li>
                 <li>Client project data and communications: 6 years (legal requirement for contract records).</li>
                 <li>Financial records: 7 years (HMRC requirement).</li>
-                <li>Marketing consent records: until consent is withdrawn.</li>
+                <li>Newsletter data: while subscribed; limited consent and suppression records may be retained as necessary to demonstrate consent and respect opt-outs.</li>
+                <li>Newsletter rate-limit counters: one hour.</li>
               </ul>
             </PolicySection>
 
