@@ -13,12 +13,11 @@ export async function POST(request: Request) {
     if (!key || !Number.isSafeInteger(listId) || listId < 1 || !Number.isSafeInteger(templateId) || templateId < 1) return NextResponse.json({error:"Newsletter signup is temporarily unavailable."},{status:503});
     const response = await fetch("https://api.brevo.com/v3/contacts/doubleOptinConfirmation", {
       method:"POST", headers:{"api-key":key,"Content-Type":"application/json",accept:"application/json"},
-      body:JSON.stringify({email,includeListIds:[listId],templateId,redirectionUrl:"https://webpulsestudio.co.uk/#newsletter"}),
+      body:JSON.stringify({email,includeListIds:[listId],templateId,redirectionUrl:"https://www.webpulsestudio.co.uk/newsletter/confirmed"}),
       signal:AbortSignal.timeout(10000)
     });
     if (!response.ok) {
-      const detail = await response.text().catch(() => "");
-      console.error("Newsletter provider error", response.status, detail);
+      console.error("Newsletter provider status",response.status);
       return NextResponse.json({error:"Unable to request confirmation right now. Please try again later."},{status:502});
     }
     return NextResponse.json({ok:true});
