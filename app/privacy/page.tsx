@@ -121,10 +121,10 @@ export default function PrivacyPage() {
             <PolicySection title="6. Third-Party Services">
               <p>We use the following trusted third-party processors to operate our business:</p>
               <ul>
-                <li><strong>Web3Forms</strong> — contact form submission handling.</li>
+                
                 <li><strong>Google Analytics</strong> — aggregated website analytics (with consent).</li>
-                <li><strong>Brevo</strong> — newsletter email delivery, double opt-in confirmation, subscriber records and unsubscribe preferences.</li>
-                <li><strong>Upstash</strong> — hashed email and network identifiers used for short-lived newsletter abuse prevention.</li>
+                <li><strong>Brevo</strong> — project enquiry email delivery, newsletter email delivery, double opt-in confirmation, subscriber records and unsubscribe preferences.</li>
+                <li><strong>Upstash</strong> — hashed email and network identifiers used for short-lived form abuse prevention.</li>
                 <li><strong>Vercel</strong> — website hosting infrastructure.</li>
                 <li><strong>Accounting software</strong> — invoicing and financial records.</li>
               </ul>
@@ -143,7 +143,7 @@ export default function PrivacyPage() {
                 <li>Client project data and communications: 6 years (legal requirement for contract records).</li>
                 <li>Financial records: 7 years (HMRC requirement).</li>
                 <li>Newsletter data: while subscribed; limited consent and suppression records may be retained as necessary to demonstrate consent and respect opt-outs.</li>
-                <li>Newsletter rate-limit counters: one hour.</li>
+                <li>Form rate-limit counters: one hour.</li>
               </ul>
             </PolicySection>
 
