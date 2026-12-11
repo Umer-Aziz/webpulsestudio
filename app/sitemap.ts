@@ -1,9 +1,11 @@
+import { seoPages } from "./lib/seoPages";
 import { MetadataRoute } from "next";
 
 const BASE_URL = "https://webpulsestudio.co.uk";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    ...seoPages.map(({slug}) => ({url: `${BASE_URL}/${slug}`, changeFrequency: "monthly" as const, priority: 0.7})),
     {
       url: BASE_URL,
       lastModified: new Date(),

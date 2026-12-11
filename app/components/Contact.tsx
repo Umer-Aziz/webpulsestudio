@@ -22,6 +22,12 @@ const planOptions = [
   { value: "Starter", label: "Starter", price: "£499", color: "#64748b" },
   { value: "Business", label: "Business", price: "£999", color: "#3b82f6" },
   { value: "Pro", label: "Pro", price: "£1,999", color: "#06b6d4" },
+  { value: "Agentic AI", label: "Agentic AI", price: "Custom quote", color: "#a78bfa" },
+  { value: "AI Chatbot", label: "AI Chatbot", price: "Custom quote", color: "#a78bfa" },
+  { value: "RAG Assistant", label: "RAG Assistant", price: "Custom quote", color: "#a78bfa" },
+  { value: "Workflow Automation", label: "Workflow Automation", price: "Custom quote", color: "#a78bfa" },
+  { value: "Business Automation", label: "Business Automation", price: "Custom quote", color: "#a78bfa" },
+  { value: "AI Integrations", label: "AI Integrations", price: "Custom quote", color: "#a78bfa" },
   { value: "Not sure", label: "Not sure", price: "Advise me", color: "#8b5cf6" },
 ] as const;
 
@@ -61,6 +67,9 @@ const contactDetails = [
 ];
 
 export default function Contact() {
+  const [step,setStep]=useState(0);
+  const [service,setService]=useState("Website design");
+  const [budget,setBudget]=useState("Not sure yet");
   const [formState, setFormState] = useState<FormState>("idle");
   const [fields, setFields] = useState({
     name: "",
@@ -90,6 +99,7 @@ export default function Contact() {
           subject: `New enquiry from ${fields.name} — ${fields.businessType}`,
           from_name: "Webpulse Studio Contact Form",
           ...fields,
+          service, budget,
         }),
       });
 
@@ -101,16 +111,16 @@ export default function Contact() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-white/12 bg-[#0f172a]/70 px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#60a5fa] focus:ring-2 focus:ring-[#3b82f6]/25 transition-all duration-200";
+    "w-full rounded-xl border border-white/12 bg-[#211d2c]/70 px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#60a5fa] focus:ring-2 focus:ring-[#3b82f6]/25 transition-all duration-200";
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[#070d17] py-24 lg:py-32">
+    <section id="contact" data-nav-theme="dark" className="relative overflow-hidden bg-[#121119] py-16 lg:py-20"><div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-32 h-[340px] w-[650px] rotate-[-24deg] rounded-[50%] border-t border-[#c5afe8]/70 bg-gradient-to-b from-[#514367] to-transparent shadow-[0_-10px_45px_rgba(167,139,202,.25)]"/>
       {/* Background texture */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 70% 50% at 8% -12%, rgba(59,130,246,0.2), transparent 62%), radial-gradient(ellipse 54% 44% at 102% 10%, rgba(6,182,212,0.16), transparent 58%), radial-gradient(ellipse 44% 38% at 50% 110%, rgba(99,102,241,0.14), transparent 62%)",
+            "radial-gradient(ellipse 70% 50% at 8% -12%, rgba(167,139,202,0.22), transparent 62%), radial-gradient(ellipse 54% 44% at 102% 10%, rgba(139,92,246,0.12), transparent 58%), radial-gradient(ellipse 44% 38% at 50% 110%, rgba(99,102,241,0.14), transparent 62%)",
         }}
       />
       <div
@@ -132,13 +142,13 @@ export default function Contact() {
             transition={{ duration: 0.65 }}
             className="lg:col-span-5"
           >
-            <span className="mb-5 inline-flex rounded-full border border-white/18 bg-white/[0.05] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7dd3fc]">
-              Contact
+            <span className="mb-5 inline-flex rounded-full border border-white/18 bg-white/[0.05] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#c5afe8]">
+              Let’s work together
             </span>
             <h2 className="mb-6 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
-              Speak With Our Team
-              <span className="block bg-gradient-to-r from-[#93c5fd] via-[#67e8f9] to-[#a5b4fc] bg-clip-text text-transparent">
-                About Your Next Website
+              Your next big idea
+              <span className="block bg-gradient-to-r from-[#e2d5f4] via-[#c5afe8] to-[#b59adf] bg-clip-text text-transparent">
+                starts here.
               </span>
             </h2>
             <p className="mb-6 text-lg leading-relaxed text-white/65">
@@ -152,7 +162,7 @@ export default function Contact() {
               onClick={openCalendly}
               whileHover={{ scale: 1.03, boxShadow: "0 0 32px rgba(59,130,246,0.4)" }}
               whileTap={{ scale: 0.97 }}
-              className="mb-2 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#3b82f6] hover:bg-[#2563eb] px-6 py-4 text-sm font-semibold text-white transition-colors duration-200 shadow-lg shadow-blue-500/25 cursor-pointer"
+              className="mb-2 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#c5afe8] hover:bg-[#d4baf1] px-6 py-4 text-sm font-semibold text-[#21192c] transition-colors duration-200 shadow-lg shadow-blue-500/25 cursor-pointer"
             >
               <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -168,7 +178,7 @@ export default function Contact() {
             {/* Divider */}
             <div className="mb-6 flex items-center gap-3">
               <div className="h-px flex-1 bg-white/10" />
-              <span className="text-white/30 text-xs font-medium">or leave a message below</span>
+              <span className="text-white/30 text-xs font-medium">or send a project enquiry</span>
               <div className="h-px flex-1 bg-white/10" />
             </div>
 
@@ -177,7 +187,7 @@ export default function Contact() {
               {contactDetails.map((item) => (
                 <div key={item.label} className="rounded-2xl border border-white/12 bg-white/[0.045] p-4 backdrop-blur-sm">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#3b82f6]/12 flex items-center justify-center text-[#60a5fa] flex-shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#3b82f6]/12 flex items-center justify-center text-[#c5afe8] flex-shrink-0">
                       {item.icon}
                     </div>
                     <div>
@@ -218,16 +228,17 @@ export default function Contact() {
             <div className="rounded-3xl border border-white/14 bg-white/[0.045] p-6 lg:p-8 backdrop-blur-sm shadow-[0_30px_70px_-40px_rgba(2,6,23,0.95)]">
               <div className="mb-6 flex items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#7dd3fc]">
-                    Project Enquiry
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c5afe8]">
+                    Project Enquiry · Step {step+1} of 3
                   </p>
-                  <h3 className="text-lg font-bold text-white">Tell us what you need</h3>
+                  <h3 className="text-lg font-bold text-white">{["What are we building?","What is your estimated budget?","Let’s get to know you."][step]}</h3>
                 </div>
                 <span className="rounded-full border border-white/14 bg-white/[0.05] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">
                   No obligation quote
                 </span>
               </div>
 
+              <div className="mb-6 flex gap-2" aria-label={"Step "+(step+1)+" of 3"}>{[0,1,2].map(i=><div key={i} className={"h-1.5 flex-1 rounded-full "+(i<=step?"bg-[#c5afe8]":"bg-white/15")}/>)}</div>
               {/* Success state */}
               {formState === "success" && (
                 <motion.div
@@ -260,8 +271,9 @@ export default function Contact() {
               )}
 
               {/* Form */}
-              {formState !== "success" && (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              {formState !== "success" && step<2 && <div className="min-h-[280px]"><p className="mb-5 text-sm text-slate-300">{step===0?"Choose the option that best fits your project.":"Choose a starting budget; AI projects are quoted individually."}</p><div className="grid gap-3 sm:grid-cols-2" role="group" aria-label={step===0?"Service":"Budget"}>{(step===0?["Website design","AI & Automation","Both","Not sure yet"]:["£499–£999","£1,000–£2,000","£2,000+","Not sure yet"]).map((v,i)=>{const selected=(step===0?service:budget)===v;return <button key={v} type="button" aria-pressed={selected} onClick={()=>step===0?setService(v):setBudget(v)} className={"flex min-h-[88px] items-center gap-3 rounded-2xl border p-4 text-left text-white "+(selected?"border-[#c5afe8] bg-[#514367]/40":"border-white/20 bg-white/5 hover:bg-white/10")}><span className="text-xl text-[#c5afe8]" aria-hidden="true">{step===0?["▣","✦","▱","?"][i]:"£"}</span><span className="flex-1"><span className="block font-bold">{v}</span>{step===0&&<span className="mt-1 block text-xs text-slate-300">{["A modern, high-performing website","Save time and grow with AI","Website + AI automation","Help me find the right fit"][i]}</span>}</span><span aria-hidden="true" className={"rounded-full border px-1.5 "+(selected?"bg-[#c5afe8] text-slate-900":"border-white/30")}>{selected?"✓":"○"}</span></button>})}</div><div className="mt-8 flex justify-end gap-3">{step>0&&<button type="button" onClick={()=>setStep(step-1)} className="rounded-xl border border-white/20 px-5 py-3 text-white">Back</button>}<button type="button" onClick={()=>setStep(step+1)} className="rounded-xl bg-[#c5afe8] px-8 py-3 font-bold text-[#21192c] hover:bg-[#d4baf1]">Continue →</button></div></div>}
+              {formState !== "success" && step===2 && (
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4"><div className="flex items-center justify-between gap-2 text-sm text-blue-200"><span>{service} · {budget}</span><button type="button" onClick={()=>setStep(1)} className="underline">Back</button></div>
                   {/* Name + Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -406,7 +418,7 @@ export default function Contact() {
                     disabled={formState === "submitting"}
                     whileHover={{ scale: formState === "submitting" ? 1 : 1.02 }}
                     whileTap={{ scale: formState === "submitting" ? 1 : 0.97 }}
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3b82f6] to-[#2563eb] py-4 text-sm font-semibold text-white transition-opacity duration-200 hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#e2d5f4] to-[#c5afe8] py-4 text-sm font-semibold text-[#21192c] transition-opacity duration-200 hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {formState === "submitting" ? (
                       <>

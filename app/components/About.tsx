@@ -60,138 +60,23 @@ const proofStats = [
   { value: "Founding", label: "First clients open now" },
 ];
 
-export default function About() {
-  return (
-    <section id="about" className="relative overflow-hidden bg-[#070d17] py-24 lg:py-32">
-      {/* Background texture */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 72% 50% at 10% -12%, rgba(59,130,246,0.2), transparent 62%), radial-gradient(ellipse 50% 42% at 102% 8%, rgba(6,182,212,0.16), transparent 58%), radial-gradient(ellipse 40% 34% at 50% 108%, rgba(139,92,246,0.14), transparent 62%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.14]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(140deg, rgba(148,163,184,0.04) 0 1px, transparent 1px 20px)",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        {/* Header */}
-        <motion.div
-          className="mb-14 text-center"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="mb-4 inline-flex rounded-full border border-white/18 bg-white/[0.05] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7dd3fc]">
-            About Us
-          </span>
-          <h2 className="mb-5 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
-            Built in Leeds.
-            <span className="block bg-gradient-to-r from-[#93c5fd] via-[#67e8f9] to-[#a5b4fc] bg-clip-text text-transparent">
-              Trusted by Growing UK Businesses.
-            </span>
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/65">
-            We combine strategy, design and development to build websites that help local businesses look credible,
-            rank better and convert more enquiries.
-          </p>
-        </motion.div>
-
-        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.55 }}
-            className="rounded-3xl border border-white/12 bg-white/[0.045] p-7 backdrop-blur-sm lg:col-span-7"
-          >
-            <h3 className="mb-4 text-2xl font-black leading-tight text-white">
-              Local team, national-standard execution.
-            </h3>
-            <p className="mb-3 text-sm leading-relaxed text-white/68">
-              WebPulse Studio started to give Yorkshire businesses access to high-quality digital work without agency overheads.
-              We focus on practical outcomes: stronger first impressions, better search visibility and more qualified leads.
-            </p>
-            <p className="text-sm leading-relaxed text-white/62">
-              Our process is direct and transparent. You always know what we are building, when it will be delivered,
-              and how each decision supports your growth.
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              {[
-                "Direct communication",
-                "Clear milestones",
-                "No hidden costs",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-white/14 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold tracking-wide text-white/78"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-          <div className="grid grid-cols-1 gap-4 lg:col-span-5">
-            {trustSignals.map((signal, i) => (
-              <motion.div
-                key={signal.label}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                whileHover={{ y: -3 }}
-                className="group rounded-2xl border border-white/12 bg-white/[0.04] p-5 backdrop-blur-sm"
-              >
-                <div className="mb-3 flex items-start gap-3">
-                  <div
-                    className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl"
-                    style={{
-                      background: `${signal.accent}1f`,
-                      color: signal.accent,
-                    }}
-                  >
-                    {signal.icon}
-                  </div>
-
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.15em]" style={{ color: signal.accent }}>
-                      {signal.label}
-                    </p>
-                    <p className="text-lg font-black text-white">{signal.value}</p>
-                  </div>
-                </div>
-
-                <p className="text-sm leading-relaxed text-white/62">{signal.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Stats row */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="grid grid-cols-2 gap-4 rounded-2xl border border-white/12 bg-white/[0.04] p-6 text-center backdrop-blur-sm lg:grid-cols-4"
-        >
-          {proofStats.map((stat) => (
-            <div key={stat.label}>
-              <div className="mb-1 text-2xl font-black text-white lg:text-3xl">{stat.value}</div>
-              <div className="text-xs text-white/50 lg:text-sm">{stat.label}</div>
-            </div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
+export default function About(){
+return <section id="about" data-nav-theme="dark" className="relative overflow-hidden bg-[#0b1220] pb-14 text-[#f1f5f9] lg:pb-20">
+<div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+<div className="border-t border-[#334155] pt-12">
+<div className="grid items-center gap-6 lg:grid-cols-[1.1fr_1.25fr_.75fr]">
+<motion.div initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true}}>
+<span className="inline-block rounded-full border border-[#5279a8] px-4 py-2 text-xs font-bold tracking-widest text-[#bfdbfe]">● ABOUT US</span>
+<h2 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:text-4xl">Built in Leeds.<span className="block text-[#93c5fd]">Building for Growing UK Businesses.</span></h2>
+<p className="mt-4 leading-relaxed text-[#c1cddd]">We combine strategy, design and development to build websites that help local businesses look credible, rank better and convert more enquiries.</p>
+<div className="mt-5 flex flex-wrap gap-2">{["Local team","Transparent process","Results focused"].map(t=><span key={t} className="rounded-full border border-[#334967] px-3 py-1.5 text-xs">{t}</span>)}</div>
+</motion.div>
+<div className="relative overflow-hidden rounded-3xl border border-[#334967] bg-[#172337] p-6">
+<div className="relative z-10"><h3 className="text-2xl font-black">A digital studio that keeps things simple.</h3><p className="mt-4 text-sm leading-relaxed text-[#c1cddd]">WebPulse Studio started to give Yorkshire businesses access to high-quality digital work without agency overheads. We focus on practical outcomes: stronger first impressions, better search visibility and more qualified leads.</p><p className="mt-3 text-sm leading-relaxed text-[#c1cddd]">Our process is direct and transparent. You always know what we are building, when it will be delivered, and how each decision supports your growth.</p></div>
+<div className="relative mt-5 overflow-hidden rounded-xl border border-[#334967]"><img src="/portfolio/advisory.webp" alt="Illustrative WebPulse studio design concept" className="aspect-[3/1] w-full object-cover object-top"/><span className="absolute bottom-2 right-2 rounded bg-black/80 px-2 py-1 text-[10px]">Design concept</span></div>
+</div>
+<div className="grid gap-3">{trustSignals.map(s=><motion.div key={s.label} whileHover={{y:-2}} className="rounded-2xl border border-[#334155] bg-[#151f30] p-4"><div className="flex items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#294b77] text-[#dbeafe]">{s.icon}</div><div><p className="text-[10px] font-bold uppercase tracking-widest text-[#93c5fd]">{s.label}</p><h3 className="font-bold">{s.value}</h3></div></div><p className="mt-2 text-xs leading-relaxed text-[#c1cddd]">{s.description}</p></motion.div>)}</div>
+</div>
+<div className="mt-8 grid grid-cols-2 gap-y-5 rounded-2xl border border-[#334967] bg-[#172337] p-5 lg:grid-cols-4">{proofStats.map((s,i)=><div key={s.label} className={"px-3 text-center "+(i?"lg:border-l lg:border-[#334967]":"")}><p className="text-xl font-black">{s.value}</p><p className="mt-1 text-xs text-[#c1cddd]">{s.label}</p></div>)}</div>
+</div></div></section>
 }

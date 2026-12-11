@@ -1,25 +1,21 @@
 "use client";
 
+import FooterGuardian from "./FooterGuardian";
 import { motion } from "framer-motion";
 import { openCalendly } from "@/app/lib/calendly";
 
 const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#portfolio", label: "Portfolio" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#about", label: "About" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#services", label: "Services" },
+  { href: "/#ai-automation", label: "AI & Automation" },
+  { href: "/#explore", label: "Resources / Guides" },
+  { href: "/#portfolio", label: "Portfolio" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#about", label: "About" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#contact", label: "Contact" },
 ];
 
-const services = [
-  "Custom Website Design",
-  "Mobile Responsive Development",
-  "SEO Optimisation",
-  "Booking & Contact Forms",
-  "Ongoing Maintenance",
-  "Local Business Setup",
-];
+const services = [{label:"Website Design",href:"/#services"},{label:"AI & Automation",href:"/#ai-automation"},{label:"Website Care Plan",href:"/#pricing"},{label:"SEO Optimisation",href:"/local-seo"},{label:"Ongoing Maintenance",href:"/website-maintenance"}];
 
 const social = [
   {
@@ -33,7 +29,7 @@ const social = [
   },
   // {
   //   label: "Instagram",
-  //   href: "#",
+  //   href: "/#",
   //   icon: (
   //     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
   //       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
@@ -55,7 +51,8 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#060b16]">
+    <footer data-nav-theme="dark" className="relative overflow-hidden bg-[#091426]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 overflow-hidden"><div className="absolute -top-20 left-[-10%] h-36 w-[120%] rounded-[50%] bg-gradient-to-b from-[#f5f9ff] via-[#dbeafe] to-[#91b9e8] opacity-90"/><div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent to-[#091426]"/></div>
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -71,7 +68,7 @@ export default function Footer() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 pb-12 pt-24 sm:px-6 lg:px-8 lg:pb-14 lg:pt-24">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           <div>
             <a href="/" className="group mb-4 inline-flex items-center gap-3">
@@ -98,7 +95,7 @@ export default function Footer() {
             </a>
 
             <p className="max-w-xs text-sm leading-relaxed text-white/60">
-              Professional web design for Yorkshire businesses that need a site that looks premium and performs.
+              A digital studio helping businesses build modern websites, automate workflows and grow online.
             </p>
 
             <div className="mt-4 flex gap-2.5">
@@ -120,7 +117,7 @@ export default function Footer() {
 
           <div>
             <h4 className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-[#93c5fd]">
-              Navigation
+              Quick Links
             </h4>
             <ul className="space-y-2">
               {navLinks.map((link) => (
@@ -141,9 +138,9 @@ export default function Footer() {
               Services
             </h4>
             <ul className="space-y-2">
-              {services.slice(0, 5).map((s) => (
-                <li key={s}>
-                  <span className="text-sm text-white/58">{s}</span>
+              {services.map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} className="text-sm text-slate-300 hover:text-white">{s.label}</a>
                 </li>
               ))}
             </ul>
@@ -169,14 +166,15 @@ export default function Footer() {
                 whileTap={{ scale: 0.97 }}
                 className="inline-flex items-center gap-2 rounded-full bg-[#3b82f6] px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#2563eb] cursor-pointer"
               >
-                Book Strategy Call
+                Book a Strategy Call →
               </motion.button>
             </div>
           </div>
         </div>
 
+        <FooterGuardian />
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-5 sm:flex-row">
-          <p className="text-center text-xs text-white/35 sm:text-left">
+          <p className="text-center text-xs text-white/60 sm:text-left">
             © {year} Webpulse Studio. Trading name of Aurapulse Ltd. Registered in England &amp; Wales.
           </p>
 

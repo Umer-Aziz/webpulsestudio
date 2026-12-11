@@ -8,6 +8,7 @@ import { openCalendly } from "@/app/lib/calendly";
 /* ─── Nav link data ───────────────────────────────────────────── */
 const navLinks = [
   { hash: "services",    label: "Services"  },
+  { hash: "ai-automation", label: "AI & Automation" },
   { hash: "portfolio",   label: "Portfolio" },
   { hash: "pricing",     label: "Pricing"   },
   { hash: "about",       label: "About"     },
@@ -31,7 +32,7 @@ function PulseLogo({
       <div className="relative flex-shrink-0">
         <svg width="46" height="28" viewBox="0 0 46 28" fill="none" aria-hidden="true">
           <path
-            className="pulse-path"
+            className="pulse-path" style={{ strokeDasharray: "none", animation: "none" }}
             d="M2,14 L10,14 L13,4 L16.5,24 L19,10 L22,19 L25,14 L44,14"
             stroke="#3b82f6"
             strokeWidth="2.5"
@@ -58,10 +59,10 @@ function PulseLogo({
         </svg>
       </div>
       <span className="flex items-center gap-2.5 leading-none">
-        <span className="bg-gradient-to-r from-white via-[#e0f2fe] to-[#93c5fd] bg-clip-text text-[1.08rem] font-black tracking-[-0.015em] text-transparent">
+        <span className="bg-gradient-to-r from-[#0f172a] via-[#1748a6] to-[#2563eb] bg-clip-text text-[1.08rem] font-black tracking-[-0.015em] text-transparent">
           WebPulse
         </span>
-        <span className="rounded-full border border-[#60a5fa]/35 bg-[#3b82f6]/10 px-2 py-[2px] text-[0.52rem] font-bold uppercase tracking-[0.16em] text-[#bfdbfe] transition-all duration-300 group-hover:border-[#93c5fd]/60 group-hover:bg-[#3b82f6]/20 group-hover:text-[#dbeafe]">
+        <span className="rounded-full border border-[#60a5fa]/35 bg-[#3b82f6]/10 px-2 py-[2px] text-[0.52rem] font-bold uppercase tracking-[0.16em] text-[#1748a6] transition-all duration-300 group-hover:border-[#93c5fd]/60 group-hover:bg-[#3b82f6]/20 group-hover:text-[#1d4ed8]">
           Studio
         </span>
       </span>
@@ -71,6 +72,7 @@ function PulseLogo({
 
 /* ─── Navbar ─────────────────────────────────────────────────────── */
 export default function Navbar() {
+  const [dark, setDark] = useState(false);
   const [scrolled,    setScrolled]    = useState(false);
   const [mobileOpen,  setMobileOpen]  = useState(false);
   const pathname = usePathname();
@@ -78,14 +80,30 @@ export default function Navbar() {
 
   /* ── Scroll-based blur ── */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    let frame = 0;
+    const update = () => {
+      setScrolled(window.scrollY > 60);
+      const header = document.querySelector<HTMLElement>("[data-adaptive-nav]");
+      const y = header ? header.getBoundingClientRect().top + Math.min(header.getBoundingClientRect().height, 64) / 2 : 40;
+      const sections = Array.from(document.querySelectorAll<HTMLElement>("main section, main > div, footer, [data-nav-theme]"));
+      const matches = sections.filter(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y && r.width > 0; });
+      const section = matches.reduce<HTMLElement | undefined>((best, el) => !best || best.contains(el) ? el : best, undefined);
+      if (!section) { setDark(!isHome); return; }
+      const explicit = section.dataset.navTheme;
+      if (explicit) { setDark(explicit === "dark"); return; }
+      const color = getComputedStyle(section).backgroundColor.match(/[\d.]+/g)?.map(Number);
+      setDark(color && color.length >= 3 && (color[3] ?? 1) > 0 ? (color[0]*.2126+color[1]*.7152+color[2]*.0722)<128 : !isHome);
+    };
+    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+  }, [isHome, pathname]);
 
   /* ── Close mobile menu on desktop resize ── */
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 1024) setMobileOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 1280) setMobileOpen(false); };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -140,28 +158,30 @@ export default function Navbar() {
 
   return (
     <motion.header
+      data-adaptive-nav
+      data-theme={dark ? "dark" : "light"}
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`pulse-adaptive-nav fixed top-3 left-3 right-3 mx-auto max-w-[1160px] rounded-2xl z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#0a0a0a]/85 backdrop-blur-xl border-b border-white/[0.07] shadow-2xl"
-          : "bg-transparent"
+          ? "bg-white/95 backdrop-blur-xl border border-blue-100 shadow-lg"
+          : "bg-white/90 backdrop-blur-xl border border-blue-100"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className="flex items-center justify-between h-14 lg:h-16">
 
           <PulseLogo onClick={handleLogoClick} />
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+          <nav className="hidden xl:flex items-center gap-4" aria-label="Main navigation">
             {navLinks.map((link) => (
               <a
                 key={link.hash}
                 href={getHref(link.hash)}
                 onClick={(e) => handleAnchorClick(e, link.hash)}
-                className="text-white/60 hover:text-white text-sm font-medium transition-colors duration-200 relative group cursor-pointer"
+                className="text-slate-700 hover:text-blue-700 text-sm font-medium transition-colors duration-200 relative group cursor-pointer"
               >
                 {link.label}
                 <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-[#3b82f6] transition-all duration-200 group-hover:w-full" />
@@ -170,11 +190,11 @@ export default function Navbar() {
           </nav>
 
           {/* CTA */}
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <motion.button
               type="button"
               onClick={openCalendly}
-              className="inline-flex items-center gap-2 bg-[#3b82f6] hover:bg-[#2563eb] text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-colors duration-200 shadow-lg shadow-blue-500/20 cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#3b82f6] hover:bg-[#2563eb] text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 shadow-lg shadow-blue-500/20 cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
             >
@@ -184,7 +204,7 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="lg:hidden p-2 flex flex-col gap-[5px] cursor-pointer"
+            className="xl:hidden p-2 flex flex-col gap-[5px] cursor-pointer"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
@@ -192,17 +212,17 @@ export default function Navbar() {
             <motion.span
               animate={mobileOpen ? { rotate: 45,  y:  7 } : { rotate: 0, y: 0 }}
               transition={{ duration: 0.22 }}
-              className="w-6 h-0.5 bg-white block origin-center"
+              className="w-6 h-0.5 bg-slate-900 block origin-center"
             />
             <motion.span
               animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
               transition={{ duration: 0.22 }}
-              className="w-6 h-0.5 bg-white block"
+              className="w-6 h-0.5 bg-slate-900 block"
             />
             <motion.span
               animate={mobileOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
               transition={{ duration: 0.22 }}
-              className="w-6 h-0.5 bg-white block origin-center"
+              className="w-6 h-0.5 bg-slate-900 block origin-center"
             />
           </button>
         </div>
@@ -217,7 +237,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: "easeInOut" }}
-            className="lg:hidden bg-[#0d1117]/95 backdrop-blur-xl border-t border-white/[0.07] overflow-hidden"
+            className="xl:hidden bg-white backdrop-blur-xl border-t border-blue-100 overflow-hidden"
           >
             <div className="px-5 py-5 flex flex-col gap-1">
               {navLinks.map((link, i) => (
@@ -228,7 +248,7 @@ export default function Navbar() {
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 + 0.05 }}
-                  className="text-white/70 hover:text-white py-3 text-base font-medium border-b border-white/[0.06] last:border-0 transition-colors cursor-pointer"
+                  className="text-slate-700 hover:text-blue-700 py-3 text-base font-medium border-b border-slate-100 last:border-0 transition-colors cursor-pointer"
                 >
                   {link.label}
                 </motion.a>
