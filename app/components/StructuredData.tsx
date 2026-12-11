@@ -143,7 +143,7 @@ const localBusinessSchema = {
       {
         "@type": "Offer",
         name: "Pro Website Package",
-        description: "Unlimited pages with custom functionality, e-commerce and premium SEO",
+        description: "Up to 15 standard pages (larger projects quoted separately) with custom functionality, e-commerce and premium SEO",
         price: "1999",
         priceCurrency: "GBP",
         itemOffered: {
@@ -166,39 +166,7 @@ const localBusinessSchema = {
       },
     ],
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "50",
-    bestRating: "5",
-    worstRating: "1",
-  },
-  review: [
-    {
-      "@type": "Review",
-      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-      author: { "@type": "Person", name: "Sarah Thompson" },
-      reviewBody:
-        "Webpulse Studio completely transformed our online presence. Within six weeks of launch we'd tripled our enquiry volume and our Google rating climbed to 4.9 stars. The process was so easy — they just got on with it.",
-      datePublished: "2024-06-01",
-    },
-    {
-      "@type": "Review",
-      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-      author: { "@type": "Person", name: "Mike Henderson" },
-      reviewBody:
-        "Since Webpulse built my site I'm on page one of Google for 'emergency plumber Bradford' and my phone hasn't stopped. Best money I've ever spent on the business.",
-      datePublished: "2024-07-01",
-    },
-    {
-      "@type": "Review",
-      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-      author: { "@type": "Person", name: "Emma Clarke" },
-      reviewBody:
-        "Webpulse gave us a site that felt genuinely premium — our online bookings went up 89% and we were featured in the local press. Couldn't recommend them more highly.",
-      datePublished: "2024-08-01",
-    },
-  ],
+
 };
 
 /* ─── 3. WebSite ──────────────────────────────────────────────────

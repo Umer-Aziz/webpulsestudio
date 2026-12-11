@@ -41,132 +41,17 @@ const benefits = [
   },
 ];
 
-export default function Testimonials() {
-  return (
-    <section id="testimonials" className="relative overflow-hidden bg-[#060d1a] py-24 lg:py-32">
-
-      {/* Atmosphere */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 85% 60% at 15% -12%, rgba(59,130,246,0.24), transparent 60%), radial-gradient(ellipse 60% 52% at 88% 8%, rgba(6,182,212,0.15), transparent 58%), radial-gradient(ellipse 55% 45% at 50% 108%, rgba(99,102,241,0.18), transparent 62%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.14]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(140deg, rgba(148,163,184,0.04) 0 1px, transparent 1px 22px), repeating-linear-gradient(40deg, rgba(148,163,184,0.04) 0 1px, transparent 1px 26px)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.055]"
-        style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.45) 0.75px, transparent 0.75px)",
-          backgroundSize: "3px 3px",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        {/* Header */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#3b82f6]/40 bg-[#3b82f6]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#93c5fd]">
-            <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#60a5fa]" />
-            Limited Availability
-          </span>
-          <h2 className="mb-5 text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
-            Become a{" "}
-            <span className="bg-gradient-to-r from-[#60a5fa] via-[#38bdf8] to-[#a5b4fc] bg-clip-text text-transparent">
-              Founding Client
-            </span>
-          </h2>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">
-            We're accepting a small number of founding clients who get premium quality at a reduced rate — in exchange for an honest review after launch.
-          </p>
-        </motion.div>
-
-        {/* Benefit cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 mb-14">
-          {benefits.map((benefit, i) => (
-            <motion.div
-              key={benefit.title}
-              initial={{ opacity: 0, y: 36 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.55, delay: i * 0.12 }}
-              whileHover={{ y: -6 }}
-              className="group relative overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.05] p-7 lg:p-8 backdrop-blur-md transition-all duration-300 hover:border-white/[0.16] hover:bg-white/[0.08]"
-            >
-              {/* Top accent line */}
-              <div
-                className="absolute left-0 right-0 top-0 h-[1px] rounded-t-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-300"
-                style={{
-                  background: `linear-gradient(90deg, transparent 0%, ${benefit.borderHover} 50%, transparent 100%)`,
-                }}
-              />
-
-              {/* Hover glow */}
-              <div
-                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"
-                style={{
-                  background: `radial-gradient(ellipse 70% 55% at 50% -5%, ${benefit.glowColor}, transparent 70%)`,
-                }}
-              />
-
-              <div className="relative z-10">
-                {/* Gradient icon */}
-                <div
-                  className={`mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${benefit.iconGradient} shadow-lg`}
-                >
-                  {benefit.icon}
-                </div>
-
-                <h3 className="mb-2.5 text-xl font-black text-white">{benefit.title}</h3>
-                <p className="text-white/55 text-sm leading-relaxed">{benefit.description}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* CTA + urgency */}
-        <motion.div
-          className="flex flex-col items-center gap-5"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, delay: 0.4 }}
-        >
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-            className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#1d4ed8] via-[#2563eb] to-[#3b82f6] px-8 py-4 text-sm font-bold text-white shadow-[0_8px_32px_rgba(37,99,235,0.45)] transition-shadow duration-300 hover:shadow-[0_12px_44px_rgba(37,99,235,0.62)]"
-          >
-            <span>Claim Founding Client Spot</span>
-            <svg className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M7 17L17 7M17 7H8m9 0v9" />
-            </svg>
-          </motion.a>
-
-          <div className="flex items-center gap-2.5">
-            <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#f97316]" />
-            <p className="text-sm text-white/50">
-              Only{" "}
-              <span className="font-bold text-[#fb923c]">3 founding client spots</span>{" "}
-              remaining
-            </p>
-          </div>
-        </motion.div>
-
-      </div>
-    </section>
-  );
+export default function Testimonials(){
+return <section id="testimonials" data-nav-theme="light" className="relative overflow-hidden bg-[#f5f9ff] py-14 text-[#0f172a] lg:py-20">
+<div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{background:"radial-gradient(ellipse at 0% 100%,#dbeafe 0%,transparent 35%),radial-gradient(ellipse at 90% 0%,#dbeafe 0%,transparent 35%)"}}/>
+<div className="relative mx-auto grid max-w-[1440px] items-center gap-6 px-4 sm:px-8 lg:grid-cols-[1.2fr_.85fr_1fr]">
+<motion.div initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true}}>
+<span className="inline-flex rounded-full border border-[#93b9e8] px-4 py-2 text-xs font-bold tracking-widest text-[#2563eb]">● LIMITED AVAILABILITY</span>
+<h2 className="mt-5 text-4xl font-black leading-tight tracking-tight sm:text-5xl">Become a <span className="block text-[#2563eb]">Founding Client</span></h2>
+<p className="mt-4 max-w-lg leading-relaxed text-[#475569]">We&apos;re accepting a small number of founding clients who get premium quality at a reduced rate — in exchange for an honest review after launch.</p>
+<div className="mt-6 flex flex-wrap items-center gap-4"><a href="#contact" className="rounded-full bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] px-5 py-3 text-sm font-bold text-white hover:brightness-110">Claim Founding Client Spot →</a><span className="text-xs text-[#475569]">Limited founding client availability</span></div>
+</motion.div>
+<div className="grid gap-3">{benefits.map(b=><motion.div key={b.title} whileHover={{y:-2}} className="flex items-center gap-4 rounded-2xl border border-[#d6e5f5] bg-[#ffffff] p-4"><div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#2563eb]">{b.icon}</div><div><h3 className="text-lg font-bold">{b.title}</h3><p className="mt-1 text-sm text-[#475569]">{b.description}</p></div></motion.div>)}</div>
+<div className="relative flex min-h-[270px] items-center justify-center overflow-hidden rounded-3xl border border-[#93b9e8] bg-[#eff6ff] p-6" style={{perspective:900,backgroundImage:"radial-gradient(ellipse at 50% 15%,#345a87,transparent 75%)"}}><div className="absolute bottom-0 h-20 w-full bg-[#c7ddf5]" style={{clipPath:"polygon(0 65%,60% 0,100% 30%,100% 100%,0 100%)"}}/><div className="relative w-full" style={{transform:"rotateY(-19deg) rotateZ(-8deg)"}}><div className="overflow-hidden rounded-lg border-[6px] border-[#111116] shadow-2xl"><img src="/portfolio/saas.webp" alt="Illustrative WebPulse website concept" className="aspect-[16/10] w-full object-cover"/></div><div className="mx-auto h-3 w-[110%] -translate-x-[4.5%] rounded-b-xl bg-gradient-to-b from-[#aaa6b2] to-[#393640]"/></div></div>
+</div></section>
 }

@@ -15,11 +15,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Webpulse Studio | Web Design Agency Leeds, Yorkshire",
+    default: "Webpulse Studio | Web Design & AI Automation Agency Leeds",
     template: "%s | Webpulse Studio",
   },
   description:
-    "Web design agency Leeds & Yorkshire. Custom websites from £499 that rank on Google, drive enquiries & convert visitors into customers. 50+ businesses trust us. Free strategy call.",
+    "Web design, AI agents, chatbots and business automation for UK businesses. Based in Leeds, Yorkshire. Book a free strategy call.",
   authors: [{ name: "Webpulse Studio" }],
   creator: "Webpulse Studio",
   publisher: "Webpulse Studio",
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     canonical: "https://webpulsestudio.co.uk",
   },
   openGraph: {
-    title: "Webpulse Studio | Web Design Agency Leeds, Yorkshire",
+    title: "Webpulse Studio | Web Design & AI Automation Agency Leeds",
     description:
-      "Custom websites from £499 that rank on Google & convert visitors into customers. Leeds & Yorkshire web design agency. Free strategy call.",
+      "Custom websites, AI agents and business automation for UK businesses. Leeds & Yorkshire web design agency. Free strategy call.",
     type: "website",
     url: "https://webpulsestudio.co.uk",
     locale: "en_GB",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webpulse Studio | Web Design Agency Leeds",
+    title: "Webpulse Studio | Web Design & AI Automation Leeds",
     description:
-      "Custom websites from £499 that rank on Google & convert visitors into customers. Free strategy call.",
+      "Custom websites, AI agents and business automation for UK businesses. Free strategy call.",
     images: ["/opengraph-image"],
     creator: "@webpulsestudio",
   },
@@ -70,6 +70,7 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className={`${inter.variable} scroll-smooth`}>
       <head>
+        <script dangerouslySetInnerHTML={{__html: `(()=>{const nav=performance.getEntriesByType("navigation")[0];if(nav?.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);const top=()=>window.scrollTo({top:0,left:0,behavior:"instant"});top();window.addEventListener("pageshow",top,{once:true});})();`}} />
         <link
           rel="stylesheet"
           href="https://assets.calendly.com/assets/external/widget.css"

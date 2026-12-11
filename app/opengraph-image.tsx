@@ -161,8 +161,8 @@ export default function OgImage() {
           }}
         >
           {[
-            { value: "50+", label: "Projects Delivered" },
-            { value: "98%", label: "Client Satisfaction" },
+            { value: "£499", label: "Websites From" },
+            { value: "UK", label: "Business Focus" },
             { value: "2–4 Weeks", label: "Typical Delivery" },
           ].map((stat, i) => (
             <div

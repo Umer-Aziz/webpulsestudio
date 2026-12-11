@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useScroll, useSpring, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
 import type { ReactNode } from "react";
 import { openCalendly } from "@/app/lib/calendly";
 
@@ -83,148 +84,34 @@ const steps: ProcessStep[] = [
 ];
 
 export default function HowItWorks() {
-  return (
-    <section id="process" className="relative overflow-hidden bg-[#f8fbff] py-24 lg:py-32">
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 60% 45% at 50% -8%, rgba(59,130,246,0.12), transparent 62%), radial-gradient(ellipse 45% 35% at 0% 100%, rgba(6,182,212,0.08), transparent 65%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.3]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(30,41,59,0.18) 1px, transparent 0)",
-          backgroundSize: "30px 30px",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        {/* Header */}
-        <motion.div
-          className="mb-16 text-center lg:mb-18"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="mb-4 inline-flex rounded-full border border-[#dbeafe] bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563eb] shadow-sm">
-            Our Process
-          </span>
-          <h2 className="mb-5 text-3xl font-black leading-tight text-[#020617] sm:text-4xl lg:text-5xl">
-            A Clear 4-Step Process
-            <span className="block bg-gradient-to-r from-[#2563eb] via-[#0891b2] to-[#059669] bg-clip-text text-transparent">
-              From Idea to Launch
-            </span>
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-[#475569]">
-            No confusing handoffs, no agency fog. You always know the next milestone,
-            what we are building and what you receive at each stage.
-          </p>
-        </motion.div>
-
-        {/* Steps */}
-        <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {/* connector line */}
-          <div className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-10 hidden h-px bg-gradient-to-r from-[#2563eb]/20 via-[#0891b2]/45 to-[#059669]/20 lg:block" />
-
-          {steps.map((step, i) => (
-            <motion.div
-              key={step.number}
-              initial={{ opacity: 0, y: 36 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.55, delay: i * 0.1 }}
-              whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white p-6 shadow-[0_12px_30px_-20px_rgba(15,23,42,0.35)]"
-            >
-              <div
-                className="absolute left-0 right-0 top-0 h-[3px]"
-                style={{ background: `linear-gradient(90deg, ${step.accent}, transparent)` }}
-              />
-
-              <div
-                className="pointer-events-none absolute -right-2 -top-7 text-[90px] font-black leading-none opacity-10"
-                style={{ color: step.accent }}
-              >
-                {step.number}
-              </div>
-
-              <div className="relative z-10 mb-5 flex items-center justify-between">
-                <span
-                  className="inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em]"
-                  style={{
-                    color: step.accent,
-                    background: step.bgTint,
-                    border: `1px solid ${step.accent}40`,
-                  }}
-                >
-                  {step.label}
-                </span>
-                <span className="text-xs font-black text-[#94a3b8]">Step {step.number}</span>
-              </div>
-
-              <div className="relative z-10 mb-4 flex h-12 w-12 items-center justify-center rounded-xl border"
-                style={{
-                  color: step.accent,
-                  background: step.bgTint,
-                  borderColor: `${step.accent}50`,
-                }}
-              >
-                {step.icon}
-              </div>
-
-              <h3 className="relative z-10 mb-2 text-lg font-bold text-[#0f172a]">{step.title}</h3>
-              <p className="relative z-10 mb-5 text-sm leading-relaxed text-[#64748b]">{step.description}</p>
-
-              <div
-                className="relative z-10 mt-auto rounded-xl border px-3 py-2 text-xs font-semibold leading-relaxed"
-                style={{
-                  color: step.accent,
-                  background: step.bgTint,
-                  borderColor: `${step.accent}40`,
-                }}
-              >
-                {step.outcome}
-              </div>
-
-              {/* desktop arrow */}
-              {i < steps.length - 1 && (
-                <div className="pointer-events-none absolute -right-3 top-9 z-20 hidden h-6 w-6 items-center justify-center rounded-full border border-[#dbeafe] bg-white text-[#60a5fa] shadow-sm lg:flex">
-                  <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              )}
-            </motion.div>
-          ))}
-        </div>
-
-        {/* CTA */}
-        <motion.div
-          className="text-center mt-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <motion.button
-            type="button"
-            onClick={openCalendly}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-8 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-[#1e293b] cursor-pointer"
-          >
-            Book Strategy Call
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </motion.button>
-        </motion.div>
-      </div>
-    </section>
-  );
+ const rail=useRef<HTMLDivElement>(null);
+ const reduced=useReducedMotion();
+ const {scrollYProgress}=useScroll({target:rail,offset:["start 65%","end 65%"]});
+ const progress=useSpring(scrollYProgress,{stiffness:100,damping:28});
+ const drift=useTransform(progress,[0,1],[0,-24]);
+ const [active,setActive]=useState(0);
+ useMotionValueEvent(scrollYProgress,"change",v=>setActive(Math.min(3,Math.floor(v*4))));
+ return <section id="process" className="relative bg-[#f8fbff] py-16 lg:py-20">
+ <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{background:"radial-gradient(ellipse at 15% 15%, #dbeafe80, transparent 55%)"}}/>
+ <div className="relative mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+ <div className="self-start lg:sticky lg:top-32">
+ <span className="inline-flex rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-700">Our process</span>
+ <h2 className="mt-5 text-4xl font-black leading-tight tracking-tight text-slate-950 sm:text-5xl">A Clear 4-Step Process <span className="block text-blue-700">From Idea to Launch</span></h2>
+ <p className="mt-5 max-w-md text-base leading-relaxed text-slate-600">No confusing handoffs, no agency fog. You always know the next milestone, what we are building and what you receive at each stage.</p>
+ <motion.div style={reduced?{}:{y:drift}} className="mt-8 hidden rounded-2xl border border-blue-100 bg-white/80 p-5 shadow-sm lg:block">
+ <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-slate-500"><span>Explore the journey</span><span className="text-blue-700">0{active+1} / 04</span></div>
+ <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-blue-100"><motion.div className="h-full origin-left rounded-full bg-blue-600" style={{scaleX:reduced?1:progress}}/></div>
+ <div className="mt-5 grid grid-cols-4 gap-2">{steps.map((step,i)=><div key={step.number} className="text-center"><div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl transition-colors" style={{background:i===active?step.accent:step.bgTint,color:i===active?"white":step.accent}}>{step.icon}</div><span className="mt-2 block text-[10px] font-semibold text-slate-600">{step.label}</span></div>)}</div>
+ </motion.div>
+ <button onClick={openCalendly} className="mt-7 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-blue-700">Book Strategy Call →</button>
+ </div>
+ <div ref={rail} className="relative space-y-5 pl-12 sm:pl-16">
+ <div aria-hidden="true" className="absolute bottom-10 left-4 top-10 w-[2px] rounded-full bg-blue-100 sm:left-6"><motion.div className="h-full origin-top rounded-full bg-gradient-to-b from-blue-600 via-violet-500 to-emerald-500 shadow-[0_0_12px_#60a5fa]" style={{scaleY:reduced?1:progress}}/></div>
+ {steps.map((step,i)=><motion.article key={step.number} initial={false} whileInView={reduced?{}:{y:[12,0],opacity:[.65,1]}} viewport={{once:false,amount:.35}} transition={{duration:.55}} className="relative rounded-2xl border bg-white p-5 shadow-sm transition-[border-color,box-shadow] duration-500 sm:p-7" style={{borderColor:i===active?step.accent+"80":"#e2e8f0",boxShadow:i===active?"0 12px 40px -18px "+step.accent+"55":undefined}}>
+ <div aria-hidden="true" className="absolute -left-12 top-8 flex h-8 w-8 items-center justify-center rounded-full border-2 bg-white text-xs font-bold sm:-left-14" style={{borderColor:step.accent,color:i<=active?"white":step.accent,background:i<=active?step.accent:"white"}}>{step.number}</div>
+ <div className="flex items-center justify-between gap-3"><motion.div animate={reduced?{}:{scale:i===active?1.08:1}} className="flex h-12 w-12 items-center justify-center rounded-xl" style={{background:step.bgTint,color:step.accent}}>{step.icon}</motion.div><span className="text-xs font-bold uppercase tracking-widest" style={{color:step.accent}}>{step.label}</span></div>
+ <h3 className="mt-4 text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">{step.description}</p>
+ <div className="mt-4 rounded-lg px-4 py-3 text-sm font-semibold" style={{background:step.bgTint,color:step.accent}}>{step.outcome}</div>
+ </motion.article>)}
+ </div></div></section>;
 }

@@ -59,7 +59,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="relative overflow-hidden bg-[#f6faff] py-24 lg:py-28">
+    <section id="faq" className="relative overflow-hidden bg-[#f6faff] pt-10 pb-8 lg:pt-14 lg:pb-10">
       <script
         type="application/ld+json"
         // JSON-LD structured data for rich FAQ search results.

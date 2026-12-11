@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState, useRef, useEffect } from "react";
 
 /* ─── Badge data ────────────────────────────────────────────────── */
 const badges = [
@@ -77,57 +77,24 @@ const badges = [
   },
 ];
 
-export default function TrustBar() {
-  return (
-    <div className="relative overflow-hidden border-y border-white/[0.06] bg-[#060c14]">
-      {/* Subtle centre glow */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 70% 120% at 50% 50%, rgba(59,130,246,0.07), transparent 70%)",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3.5">
-        {/* Scrollable on mobile, centered on desktop */}
-        <div className="flex items-stretch gap-3 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden lg:justify-center">
-          {badges.map((badge, i) => (
-            <motion.div
-              key={badge.id}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: i * 0.06 }}
-              className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/[0.09] bg-white/[0.035] px-4 py-3 backdrop-blur-sm"
-            >
-              {/* Icon */}
-              <div
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl p-1.5"
-                style={{ background: `${badge.accent}18`, color: badge.accent }}
-              >
-                <div className="h-full w-full">{badge.icon}</div>
-              </div>
-
-              {/* Text */}
-              <div className="min-w-0">
-                <p
-                  className="text-[10px] font-bold uppercase tracking-[0.13em] leading-none mb-0.5"
-                  style={{ color: badge.accent }}
-                >
-                  {badge.platform}
-                </p>
-                <p className="text-white text-sm font-bold leading-tight whitespace-nowrap">
-                  {badge.value}
-                </p>
-                <p className="text-white/38 text-[10px] leading-none mt-0.5 whitespace-nowrap">
-                  {badge.sub}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+export default function TrustBar(){
+ const [paused,setPaused]=useState(false);
+ const viewport=useRef<HTMLDivElement>(null);
+ const group=useRef<HTMLDivElement>(null);
+ const track=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+ const v=viewport.current,g=group.current,t=track.current;if(!v||!g||!t)return;
+ const measure=()=>{const width=v.clientWidth;const length=g.offsetWidth;const pitch=length+width/3;t.style.setProperty("--ticker-pitch",pitch+"px");t.style.setProperty("--ticker-gap",width/3+"px");t.style.setProperty("--ticker-duration",pitch/65+"s");};
+ measure();const observer=new ResizeObserver(measure);observer.observe(v);observer.observe(g);return ()=>observer.disconnect();
+ },[]);
+ const labels=["Leeds, UK","2–4 Week Delivery","UK Registered","SSL & GDPR","20% Founding Offer"];
+ return <div className="bg-[#060c14] border-y border-white/10 px-4 py-3">
+ <div className="mx-auto flex max-w-6xl items-center gap-3">
+ <div ref={viewport} className="relative min-w-0 flex-1 overflow-hidden" style={{maskImage:"linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)"}}>
+ <div ref={track} className="pulse-feature-ticker pulse-overlap-ticker" data-paused={paused}>
+ {[0,1,2,3].map(copy=><div key={copy} ref={copy===0?group:undefined} aria-hidden={copy!==0?true:undefined} className="pulse-overlap-group">
+ {badges.map((b,i)=><div key={b.id} className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-slate-200" title={b.sub}><span className="h-4 w-4 shrink-0" style={{color:b.accent}}>{b.icon}</span>{labels[i]}</div>)}</div>)}
+ </div></div>
+ <button type="button" aria-label={paused?"Resume ticker":"Pause ticker"} onClick={()=>setPaused(v=>!v)} className="pulse-feature-toggle shrink-0 text-xs text-slate-400 hover:text-white">{paused?"▶":"Ⅱ"}</button>
+ </div></div>;
 }

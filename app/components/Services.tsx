@@ -1,6 +1,9 @@
 "use client";
+import HeroWelcome from "./HeroWelcome";
+import { useRef } from "react";
+import CompanionRail from "./CompanionRail";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useInView } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface Service {
@@ -147,8 +150,11 @@ const services: Service[] = [
 ];
 
 export default function Services() {
+  const reduced = useReducedMotion();
+  const welcomeRef=useRef<HTMLDivElement>(null);
+  const welcomeVisible=useInView(welcomeRef,{amount:.35});
   return (
-    <section id="services" className="relative overflow-hidden bg-[#0a0f17] py-24 lg:py-32">
+    <section id="services" className="relative overflow-hidden bg-[#0a0f17] py-12 lg:py-16">
       {/* base canvas */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -196,9 +202,9 @@ export default function Services() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
-          className="mb-14 text-center lg:mb-16"
-          initial={{ opacity: 0, y: 28 }}
+        <div className="relative mb-9 grid items-center gap-6 lg:mb-12 lg:grid-cols-[minmax(260px,30%)_minmax(0,1fr)]"><motion.div
+          className="text-center lg:col-start-2 lg:row-start-1"
+          initial={reduced ? false : { opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
@@ -206,10 +212,10 @@ export default function Services() {
           <span className="mb-4 inline-flex items-center rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7dd3fc]">
             Services
           </span>
-          <h2 className="mb-5 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
-            Services Engineered To Convert
+          <h2 className="mb-5 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl xl:text-6xl">
+            Designed to attract.
             <span className="block bg-gradient-to-r from-[#93c5fd] via-[#67e8f9] to-[#a5b4fc] bg-clip-text text-transparent">
-              Attention Into Booked Work
+              Built to convert.
             </span>
           </h2>
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/70">
@@ -231,20 +237,20 @@ export default function Services() {
               </span>
             ))}
           </div>
-        </motion.div>
+        </motion.div><div ref={welcomeRef} className="relative lg:col-start-1 lg:row-start-1"><HeroWelcome visible={welcomeVisible}/></div></div>
 
         {/* Bento grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <CompanionRail kind="web"><div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {services.map((service, i) => (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 28 }}
+              initial={reduced ? false : { opacity: 0.65, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.55, delay: i * 0.08 }}
-              whileHover={{ y: -4 }}
+              viewport={{ once: false, amount: 0.08 }}
+              transition={{ duration: reduced ? 0 : 0.35, delay: reduced ? 0 : (i % 2) * 0.04 }}
+              whileHover={reduced ? {} : { y: -4 }}
               className={`group relative cursor-default overflow-hidden rounded-3xl border border-white/[0.14] bg-white/[0.05] shadow-[0_20px_55px_-30px_rgba(2,6,23,0.9)] backdrop-blur-md ${
-                service.span === 2 ? " lg:col-span-2" : ""
+                ""
               }`}
               style={{ boxShadow: `0 0 0 0 ${service.glow}` }}
             >
@@ -295,7 +301,11 @@ export default function Services() {
                 {service.icon}
               </div>
 
-              <div className="relative z-10 flex min-h-[255px] flex-col p-6 lg:p-7">
+              <figure className="relative z-10 m-3 overflow-hidden rounded-2xl border border-white/10 bg-[#0a0f17]">
+                  <img src={`/services/${service.step}.webp`} alt={service.title+" illustrative concept"} loading={i < 2 ? "eager" : "lazy"} decoding="async" width={1648} height={928} className="block aspect-video w-full object-contain transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.035]" />
+                  <figcaption className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-1 text-[10px] text-white">Illustrative concept · sample data</figcaption>
+                </figure>
+              <div className="relative z-10 flex flex-col p-5 lg:p-6">
                 <span
                   className="mb-5 self-start rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em]"
                   style={{
@@ -310,7 +320,7 @@ export default function Services() {
                 <h3 className="mb-3 text-xl font-bold leading-tight text-white">
                   {service.title}
                 </h3>
-                <p className="mb-5 flex-1 text-sm leading-relaxed text-white/70">
+                <p className="mb-5 text-sm leading-relaxed text-white/70">
                   {service.description}
                 </p>
 
@@ -342,7 +352,7 @@ export default function Services() {
               </div>
             </motion.div>
           ))}
-        </div>
+        </div></CompanionRail>
 
         <motion.p
           className="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-white/55"
