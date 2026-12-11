@@ -91,13 +91,11 @@ export default function Contact() {
     setFormState("submitting");
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          access_key: "ef03e1d9-1fbc-4d4c-ad83-f82f57a270c3",
-          subject: `New enquiry from ${fields.name} — ${fields.businessType}`,
-          from_name: "Webpulse Studio Contact Form",
+          website: new FormData(e.currentTarget).get("website"),
           ...fields,
           service, budget,
         }),
@@ -273,7 +271,7 @@ export default function Contact() {
               {/* Form */}
               {formState !== "success" && step<2 && <div className="min-h-[280px]"><p className="mb-5 text-sm text-slate-300">{step===0?"Choose the option that best fits your project.":"Choose a starting budget; AI projects are quoted individually."}</p><div className="grid gap-3 sm:grid-cols-2" role="group" aria-label={step===0?"Service":"Budget"}>{(step===0?["Website design","AI & Automation","Both","Not sure yet"]:["£499–£999","£1,000–£2,000","£2,000+","Not sure yet"]).map((v,i)=>{const selected=(step===0?service:budget)===v;return <button key={v} type="button" aria-pressed={selected} onClick={()=>step===0?setService(v):setBudget(v)} className={"flex min-h-[88px] items-center gap-3 rounded-2xl border p-4 text-left text-white "+(selected?"border-[#c5afe8] bg-[#514367]/40":"border-white/20 bg-white/5 hover:bg-white/10")}><span className="text-xl text-[#c5afe8]" aria-hidden="true">{step===0?["▣","✦","▱","?"][i]:"£"}</span><span className="flex-1"><span className="block font-bold">{v}</span>{step===0&&<span className="mt-1 block text-xs text-slate-300">{["A modern, high-performing website","Save time and grow with AI","Website + AI automation","Help me find the right fit"][i]}</span>}</span><span aria-hidden="true" className={"rounded-full border px-1.5 "+(selected?"bg-[#c5afe8] text-slate-900":"border-white/30")}>{selected?"✓":"○"}</span></button>})}</div><div className="mt-8 flex justify-end gap-3">{step>0&&<button type="button" onClick={()=>setStep(step-1)} className="rounded-xl border border-white/20 px-5 py-3 text-white">Back</button>}<button type="button" onClick={()=>setStep(step+1)} className="rounded-xl bg-[#c5afe8] px-8 py-3 font-bold text-[#21192c] hover:bg-[#d4baf1]">Continue →</button></div></div>}
               {formState !== "success" && step===2 && (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4"><div className="flex items-center justify-between gap-2 text-sm text-blue-200"><span>{service} · {budget}</span><button type="button" onClick={()=>setStep(1)} className="underline">Back</button></div>
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4"><div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div><div className="flex items-center justify-between gap-2 text-sm text-blue-200"><span>{service} · {budget}</span><button type="button" onClick={()=>setStep(1)} className="underline">Back</button></div>
                   {/* Name + Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
