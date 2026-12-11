@@ -17,7 +17,8 @@ export async function POST(request: Request) {
       signal:AbortSignal.timeout(10000)
     });
     if (!response.ok) {
-      console.error("Newsletter provider status",response.status);
+      const detail = await response.text().catch(() => "");
+      console.error("Newsletter provider error", response.status, detail);
       return NextResponse.json({error:"Unable to request confirmation right now. Please try again later."},{status:502});
     }
     return NextResponse.json({ok:true});
