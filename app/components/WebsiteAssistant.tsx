@@ -18,27 +18,52 @@ type Message={role:"user"|"assistant";text:string;href?:string;label?:string};
 const greeting:Message={role:"assistant",text:"Hi! I’m your WebPulse website guide. Ask about our services, pricing or newsletter, or choose a question below."};
 export default function WebsiteAssistant(){
 const [open,setOpen]=useState(false),[ready,setReady]=useState(false),[input,setInput]=useState("");
+const [visible,setVisible]=useState(false),[dark,setDark]=useState(false),[room,setRoom]=useState(320);
 const [messages,setMessages]=useState<Message[]>([greeting]);
 const launcher=useRef<HTMLButtonElement>(null),close=useRef<HTMLButtonElement>(null),scroll=useRef<HTMLDivElement>(null);
-const gazeRef=useRef<HTMLDivElement>(null);const gaze=useCursorGaze(gazeRef,true);const reduced=useReducedMotion();
+const gazeRef=useRef<HTMLDivElement>(null);const gaze=useCursorGaze(gazeRef,visible);const reduced=useReducedMotion();
+useEffect(()=>{
+ let frame=0;
+ const update=()=>{
+ const loading=!!document.querySelector('[data-webpulse-loader]')||!!Array.from(document.querySelectorAll('[role="status"]')).find(el=>el.textContent?.includes("Preparing your experience"));
+ setVisible(!loading);
+ const header=document.querySelector<HTMLElement>("[data-adaptive-nav]");
+ const viewport=window.visualViewport;
+ const height=viewport?.height??window.innerHeight;
+ const bottom=launcher.current?.getBoundingClientRect().top??height-180;
+ setRoom(Math.max(0,Math.floor(Math.min(bottom,height-180)-Math.max(12,header?.getBoundingClientRect().bottom??0)-20)));
+ const y=Math.max(0,Math.min(window.innerHeight-1,launcher.current?.getBoundingClientRect().top??window.innerHeight-120));
+ const x=window.innerWidth-30;
+ const matches=Array.from(document.querySelectorAll<HTMLElement>("main section, main > div, footer, [data-nav-theme]")).filter(el=>{const r=el.getBoundingClientRect();return r.top<=y&&r.bottom>y&&r.left<=x&&r.right>x});
+ const section=matches.reduce<HTMLElement|undefined>((best,el)=>!best||best.contains(el)?el:best,undefined);
+ let node:HTMLElement|null=section??null;
+ while(node){if(node.dataset.navTheme){setDark(node.dataset.navTheme==="dark");return}const color=getComputedStyle(node).backgroundColor.match(/[\d.]+/g)?.map(Number);if(color&&color.length>=3&&(color[3]??1)>.1){setDark(color[0]*.2126+color[1]*.7152+color[2]*.0722<128);return}node=node.parentElement}
+ setDark(header?.dataset.theme==="dark");
+ };
+ const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(update)};
+ const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});
+ const resize=new ResizeObserver(schedule);const header=document.querySelector("[data-adaptive-nav]");if(header)resize.observe(header);
+ window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule);window.visualViewport?.addEventListener("resize",schedule);schedule();
+ return()=>{observer.disconnect();resize.disconnect();cancelAnimationFrame(frame);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);window.visualViewport?.removeEventListener("resize",schedule)};
+},[]);
 useEffect(()=>{let alive=true;let timer:number;const init=()=>{if(!alive)return;if(!customElements.get("model-viewer")&&!document.getElementById("webpulse-model-viewer-script")){const s=document.createElement("script");s.id="webpulse-model-viewer-script";s.type="module";s.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js";document.head.appendChild(s)}customElements.whenDefined("model-viewer").then(()=>{if(alive)setReady(true)})};timer=window.setTimeout(init,0);return()=>{alive=false;clearTimeout(timer)}},[]);
 useEffect(()=>{if(open){close.current?.focus()}},[open]);
-useEffect(()=>{if(open&&scroll.current)scroll.current.scrollTop=scroll.current.scrollHeight},[messages,open]);
+useEffect(()=>{if(open&&scroll.current)scroll.current.scrollTop=messages.length===1?0:scroll.current.scrollHeight},[messages,open]);
 function dismiss(){setOpen(false);launcher.current?.focus()}
 function ask(value:string){const q=value.trim().slice(0,300);if(!q)return;const exact=topics.find(t=>t.question===q);const found=exact||topics.find(t=>t.match.test(q));const answer=found?.answer||{text:"I’m a website guide and don’t have an answer to that yet. Our team can help with your specific question.",href:"/#contact",label:"Ask our team"};setMessages(m=>[...m.slice(-38),{role:"user",text:q},{role:"assistant",...answer}]);setInput("")}
-return <aside aria-label="WebPulse website assistant" className="fixed right-3 sm:right-5 z-50 flex flex-col items-end gap-2" style={{bottom:"calc(76px + env(safe-area-inset-bottom, 0px))"}} onKeyDown={e=>{if(e.key==="Escape"&&open)dismiss()}}>
-{open&&<section id="webpulse-assistant-chat" role="dialog" aria-label="WebPulse assistant chat" className="flex w-[min(340px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#0d1728] text-white shadow-2xl" style={{height:"min(440px, calc(100dvh - 170px))"}}>
-<header className="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#14233a] px-4 py-3"><div><p className="text-sm font-bold">WebPulse Assistant</p><p className="text-xs text-cyan-300">Website guide</p></div><button ref={close} type="button" onClick={dismiss} aria-label="Close assistant" className="h-9 w-9 rounded-lg text-xl hover:bg-white/10">×</button></header>
+return <aside data-assistant-theme={dark?"dark":"light"} hidden={!visible} aria-label="WebPulse website assistant" className="fixed right-3 sm:right-5 z-40 flex flex-col items-end gap-2" style={{bottom:"calc(76px + env(safe-area-inset-bottom, 0px))",display:visible?"flex":"none"}} onKeyDown={e=>{if(e.key==="Escape"&&open)dismiss()}}>
+{open&&room>=150&&<section id="webpulse-assistant-chat" role="dialog" aria-label="WebPulse assistant chat" className="flex w-[min(340px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#0d1728] text-white shadow-2xl" style={{height:Math.min(440,room)}}>
+<header className="assistant-header flex shrink-0 items-center justify-between border-b border-white/10 bg-[#14233a] px-4 py-3"><div><p className="text-sm font-bold">WebPulse Assistant</p><p className="text-xs text-cyan-300">Website guide</p></div><button ref={close} type="button" onClick={dismiss} aria-label="Close assistant" className="h-9 w-9 rounded-lg text-xl hover:bg-white/10">×</button></header>
 <div ref={scroll} role="log" aria-live="polite" className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3">
-{messages.map((m,i)=><div key={i} className={"max-w-[92%] rounded-xl px-3 py-2 text-sm leading-relaxed "+(m.role==="user"?"ml-auto bg-blue-700 text-white":"mr-auto bg-[#1a2a40] text-slate-100")}><p>{m.text}</p>{m.href&&<a onClick={dismiss} href={m.href} className="mt-2 block text-xs font-semibold text-cyan-300 underline">{m.label} →</a>}</div>)}
-{messages.length===1&&<div className="flex flex-wrap gap-1.5">{topics.map(t=><button type="button" key={t.question} onClick={()=>ask(t.question)} className="rounded-lg border border-blue-300/25 px-2 py-1.5 text-xs text-blue-100 hover:bg-blue-500/20">{t.question}</button>)}</div>}
+{messages.map((m,i)=><div key={i} className={(m.role==="assistant"?"assistant-reply ":"")+"max-w-[92%] rounded-xl px-3 py-2 text-sm leading-relaxed "+(m.role==="user"?"ml-auto bg-blue-700 text-white":"mr-auto bg-[#1a2a40] text-slate-100")}><p>{m.text}</p>{m.href&&<a onClick={dismiss} href={m.href} className="mt-2 block text-xs font-semibold text-cyan-300 underline">{m.label} →</a>}</div>)}
+{messages.length===1&&<div className="flex flex-wrap gap-1.5">{topics.map(t=><button type="button" key={t.question} onClick={()=>ask(t.question)} className="assistant-question rounded-lg border border-blue-300/25 px-2 py-1.5 text-xs text-blue-100 hover:bg-blue-500/20">{t.question}</button>)}</div>}
 </div><div className="flex shrink-0 gap-2 border-t border-white/10 px-3 py-2"><button type="button" onClick={()=>{setMessages([greeting]);setInput("")}} className="text-xs text-slate-300 underline">Suggested questions</button><button type="button" onClick={()=>{dismiss();openCalendly()}} className="ml-auto text-xs font-semibold text-cyan-300">Book a call ↗</button></div>
 <form className="flex shrink-0 gap-2 px-3 pb-3" onSubmit={e=>{e.preventDefault();ask(input)}}><input aria-label="Ask a question" value={input} onChange={e=>setInput(e.target.value)} maxLength={300} placeholder="Ask about WebPulse…" className="min-w-0 flex-1 rounded-lg border border-slate-600 bg-[#091426] px-3 py-2 text-base text-white placeholder:text-slate-400"/><button type="submit" disabled={!input.trim()} aria-label="Send question" className="w-10 rounded-lg bg-blue-600 text-xl disabled:opacity-40">→</button></form></section>}
 <button ref={launcher} type="button" aria-label={open?"Close WebPulse assistant":"Open WebPulse assistant"} aria-expanded={open} aria-controls={open?"webpulse-assistant-chat":undefined} onClick={()=>open?dismiss():setOpen(true)} className="relative flex h-[88px] w-[80px] flex-col items-center justify-end rounded-2xl bg-transparent pb-1 focus-visible:ring-2 focus-visible:ring-cyan-300 sm:h-[98px] sm:w-[88px]">
 <motion.div ref={gazeRef} animate={reduced?{}:{y:[0,-5,0]}} transition={{duration:3,repeat:reduced?0:Infinity}} className="absolute inset-x-0 top-0 h-[calc(100%-17px)] pointer-events-none">
 {ready&&createElement("model-viewer",{src:"/ai/ai-premium-companion.glb",alt:"WebPulse robot","camera-orbit":gaze.orbit,"interaction-prompt":"none","shadow-intensity":"0",loading:"eager",reveal:"auto",className:"webpulse-assistant-model",style:{width:"100%",height:"100%",pointerEvents:"none",background:"transparent"}})}
 </motion.div>
-<span className="relative rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-cyan-100">{open?"Close":"Ask me"}</span></button><style>{".webpulse-assistant-model::part(default-progress-bar){display:none!important}"}</style></aside>
+<span className="assistant-label relative rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-cyan-100">{open?"Close":"Ask me"}</span></button><style>{".webpulse-assistant-model::part(default-progress-bar){display:none!important} [data-assistant-theme=light] #webpulse-assistant-chat{background:#fff;color:#0f172a;border-color:#bfd7ef;box-shadow:0 12px 40px #16365b26} [data-assistant-theme=light] .assistant-header{background:#edf5ff;border-color:#dbeafe} [data-assistant-theme=light] .assistant-reply{background:#edf4fc;color:#172b45} [data-assistant-theme=light] .assistant-question{background:#fff;color:#1748a6;border-color:#c5d9ef} [data-assistant-theme=light] .assistant-question:hover{background:#e0edff} [data-assistant-theme=light] #webpulse-assistant-chat input{background:#f5f9ff;color:#0f172a;border-color:#b9cee5} [data-assistant-theme=light] #webpulse-assistant-chat input::placeholder{color:#64748b} [data-assistant-theme=light] #webpulse-assistant-chat .text-cyan-300{color:#1555ad} [data-assistant-theme=light] #webpulse-assistant-chat .text-slate-300{color:#475569} [data-assistant-theme=light] .assistant-label{background:#fff;color:#1748a6;box-shadow:0 2px 10px #16365b26}"}</style></aside>
 }
 
 // Deployment retry after repository visibility update.
