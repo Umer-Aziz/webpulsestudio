@@ -36,3 +36,5 @@ return <aside aria-label="WebPulse website assistant" className="fixed right-3 s
 {ready&&createElement("model-viewer",{src:"/ai/ai-premium-companion.glb",alt:"WebPulse robot", "camera-orbit":"0deg 75deg auto","interaction-prompt":"none","shadow-intensity":"0",onLoad:()=>setLoaded(true),onError:()=>setLoaded(false),className:"webpulse-assistant-model absolute inset-x-0 top-0",style:{width:"100%",height:"calc(100% - 17px)",pointerEvents:"none",opacity:loaded?1:0}})}
 <span className="relative text-[10px] font-semibold text-cyan-100">{open?"Close":"Ask me"}</span></button><style>{".webpulse-assistant-model::part(default-progress-bar){display:none!important}"}</style></aside>
 }
+
+// Deployment retry after repository visibility update.
