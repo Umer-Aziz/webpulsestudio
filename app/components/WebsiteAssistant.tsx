@@ -1,5 +1,7 @@
 "use client";
 import {createElement,useEffect,useRef,useState} from "react";
+import {motion,useReducedMotion} from "framer-motion";
+import {useCursorGaze} from "./useCursorGaze";
 import {openCalendly} from "@/app/lib/calendly";
 type Answer={text:string;href?:string;label?:string};
 const topics:{question:string;match:RegExp;answer:Answer}[]=[
@@ -15,10 +17,11 @@ const topics:{question:string;match:RegExp;answer:Answer}[]=[
 type Message={role:"user"|"assistant";text:string;href?:string;label?:string};
 const greeting:Message={role:"assistant",text:"Hi! I’m your WebPulse website guide. Ask about our services, pricing or newsletter, or choose a question below."};
 export default function WebsiteAssistant(){
-const [open,setOpen]=useState(false),[ready,setReady]=useState(false),[loaded,setLoaded]=useState(false),[input,setInput]=useState("");
+const [open,setOpen]=useState(false),[ready,setReady]=useState(false),[input,setInput]=useState("");
 const [messages,setMessages]=useState<Message[]>([greeting]);
 const launcher=useRef<HTMLButtonElement>(null),close=useRef<HTMLButtonElement>(null),scroll=useRef<HTMLDivElement>(null);
-useEffect(()=>{let alive=true;let timer:number;const init=()=>{if(!alive)return;if(!customElements.get("model-viewer")&&!document.getElementById("webpulse-model-viewer-script")){const s=document.createElement("script");s.id="webpulse-model-viewer-script";s.type="module";s.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js";document.head.appendChild(s)}customElements.whenDefined("model-viewer").then(()=>{if(alive)setReady(true)})};timer=window.setTimeout(init,5500);return()=>{alive=false;clearTimeout(timer)}},[]);
+const gazeRef=useRef<HTMLDivElement>(null);const gaze=useCursorGaze(gazeRef,true);const reduced=useReducedMotion();
+useEffect(()=>{let alive=true;let timer:number;const init=()=>{if(!alive)return;if(!customElements.get("model-viewer")&&!document.getElementById("webpulse-model-viewer-script")){const s=document.createElement("script");s.id="webpulse-model-viewer-script";s.type="module";s.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js";document.head.appendChild(s)}customElements.whenDefined("model-viewer").then(()=>{if(alive)setReady(true)})};timer=window.setTimeout(init,0);return()=>{alive=false;clearTimeout(timer)}},[]);
 useEffect(()=>{if(open){close.current?.focus()}},[open]);
 useEffect(()=>{if(open&&scroll.current)scroll.current.scrollTop=scroll.current.scrollHeight},[messages,open]);
 function dismiss(){setOpen(false);launcher.current?.focus()}
@@ -31,10 +34,11 @@ return <aside aria-label="WebPulse website assistant" className="fixed right-3 s
 {messages.length===1&&<div className="flex flex-wrap gap-1.5">{topics.map(t=><button type="button" key={t.question} onClick={()=>ask(t.question)} className="rounded-lg border border-blue-300/25 px-2 py-1.5 text-xs text-blue-100 hover:bg-blue-500/20">{t.question}</button>)}</div>}
 </div><div className="flex shrink-0 gap-2 border-t border-white/10 px-3 py-2"><button type="button" onClick={()=>{setMessages([greeting]);setInput("")}} className="text-xs text-slate-300 underline">Suggested questions</button><button type="button" onClick={()=>{dismiss();openCalendly()}} className="ml-auto text-xs font-semibold text-cyan-300">Book a call ↗</button></div>
 <form className="flex shrink-0 gap-2 px-3 pb-3" onSubmit={e=>{e.preventDefault();ask(input)}}><input aria-label="Ask a question" value={input} onChange={e=>setInput(e.target.value)} maxLength={300} placeholder="Ask about WebPulse…" className="min-w-0 flex-1 rounded-lg border border-slate-600 bg-[#091426] px-3 py-2 text-base text-white placeholder:text-slate-400"/><button type="submit" disabled={!input.trim()} aria-label="Send question" className="w-10 rounded-lg bg-blue-600 text-xl disabled:opacity-40">→</button></form></section>}
-<button ref={launcher} type="button" aria-label={open?"Close WebPulse assistant":"Open WebPulse assistant"} aria-expanded={open} aria-controls={open?"webpulse-assistant-chat":undefined} onClick={()=>open?dismiss():setOpen(true)} className="relative flex h-[76px] w-[68px] flex-col items-center justify-end rounded-2xl border border-cyan-300/30 bg-[#0d1728] pb-1 shadow-lg shadow-blue-500/20 focus-visible:ring-2 focus-visible:ring-cyan-300 sm:h-[86px] sm:w-[76px]">
-{!loaded&&<span aria-hidden="true" className="absolute top-2 flex h-10 w-11 items-center justify-center rounded-[45%] bg-white"><span className="rounded-full bg-slate-900 px-2 py-1 text-xs text-cyan-300">● ●</span></span>}
-{ready&&createElement("model-viewer",{src:"/ai/ai-premium-companion.glb",alt:"WebPulse robot", "camera-orbit":"0deg 75deg auto","interaction-prompt":"none","shadow-intensity":"0",onLoad:()=>setLoaded(true),onError:()=>setLoaded(false),className:"webpulse-assistant-model absolute inset-x-0 top-0",style:{width:"100%",height:"calc(100% - 17px)",pointerEvents:"none",opacity:loaded?1:0}})}
-<span className="relative text-[10px] font-semibold text-cyan-100">{open?"Close":"Ask me"}</span></button><style>{".webpulse-assistant-model::part(default-progress-bar){display:none!important}"}</style></aside>
+<button ref={launcher} type="button" aria-label={open?"Close WebPulse assistant":"Open WebPulse assistant"} aria-expanded={open} aria-controls={open?"webpulse-assistant-chat":undefined} onClick={()=>open?dismiss():setOpen(true)} className="relative flex h-[88px] w-[80px] flex-col items-center justify-end rounded-2xl bg-transparent pb-1 focus-visible:ring-2 focus-visible:ring-cyan-300 sm:h-[98px] sm:w-[88px]">
+<motion.div ref={gazeRef} animate={reduced?{}:{y:[0,-5,0]}} transition={{duration:3,repeat:reduced?0:Infinity}} className="absolute inset-x-0 top-0 h-[calc(100%-17px)] pointer-events-none">
+{ready&&createElement("model-viewer",{src:"/ai/ai-premium-companion.glb",alt:"WebPulse robot","camera-orbit":gaze.orbit,"interaction-prompt":"none","shadow-intensity":"0",loading:"eager",reveal:"auto",className:"webpulse-assistant-model",style:{width:"100%",height:"100%",pointerEvents:"none",background:"transparent"}})}
+</motion.div>
+<span className="relative rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-cyan-100">{open?"Close":"Ask me"}</span></button><style>{".webpulse-assistant-model::part(default-progress-bar){display:none!important}"}</style></aside>
 }
 
 // Deployment retry after repository visibility update.
