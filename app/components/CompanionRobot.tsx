@@ -1,5 +1,7 @@
 "use client";
 
+
+import { modelAsset } from "../lib/modelAsset";
 import {useCursorGaze} from "./useCursorGaze";
 import { createElement, useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
@@ -93,7 +95,7 @@ export default function CompanionRobot() {
       >
         {showModel
           ? <div className="h-full w-full motion-safe:animate-[companionFloat_4s_ease-in-out_infinite]" style={{animationPlayState:inView?"running":"paused"}}>{createElement("model-viewer", {
-              src: "/companion-right-wave.glb",
+              src: modelAsset("/companion-right-wave.glb"),
               ref: viewerRef,
               "animation-name": "Wave",
               onLoad: () => setLoaded(true),
