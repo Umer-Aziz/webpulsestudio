@@ -5,7 +5,7 @@ import {createElement,useEffect,useState,useRef} from "react";
 import {createPortal} from "react-dom";
 import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
 async function waveAsset(signal:AbortSignal){
- const res=await fetch(modelAsset("/webpulse-loader.glb"),{signal});if(!res.ok)throw Error("Loader asset unavailable");
+ const res=await fetch(modelAsset("/webpulse-loader-optimized.glb"),{signal});if(!res.ok)throw Error("Loader asset unavailable");
  const raw=await res.arrayBuffer(),d=new DataView(raw),n=d.getUint32(12,true);
  const j=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,20,n)));
  const bin=new Uint8Array(raw,28+n,d.getUint32(20+n,true));
@@ -32,7 +32,7 @@ export default function HeroLoader({ready}:{ready:boolean}){
  const reduced=useReducedMotion();
  const modelRef=useRef<HTMLElement|null>(null);
  useEffect(()=>{setMounted(true);const minimum=setTimeout(()=>setMinimumElapsed(true),3000);const timer=setTimeout(()=>setExpired(true),10000);return()=>{clearTimeout(minimum);clearTimeout(timer)}},[]);
- useEffect(()=>{let active=true;const controller=new AbortController();let url="";customElements.whenDefined("model-viewer").then(()=>{if(active)setViewer(true)});waveAsset(controller.signal).then(v=>{if(!active){URL.revokeObjectURL(v);return}url=v;setSrc(v)}).catch(()=>{if(active)setSrc(modelAsset("/webpulse-loader.glb"))});return()=>{active=false;controller.abort();if(url)URL.revokeObjectURL(url)}},[]);
+ useEffect(()=>{let active=true;const controller=new AbortController();let url="";customElements.whenDefined("model-viewer").then(()=>{if(active)setViewer(true)});waveAsset(controller.signal).then(v=>{if(!active){URL.revokeObjectURL(v);return}url=v;setSrc(v)}).catch(()=>{if(active)setSrc(modelAsset("/webpulse-loader-optimized.glb"))});return()=>{active=false;controller.abort();if(url)URL.revokeObjectURL(url)}},[]);
  const open=!expired&&(!minimumElapsed||!ready);
  useEffect(()=>{
  if(!open||!viewer||!src||reduced)return;
