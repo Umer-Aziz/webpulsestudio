@@ -1,4 +1,6 @@
 "use client";
+
+import { modelAsset } from "../lib/modelAsset";
 import {createElement,useEffect,useRef,useState} from "react";
 import {useInView,useReducedMotion} from "framer-motion";
 import {openCalendly} from "@/app/lib/calendly";
@@ -23,7 +25,7 @@ export default function FooterGuardian(){
  <div id="newsletter" className="relative mx-auto w-full max-w-[390px] pt-[112px] text-center">
  <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-36 w-60 -translate-x-1/2 rounded-full bg-blue-500/20 blur-2xl"/>
  <div className="pointer-events-none absolute left-1/2 top-0 z-20 h-[124px] w-[220px] -translate-x-1/2 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_90.32%,85%_90.32%,85%_94%,76%_94%,76%_90.32%,24%_90.32%,24%_94%,15%_94%,15%_90.32%,0_90.32%)]">
- {ready&&createElement("model-viewer",{ref:viewer,src:"/ai/robot4_no_card_neon.glb",alt:"WebPulse robot peeking over the contact card",autoplay:visible&&!reduced,"animation-name":"Peek","camera-orbit":"0deg 90deg 5m","camera-target":"0m 0.72m 0.7m","field-of-view":"24deg","interaction-prompt":"none","shadow-intensity":"0",exposure:"0.95",className:"footer-guardian-model",style:{width:"100%",height:"100%",background:"transparent",pointerEvents:"none",filter:"drop-shadow(0 0 3px rgba(0,180,255,.35))"}})}
+ {ready&&createElement("model-viewer",{ref:viewer,loading:"lazy",src:modelAsset("/ai/robot4_no_card_neon.glb"),alt:"WebPulse robot peeking over the contact card",autoplay:visible&&!reduced,"animation-name":"Peek","camera-orbit":"0deg 90deg 5m","camera-target":"0m 0.72m 0.7m","field-of-view":"24deg","interaction-prompt":"none","shadow-intensity":"0",exposure:"0.95",className:"footer-guardian-model",style:{width:"100%",height:"100%",background:"transparent",pointerEvents:"none",filter:"drop-shadow(0 0 3px rgba(0,180,255,.35))"}})}
  </div>
  <div className="relative rounded-[2rem] border border-cyan-300/30 border-t-cyan-300 bg-gradient-to-b from-[#0d1c32] to-[#091426] px-6 pb-6 pt-7 shadow-[0_-8px_28px_-10px_rgba(0,180,255,.65)]">
  <h3 className="text-xl font-bold text-white">Let's stay in touch</h3><p className="mt-2 text-sm leading-relaxed text-slate-300">Get updates, insights and useful resources from WebPulse.</p>
