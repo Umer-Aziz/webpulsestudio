@@ -29,7 +29,7 @@ export default function HeroLoader({ready}:{ready:boolean}){
  const [mounted,setMounted]=useState(false),[expired,setExpired]=useState(false),[minimumElapsed,setMinimumElapsed]=useState(false),[src,setSrc]=useState(""),[viewer,setViewer]=useState(false);
  const reduced=useReducedMotion();
  const modelRef=useRef<HTMLElement|null>(null);
- useEffect(()=>{setMounted(true);const minimum=setTimeout(()=>setMinimumElapsed(true),5000);const timer=setTimeout(()=>setExpired(true),25000);return()=>{clearTimeout(minimum);clearTimeout(timer)}},[]);
+ useEffect(()=>{setMounted(true);const minimum=setTimeout(()=>setMinimumElapsed(true),3000);const timer=setTimeout(()=>setExpired(true),10000);return()=>{clearTimeout(minimum);clearTimeout(timer)}},[]);
  useEffect(()=>{let active=true;const controller=new AbortController();let url="";customElements.whenDefined("model-viewer").then(()=>{if(active)setViewer(true)});waveAsset(controller.signal).then(v=>{if(!active){URL.revokeObjectURL(v);return}url=v;setSrc(v)}).catch(()=>{if(active)setSrc("/webpulse-loader.glb")});return()=>{active=false;controller.abort();if(url)URL.revokeObjectURL(url)}},[]);
  const open=!expired&&(!minimumElapsed||!ready);
  useEffect(()=>{
@@ -61,7 +61,7 @@ export default function HeroLoader({ready}:{ready:boolean}){
  },[open,viewer,src,reduced,mounted]);
  useEffect(()=>{if(!open)return;const old=document.body.style.overflow;document.body.style.overflow="hidden";return()=>{document.body.style.overflow=old}},[open]);
  if(!mounted)return null;
- return createPortal(<AnimatePresence>{open&&<motion.div key="loader" role="status" aria-live="polite" initial={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?0:.7}} style={{position:"fixed",inset:0,zIndex:9999,display:"grid",placeItems:"center",background:"rgba(237,245,255,.88)",backdropFilter:"blur(18px)",color:"#081329"}}>
+ return createPortal(<AnimatePresence>{open&&<motion.div key="loader" role="status" aria-live="polite" initial={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?0:.3}} style={{position:"fixed",inset:0,zIndex:9999,display:"grid",placeItems:"center",background:"rgba(237,245,255,.88)",backdropFilter:"blur(18px)",color:"#081329"}}>
  <div style={{textAlign:"center",width:"min(90vw,340px)"}}>
  <div style={{fontWeight:800,letterSpacing:".08em",color:"#1748a6"}}>WebPulse STUDIO</div>
  <motion.div animate={reduced?{y:0}:{y:[0,-6,0]}} transition={{duration:3,repeat:reduced?0:Infinity,ease:"easeInOut"}} style={{width:"min(270px,70vw)",height:260,margin:"0 auto"}}>
