@@ -37,7 +37,7 @@ export function HeroRobot({onReady}:{onReady?:()=>void}){
  },[loaded,reduced]);
  return <div ref={ref} className="absolute inset-0 pointer-events-none" style={{overflow:"visible"}}>
  <div className="pulse-main-robot absolute inset-0">
- {ready&&createElement("model-viewer",{ref:viewer,src:modelAsset("/webpulse-hero-presenting.glb"),"camera-target":"-0.10m 0.092m -0.070m","min-camera-orbit":"auto auto 0.5m",alt:"WebPulse silver and blue 3D robot","camera-orbit":"-73deg 92deg 2.45m","field-of-view":"18deg","min-field-of-view":"10deg","interpolation-decay":"180","environment-image":"/hero-studio.hdr",exposure:"1.12",loading:"eager",reveal:"auto","interaction-prompt":"none","shadow-intensity":"0",style:{width:"100%",height:"100%",opacity:loaded?1:0,transition:"opacity .6s",pointerEvents:"none"}})}
+ {ready&&createElement("model-viewer",{ref:viewer,src:modelAsset("/webpulse-hero-presenting-optimized.glb"),"camera-target":"-0.10m 0.092m -0.070m","min-camera-orbit":"auto auto 0.5m",alt:"WebPulse silver and blue 3D robot","camera-orbit":"-73deg 92deg 2.45m","field-of-view":"18deg","min-field-of-view":"10deg","interpolation-decay":"180","environment-image":"/hero-studio.hdr",exposure:"1.12",loading:"eager",reveal:"auto","interaction-prompt":"none","shadow-intensity":"0",style:{width:"100%",height:"100%",opacity:loaded?1:0,transition:"opacity .6s",pointerEvents:"none"}})}
  </div></div>
 }
 export default function HeroWelcome({visible}:{visible:boolean}){
