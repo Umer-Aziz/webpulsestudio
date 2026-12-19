@@ -181,12 +181,12 @@
 .picture {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.15, 1);
 }
 .photo:hover .picture {
-  transform: scale(1.025);
+  transform: scale(1.012);
 }
 .expand,
 .close {
@@ -523,7 +523,7 @@
 .thumbnail img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.45s ease;
 }
 .relatedLink:hover img {
@@ -786,3 +786,15 @@
     transition: none !important;
   }
 }
+
+/* Unified WebPulse studio framing, with full design artwork displayed uncropped. */
+.page .photo{background:linear-gradient(145deg,#0b1632,#172a51);border:1px solid rgba(59,130,246,.28);padding:clamp(6px,1vw,14px);border-radius:22px;box-shadow:0 16px 45px #0b1e4233}
+.page .photo .picture{border-radius:12px;object-fit:contain}
+.page .thumbnail{background:#e8efff}
+.page .gallery .caption{align-items:center}
+.page .hero:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,#3b82f6,#06b6d4,transparent);opacity:.58;pointer-events:none}
+.page .city{background:radial-gradient(ellipse at 88% 8%,#dceaff 0%,transparent 58%),linear-gradient(118deg,#fff 15%,#eef4ff 100%)}
+.page .guide{background:radial-gradient(ellipse at 86% 25%,#183969 0%,transparent 60%),#0a1327}
+.page .invite{background:linear-gradient(105deg,#081630,#102951)}
+.page .related{background:#f5f9ff}
+@media(max-width:680px){.page .photo{padding:6px;border-radius:15px}.page .photo .picture{border-radius:9px}}
