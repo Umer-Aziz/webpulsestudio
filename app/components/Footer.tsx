@@ -7,7 +7,7 @@ import { openCalendly } from "@/app/lib/calendly";
 import Link from "next/link";
 import { navLinks } from "@/app/lib/navigation";
 
-const quickLinks = [...navLinks, { href: "/services#explore", label: "Resources / Guides" }];
+const quickLinks = [...navLinks, { href: "/#explore", label: "Resources / Guides" }];
 
 const services = [{label:"Website Design",href:"/services"},{label:"AI & Automation",href:"/ai-automation"},{label:"Website Care Plan",href:"/pricing#care-plan"},{label:"SEO Optimisation",href:"/local-seo"},{label:"Ongoing Maintenance",href:"/website-maintenance"}];
 

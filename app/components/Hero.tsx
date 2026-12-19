@@ -13,8 +13,16 @@ const panels = [{slug:"restaurant",name:"Ember & Oak",position:"pulse-panel-one"
 let introPlayed = false;
 
 export default function Hero(){
- const [showIntro] = useState(() => !introPlayed);
- useEffect(() => { introPlayed = true; }, []);
+ const [showIntro, setShowIntro] = useState(false);
+ useEffect(() => {
+   if (introPlayed) return;
+   // Next updates the fragment at navigation commit, after the first render.
+   const frame = requestAnimationFrame(() => {
+     introPlayed = true;
+     if (!window.location.hash) setShowIntro(true);
+   });
+   return () => cancelAnimationFrame(frame);
+ }, []);
  const reduced=useReducedMotion();
  const [robotReady,setRobotReady]=useState(false);
  const onRobotReady=useCallback(()=>setRobotReady(true),[]);

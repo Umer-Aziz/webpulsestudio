@@ -18,10 +18,10 @@ const inter = Inter({
 // Old bookmarks use fragments, which are never sent to the server.
 // Resolve them before the homepage loader mounts, preserving campaign queries.
 const legacySections = {
-  ...Object.fromEntries(navLinks.map(({ href }) => [href.slice(1), href])),
-  process: "/services#process",
-  explore: "/services#explore",
-  testimonials: "/pricing#testimonials",
+  ...Object.fromEntries(navLinks.map(({ href }) => ["/#" + href.slice(1), href])),
+  "/#testimonials": "/pricing#testimonials",
+  "/services#process": "/#process",
+  "/services#explore": "/#explore",
 };
 
 export const metadata: Metadata = {
@@ -90,8 +90,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
           (() => {
-            if (location.pathname === "/" && location.hash) {
-              const target = ${JSON.stringify(legacySections)}[location.hash.slice(1)];
+            if (location.hash) {
+              const target = ${JSON.stringify(legacySections)}[location.pathname + location.hash];
               if (typeof target === "string") {
                 const url = new URL(target, location.origin);
                 url.search = location.search;
