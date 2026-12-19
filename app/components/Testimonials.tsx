@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { motion } from "framer-motion";
 
@@ -49,7 +50,7 @@ return <section id="testimonials" data-nav-theme="light" className="relative ove
 <span className="inline-flex rounded-full border border-[#93b9e8] px-4 py-2 text-xs font-bold tracking-widest text-[#2563eb]">● LIMITED AVAILABILITY</span>
 <h2 className="mt-5 text-4xl font-black leading-tight tracking-tight sm:text-5xl">Become a <span className="block text-[#2563eb]">Founding Client</span></h2>
 <p className="mt-4 max-w-lg leading-relaxed text-[#475569]">We&apos;re accepting a small number of founding clients who get premium quality at a reduced rate — in exchange for an honest review after launch.</p>
-<div className="mt-6 flex flex-wrap items-center gap-4"><a href="#contact" className="rounded-full bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] px-5 py-3 text-sm font-bold text-white hover:brightness-110">Claim Founding Client Spot →</a><span className="text-xs text-[#475569]">Limited founding client availability</span></div>
+<div className="mt-6 flex flex-wrap items-center gap-4"><Link href="/contact" className="rounded-full bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] px-5 py-3 text-sm font-bold text-white hover:brightness-110">Claim Founding Client Spot →</Link><span className="text-xs text-[#475569]">Limited founding client availability</span></div>
 </motion.div>
 <div className="grid gap-3">{benefits.map(b=><motion.div key={b.title} whileHover={{y:-2}} className="flex items-center gap-4 rounded-2xl border border-[#d6e5f5] bg-[#ffffff] p-4"><div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#2563eb]">{b.icon}</div><div><h3 className="text-lg font-bold">{b.title}</h3><p className="mt-1 text-sm text-[#475569]">{b.description}</p></div></motion.div>)}</div>
 <div className="relative flex min-h-[270px] items-center justify-center overflow-hidden rounded-3xl border border-[#93b9e8] bg-[#eff6ff] p-6" style={{perspective:900,backgroundImage:"radial-gradient(ellipse at 50% 15%,#345a87,transparent 75%)"}}><div className="absolute bottom-0 h-20 w-full bg-[#c7ddf5]" style={{clipPath:"polygon(0 65%,60% 0,100% 30%,100% 100%,0 100%)"}}/><div className="relative w-full" style={{transform:"rotateY(-19deg) rotateZ(-8deg)"}}><div className="overflow-hidden rounded-lg border-[6px] border-[#111116] shadow-2xl"><img src="/portfolio/saas.webp" alt="Illustrative WebPulse website concept" className="aspect-[16/10] w-full object-cover"/></div><div className="mx-auto h-3 w-[110%] -translate-x-[4.5%] rounded-b-xl bg-gradient-to-b from-[#aaa6b2] to-[#393640]"/></div></div>

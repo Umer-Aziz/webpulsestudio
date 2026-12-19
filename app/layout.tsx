@@ -4,8 +4,9 @@ import Script from "next/script";
 import WebsiteAssistant from "@/app/components/WebsiteAssistant";
 import BackToTop from "@/app/components/BackToTop";
 import StructuredData from "@/app/components/StructuredData";
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { navLinks, siteUrl } from "./lib/navigation";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,7 +15,17 @@ const inter = Inter({
   display: "swap",
 });
 
+// Old bookmarks use fragments, which are never sent to the server.
+// Resolve them before the homepage loader mounts, preserving campaign queries.
+const legacySections = {
+  ...Object.fromEntries(navLinks.map(({ href }) => [href.slice(1), href])),
+  process: "/services#process",
+  explore: "/services#explore",
+  testimonials: "/pricing#testimonials",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Webpulse Studio | Web Design & AI Automation Agency Leeds",
     template: "%s | Webpulse Studio",
@@ -25,14 +36,14 @@ export const metadata: Metadata = {
   creator: "Webpulse Studio",
   publisher: "Webpulse Studio",
   alternates: {
-    canonical: "https://webpulsestudio.co.uk",
+    canonical: siteUrl,
   },
   openGraph: {
     title: "Webpulse Studio | Web Design & AI Automation Agency Leeds",
     description:
       "Custom websites, AI agents and business automation for UK businesses. Leeds & Yorkshire web design agency. Free strategy call.",
     type: "website",
-    url: "https://webpulsestudio.co.uk",
+    url: siteUrl,
     locale: "en_GB",
     siteName: "Webpulse Studio",
   },
@@ -69,17 +80,42 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB" className={`${inter.variable} scroll-smooth`}>
+    <html
+      lang="en-GB"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} scroll-smooth`}
+    >
       <head>
-        <script dangerouslySetInnerHTML={{__html: `(()=>{const nav=performance.getEntriesByType("navigation")[0];if(nav?.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);const top=()=>window.scrollTo({top:0,left:0,behavior:"instant"});top();window.addEventListener("pageshow",top,{once:true});})();`}} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+          (() => {
+            if (location.pathname === "/" && location.hash) {
+              const target = ${JSON.stringify(legacySections)}[location.hash.slice(1)];
+              if (typeof target === "string") {
+                const url = new URL(target, location.origin);
+                url.search = location.search;
+                location.replace(url);
+                return;
+              }
+            }
+            if (location.hash || performance.getEntriesByType("navigation")[0]?.type !== "reload") return;
+            history.scrollRestoration = "manual";
+            const top = () => window.scrollTo({top: 0, left: 0, behavior: "instant"});
+            top();
+            window.addEventListener("pageshow", top, {once: true});
+          })();
+        `,
+          }}
+        />
         <link
           rel="stylesheet"
           href="https://assets.calendly.com/assets/external/widget.css"
         />
       </head>
       <body className="antialiased overflow-x-hidden" suppressHydrationWarning>
-        <Analytics/>
-        <SpeedInsights/>
+        <Analytics />
+        <SpeedInsights />
         <StructuredData />
         {children}
         <BackToTop />

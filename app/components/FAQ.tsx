@@ -59,7 +59,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="relative overflow-hidden bg-[#f6faff] pt-10 pb-8 lg:pt-14 lg:pb-10">
+    <section id="faq" className="relative overflow-hidden bg-[#f6faff] pt-28 pb-8 lg:pt-32 lg:pb-10">
       <script
         type="application/ld+json"
         // JSON-LD structured data for rich FAQ search results.
@@ -93,12 +93,12 @@ export default function FAQ() {
             <span className="mb-4 inline-flex rounded-full border border-[#bfdbfe] bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563eb] shadow-sm">
               FAQ
             </span>
-            <h2 className="mb-4 text-3xl font-black leading-tight text-[#020617] sm:text-4xl">
+            <h1 className="mb-4 text-3xl font-black leading-tight text-[#020617] sm:text-4xl">
               Questions,
               <span className="block bg-gradient-to-r from-[#2563eb] via-[#0891b2] to-[#6366f1] bg-clip-text text-transparent">
                 Answered Clearly
               </span>
-            </h2>
+            </h1>
             <p className="mb-6 text-[#475569] leading-relaxed">
               Everything clients usually ask before starting, explained simply so you can move forward with confidence.
             </p>

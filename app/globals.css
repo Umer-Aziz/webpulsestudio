@@ -145,9 +145,14 @@ body {
 .pulse-adaptive-nav[data-theme="dark"] nav a,.pulse-adaptive-nav[data-theme="dark"] [aria-label="WebPulse Studio - go to home"] span{color:#e2e8f0}
 .pulse-adaptive-nav[data-theme="dark"] [aria-label="WebPulse Studio - go to home"] .bg-clip-text{background:none;-webkit-text-fill-color:#f8fafc;color:#f8fafc}
 .pulse-adaptive-nav[data-theme="dark"] button[aria-expanded] span{background:#e2e8f0}
-.pulse-adaptive-nav[data-theme="dark"] .lg\:hidden.bg-white{background:#0d1728;border-color:#334155}
-.pulse-adaptive-nav[data-theme="dark"] .lg\:hidden.bg-white a{color:#e2e8f0;border-color:#334155}
-.pulse-adaptive-nav[data-theme="dark"] nav a:hover,.pulse-adaptive-nav[data-theme="dark"] .lg\:hidden.bg-white a:hover{color:#93c5fd}
+.pulse-adaptive-nav[data-theme="dark"] [data-mobile-nav]{background:#0d1728;border-color:#334155}
+.pulse-adaptive-nav[data-theme="dark"] [data-mobile-nav] a{color:#e2e8f0;border-color:#334155}
+.pulse-adaptive-nav[data-theme="dark"] nav a:hover,.pulse-adaptive-nav[data-theme="dark"] [data-mobile-nav] a:hover{color:#93c5fd}
+
+/* Keep the current page visible in both menu layouts. */
+.pulse-adaptive-nav a[aria-current="page"] { color: #1d4ed8; font-weight: 700; }
+.pulse-adaptive-nav[data-theme="dark"] a[aria-current="page"] { color: #93c5fd; }
+.pulse-adaptive-nav nav a[aria-current="page"] span { width: 100%; }
 
 /* Replay section titles without changing their layout or hiding content before hydration. */
 @keyframes pulseHeadingReveal{from{opacity:.12;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}

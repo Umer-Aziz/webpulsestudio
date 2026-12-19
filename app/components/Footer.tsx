@@ -4,18 +4,12 @@ import FooterGuardian from "./FooterGuardian";
 import { motion } from "framer-motion";
 import { openCalendly } from "@/app/lib/calendly";
 
-const navLinks = [
-  { href: "/#services", label: "Services" },
-  { href: "/#ai-automation", label: "AI & Automation" },
-  { href: "/#explore", label: "Resources / Guides" },
-  { href: "/#portfolio", label: "Portfolio" },
-  { href: "/#pricing", label: "Pricing" },
-  { href: "/#about", label: "About" },
-  { href: "/#faq", label: "FAQ" },
-  { href: "/#contact", label: "Contact" },
-];
+import Link from "next/link";
+import { navLinks } from "@/app/lib/navigation";
 
-const services = [{label:"Website Design",href:"/#services"},{label:"AI & Automation",href:"/#ai-automation"},{label:"Website Care Plan",href:"/#pricing"},{label:"SEO Optimisation",href:"/local-seo"},{label:"Ongoing Maintenance",href:"/website-maintenance"}];
+const quickLinks = [...navLinks, { href: "/services#explore", label: "Resources / Guides" }];
+
+const services = [{label:"Website Design",href:"/services"},{label:"AI & Automation",href:"/ai-automation"},{label:"Website Care Plan",href:"/pricing#care-plan"},{label:"SEO Optimisation",href:"/local-seo"},{label:"Ongoing Maintenance",href:"/website-maintenance"}];
 
 const social = [
   {
@@ -71,7 +65,7 @@ export default function Footer() {
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 pb-12 pt-24 sm:px-6 lg:px-8 lg:pb-14 lg:pt-24">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           <div>
-            <a href="/" className="group mb-4 inline-flex items-center gap-3">
+            <Link href="/" className="group mb-4 inline-flex items-center gap-3">
               <div className="relative">
                 <svg width="40" height="24" viewBox="0 0 46 28" fill="none">
                   <path
@@ -92,7 +86,7 @@ export default function Footer() {
                   Studio
                 </span>
               </span>
-            </a>
+            </Link>
 
             <p className="max-w-xs text-sm leading-relaxed text-white/60">
               A digital studio helping businesses build modern websites, automate workflows and grow online.
@@ -120,14 +114,15 @@ export default function Footer() {
               Quick Links
             </h4>
             <ul className="space-y-2">
-              {navLinks.map((link) => (
+              {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
+                    prefetch={false}
                     href={link.href}
                     className="text-sm text-white/62 transition-colors duration-200 hover:text-white"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -140,7 +135,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {services.map((s) => (
                 <li key={s.href}>
-                  <a href={s.href} className="text-sm text-slate-300 hover:text-white">{s.label}</a>
+                  <Link prefetch={false} href={s.href} className="text-sm text-slate-300 hover:text-white">{s.label}</Link>
                 </li>
               ))}
             </ul>
@@ -183,13 +178,13 @@ export default function Footer() {
               { label: "Privacy Policy", href: "/privacy" },
               { label: "Terms of Service", href: "/terms" },
             ].map((item) => (
-              <a
+              <Link
                 key={item.label}
                 href={item.href}
                 className="text-xs text-white/35 transition-colors duration-200 hover:text-white/70"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

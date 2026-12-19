@@ -154,7 +154,7 @@ export default function Services() {
   const welcomeRef=useRef<HTMLDivElement>(null);
   const welcomeVisible=useInView(welcomeRef,{amount:.35});
   return (
-    <section id="services" className="relative overflow-hidden bg-[#0a0f17] py-12 lg:py-16">
+    <section id="services" data-nav-theme="dark" className="relative overflow-hidden bg-[#0a0f17] pt-28 pb-12 lg:pt-32 lg:pb-16">
       {/* base canvas */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -212,12 +212,12 @@ export default function Services() {
           <span className="mb-4 inline-flex items-center rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7dd3fc]">
             Services
           </span>
-          <h2 className="mb-5 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl xl:text-6xl">
+          <h1 className="mb-5 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl xl:text-6xl">
             Designed to attract.
             <span className="block bg-gradient-to-r from-[#93c5fd] via-[#67e8f9] to-[#a5b4fc] bg-clip-text text-transparent">
               Built to convert.
             </span>
-          </h2>
+          </h1>
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/70">
             We design each touchpoint to remove friction and increase trust, so more of
             the right visitors enquire, book and become long-term customers.
