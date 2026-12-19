@@ -71,6 +71,66 @@ function PulseLogo({
 }
 
 /* ─── Navbar ─────────────────────────────────────────────────────── */
+function deepestSection(sections: HTMLElement[]) {
+  return sections.reduce<HTMLElement | undefined>(
+    (best, el) => (!best || best.contains(el) ? el : best),
+    undefined,
+  );
+}
+
+function resolveNavTheme(
+  sections: HTMLElement[],
+  x: number,
+  y: number,
+  readColor: (color: string) => boolean | undefined,
+  fallback: boolean,
+) {
+  const matches = sections.filter((el) => {
+    const r = el.getBoundingClientRect();
+    return r.top <= y && r.bottom > y && r.left <= x && r.right > x;
+  });
+
+  // A nested card/gallery must not override the surrounding section's theme.
+  // Only another explicit theme marker can override an explicit ancestor.
+  const themed = deepestSection(
+    matches.filter((el) => el.dataset.navTheme === "light" || el.dataset.navTheme === "dark"),
+  );
+  if (themed) return themed.dataset.navTheme === "dark";
+
+  // For older, unmarked sections, skip transparent wrappers and inspect their
+  // actual background rather than the content of individual cards or images.
+  for (let section = deepestSection(matches); section && section !== document.body; section = section.parentElement ?? undefined) {
+    const color = readColor(getComputedStyle(section).backgroundColor);
+    if (color !== undefined) return color;
+  }
+  return fallback;
+}
+
+function createBackgroundReader() {
+  const cache = new Map<string, boolean | undefined>();
+  let context: CanvasRenderingContext2D | null = null;
+
+  return (color: string): boolean | undefined => {
+    if (cache.has(color)) return cache.get(color);
+    // Tailwind may emit OKLab/OKLCH or color() values. Normalize through the
+    // browser rather than interpreting their numeric channels as RGB.
+    if (!context) {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+      context = canvas.getContext("2d", { willReadFrequently: true });
+    }
+    if (!context) return undefined;
+    context.clearRect(0, 0, 1, 1);
+    context.fillStyle = "transparent";
+    context.fillStyle = color;
+    context.fillRect(0, 0, 1, 1);
+    const [r, g, b, alpha] = context.getImageData(0, 0, 1, 1).data;
+    const theme = alpha > 0 ? r * 0.2126 + g * 0.7152 + b * 0.0722 < 128 : undefined;
+    cache.set(color, theme);
+    return theme;
+  };
+}
+
 export default function Navbar() {
   const [dark, setDark] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -81,42 +141,20 @@ export default function Navbar() {
   /* ── Scroll-based blur ── */
   useEffect(() => {
     let frame = 0;
+    const readColor = createBackgroundReader();
     const update = () => {
       setScrolled(window.scrollY > 60);
       const header = document.querySelector<HTMLElement>("[data-adaptive-nav]");
       const y = header
         ? header.offsetTop + Math.min(header.offsetHeight, 64) / 2
         : 40;
+      const x = window.innerWidth / 2;
       const sections = Array.from(
         document.querySelectorAll<HTMLElement>(
           "main section, main > div, footer, [data-nav-theme]",
         ),
       );
-      const matches = sections.filter((el) => {
-        const r = el.getBoundingClientRect();
-        return r.top <= y && r.bottom > y && r.width > 0;
-      });
-      const section = matches.reduce<HTMLElement | undefined>(
-        (best, el) => (!best || best.contains(el) ? el : best),
-        undefined,
-      );
-      if (!section) {
-        setDark(!isHome);
-        return;
-      }
-      const explicit = section.dataset.navTheme;
-      if (explicit) {
-        setDark(explicit === "dark");
-        return;
-      }
-      const color = getComputedStyle(section)
-        .backgroundColor.match(/[\d.]+/g)
-        ?.map(Number);
-      setDark(
-        color && color.length >= 3 && (color[3] ?? 1) > 0
-          ? color[0] * 0.2126 + color[1] * 0.7152 + color[2] * 0.0722 < 128
-          : !isHome,
-      );
+      setDark(resolveNavTheme(sections, x, y, readColor, !isHome));
     };
     const onScroll = () => {
       cancelAnimationFrame(frame);
