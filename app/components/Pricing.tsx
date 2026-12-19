@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { openCalendly } from "@/app/lib/calendly";
 
 interface Plan {
@@ -93,153 +94,105 @@ const includedForAll = [
   "Analytics and tracking setup",
 ];
 
-export default function Pricing() {
+const aiPlans: Plan[] = [
+  {name:"AI Chatbots & RAG",price:"Custom quote",tagline:"Customer support and knowledge retrieval",features:["Customer support","Document retrieval","Source citations"],timeline:"Scope agreed together",idealFor:"Businesses needing intelligent customer assistance",cta:"Discuss your project",popular:false},
+  {name:"Agentic AI & Integrations",price:"Custom quote",tagline:"Connected applications and intelligent agents",features:["Tool-using agents","Human approvals","Connected applications"],timeline:"Scope agreed together",idealFor:"Businesses connecting AI to existing tools",cta:"Discuss your project",popular:false},
+  {name:"Business & Workflow Automation",price:"Custom quote",tagline:"Streamline repetitive business tasks",features:["CRM workflows","Onboarding","Reporting","Repetitive task automation"],timeline:"Scope agreed together",idealFor:"Businesses streamlining operations",cta:"Discuss your project",popular:false},
+];
+const websiteGoals = ["Build a professional online presence","Generate more enquiries or bookings","Sell products or services online","Integrate tools (CRM, email, etc.)"];
+const aiGoals = ["Answer customer questions","Connect AI to business tools","Automate repetitive tasks","Not sure yet"];
+const websitePreviews = [
+  [{src:"/portfolio/advisory.webp",name:"Sterling Advisory"},{src:"/portfolio/trades.webp",name:"Northline Plumbing"},{src:"/portfolio/restaurant.webp",name:"Ember & Oak"}],
+  [{src:"/portfolio/saas.webp",name:"CloudSync"},{src:"/portfolio/property.webp",name:"Yorkshire Homes"},{src:"/portfolio/dental.webp",name:"Aurelia Dental"}],
+  [{src:"/portfolio/fashion.webp",name:"Velora Fashion"},{src:"/portfolio/fitness.webp",name:"Peak Fitness"},{src:"/portfolio/saas.webp",name:"CloudSync"}],
+];
+const aiPreviews = [
+  [{src:"/ai/02.webp",name:"AI chatbots"},{src:"/ai/03.webp",name:"Knowledge assistants"},{src:"/ai/01.webp",name:"Intelligent agents"}],
+  [{src:"/ai/01.webp",name:"Intelligent agents"},{src:"/ai/06.webp",name:"Custom integrations"},{src:"/ai/03.webp",name:"Knowledge assistants"}],
+  [{src:"/ai/04.webp",name:"Workflow automation"},{src:"/ai/05.webp",name:"Business automation"},{src:"/ai/06.webp",name:"Connected systems"}],
+];
+const primary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0647ed] px-5 py-3 text-sm font-bold text-white shadow-[0_6px_20px_#0647ed36] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
+const secondary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/90 bg-white/80 px-4 py-2 text-sm font-bold text-slate-800 shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
+const panel = "min-w-0 rounded-[24px] border border-white/90 bg-white/55 p-4 shadow-sm backdrop-blur-xl sm:p-6";
+const careFeatures = [
+  { title:"Monthly security scans & hardening",short:"Security",icon:"shield" },
+  { title:"Daily automated cloud backups",short:"Backups",icon:"cloud" },
+  { title:"Performance monitoring & monthly report",short:"Performance",icon:"speed" },
+  { title:"Plugin & software updates handled",short:"Updates",icon:"refresh" },
+  { title:"Priority support — fixes within 24 hrs",short:"Support",icon:"message" },
+  { title:"Minor content edits included",short:"Content edits",icon:"edit" },
+];
+function CareIcon({ name }: { name: string }) {
+  const paths:Record<string,string>={shield:"M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z M8 12l3 3 5-6",cloud:"M6 17h12a4 4 0 0 0 .5-8 6 6 0 0 0-11-2A5 5 0 0 0 6 17 M12 10v10m-3-3 3 3 3-3",speed:"M4 17a8 8 0 1 1 16 0 M12 14l4-5 M7 17h10",refresh:"M20 11a8 8 0 1 0-2 6 M20 4v7h-7",message:"M4 5h16v12h-9l-5 4v-4H4z M8 9h8 M8 13h5",edit:"M4 20h5L20 9l-5-5L4 15z M13 6l5 5"};
+  return <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>;
+}
+
+function PreviewCarousel({ items, ai }: { items: {src:string;name:string}[]; ai:boolean }) {
+  const [index,setIndex]=useState(0);
+  const [paused,setPaused]=useState(false);
+  const [focused,setFocused]=useState(false);
+  const [pageVisible,setPageVisible]=useState(true);
+  const region=useRef<HTMLDivElement>(null);
+  const visible=useInView(region,{amount:"some"});
+  const reduced=useReducedMotion();
+  const rx=useMotionValue(0),ry=useMotionValue(0);
+  const rotateX=useSpring(rx,{stiffness:180,damping:26}),rotateY=useSpring(ry,{stiffness:180,damping:26});
+  const autoplay=visible&&pageVisible&&!paused&&!focused&&!reduced;
+  const item=items[index];
+  useEffect(()=>{const sync=()=>setPageVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync);},[]);
+  useEffect(()=>{if(!autoplay)return;const timer=window.setTimeout(()=>{if(!document.hidden)setIndex(v=>(v+1)%items.length);},3000);return()=>window.clearTimeout(timer);},[index,autoplay,items.length]);
+  function move(e:PointerEvent<HTMLDivElement>){if(reduced||e.pointerType!=="mouse")return;const bounds=e.currentTarget.getBoundingClientRect();rx.set((.5-(e.clientY-bounds.top)/bounds.height)*5);ry.set(((e.clientX-bounds.left)/bounds.width-.5)*5);}
+  return <div ref={region} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocused(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}} className="relative flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-white/90 bg-gradient-to-br from-[#f6fbff] via-[#c5dcf6] to-[#87b5f5] p-4 sm:p-5">
+    <div aria-hidden="true" className="pointer-events-none absolute -bottom-[40%] -right-[24%] h-[120%] w-[85%] rotate-[-25deg] rounded-[40%] border-[40px] border-white/30"/>
+    <div className="relative mb-3 flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-bold uppercase tracking-widest text-blue-900">{ai?"AI capability preview":"Design concept preview"}</span><span className="flex items-center gap-2 text-xs font-semibold text-blue-900"><i className={`h-2 w-2 rounded-full bg-blue-600 ${autoplay?"wp-price-pulse":""}`}/>{autoplay?"Auto showcase":"Preview"}</span></div>
+    <div onPointerMove={move} onPointerLeave={()=>{rx.set(0);ry.set(0);}} className="relative flex flex-1 items-center justify-center py-3" style={{perspective:1100}}>
+      <motion.div style={{rotateX,rotateY}} className="w-full max-w-[490px] rounded-xl border border-white bg-white p-1.5 shadow-[0_20px_35px_-15px_#193b687f] sm:p-2"><div className="flex h-6 items-center gap-1.5 px-1.5"><i className="h-1.5 w-1.5 rounded-full bg-slate-300"/><i className="h-1.5 w-1.5 rounded-full bg-slate-300"/><i className="h-1.5 w-1.5 rounded-full bg-slate-300"/><span className="mx-auto h-2 w-1/3 rounded-full bg-slate-200"/></div><div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-[#101114]"><AnimatePresence initial={false} mode="sync"><motion.div key={item.src} initial={reduced?false:{opacity:0,x:14}} animate={{opacity:1,x:0}} exit={{opacity:0,x:reduced?0:-14}} transition={{duration:reduced?0:.42,ease:[.22,1,.36,1]}} className="absolute inset-0"><Image src={item.src} alt={`${item.name} illustrative concept`} fill unoptimized sizes="(max-width: 768px) 90vw, 450px" className="object-contain"/></motion.div></AnimatePresence></div></motion.div>
+    </div>
+    <div className="relative mt-2 flex flex-wrap items-center justify-between gap-2"><div><p className="text-sm font-bold text-[#101828]">{item.name}</p><p className="text-xs text-slate-700">Illustrative concept · {index+1} / {items.length}</p></div><div className="flex gap-1.5"><button type="button" aria-label="Previous preview" onClick={()=>setIndex(v=>(v+items.length-1)%items.length)} className={secondary}>←</button><button type="button" aria-label={reduced?"Autoplay disabled by reduced-motion preference":paused?"Resume previews":"Pause previews"} aria-pressed={paused||!!reduced} disabled={!!reduced} onClick={()=>setPaused(v=>!v)} className={`${secondary} disabled:opacity-50`}>{paused||reduced?"▶":"Ⅱ"}</button><button type="button" aria-label="Next preview" onClick={()=>setIndex(v=>(v+1)%items.length)} className={primary}>→</button></div></div>
+    <div className="relative mt-2 flex gap-1.5">{items.map((preview,i)=><button key={preview.src} type="button" aria-label={`Show ${preview.name}`} aria-current={i===index?"true":undefined} onClick={()=>setIndex(i)} className="flex-1 py-2 focus-visible:outline-2 focus-visible:outline-blue-600"><span className="relative block h-1 overflow-hidden rounded-full bg-white/75">{i===index&&<motion.span key={`${index}-${autoplay}`} initial={{width:autoplay?"0%":"100%"}} animate={{width:"100%"}} transition={{duration:autoplay?3:0,ease:"linear"}} className="absolute inset-y-0 left-0 rounded-full bg-[#0647ed]"/>}</span></button>)}</div>
+  </div>;
+}
+
+function PlanComparison({ list,selected,ai,expanded,onToggle,onSelect }: { list:Plan[];selected:number;ai:boolean;expanded:boolean;onToggle:()=>void;onSelect:(index:number)=>void }) {
+  const reduced=useReducedMotion();
+  return <section className={`${panel} mt-3`} aria-labelledby="pricing-comparison-title"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 id="pricing-comparison-title" className="text-xl font-black tracking-tight">Compare all package details</h2><p className="mt-1 text-sm text-slate-600">See the full scope of each option before booking.</p></div><button type="button" aria-expanded={expanded} aria-controls="pricing-comparison" onClick={onToggle} className={secondary}>{expanded?"Hide comparison −":"Compare packages +"}</button></div><AnimatePresence initial={false}>{expanded&&<motion.div id="pricing-comparison" initial={reduced?false:{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:reduced?"auto":0,opacity:0}} transition={{duration:reduced?0:.3,ease:"easeInOut"}} className="overflow-hidden"><div className="mt-5 hidden overflow-x-auto md:block"><table className="w-full table-fixed border-separate border-spacing-0 text-left text-sm"><thead><tr><th scope="col" className="w-[17%] border-b border-slate-200 px-3 py-4 text-slate-600">Package</th>{list.map((p,i)=><th scope="col" key={p.name} className={`border-b border-slate-200 p-4 align-top ${i===selected?"rounded-t-xl bg-blue-100/80":""}`}><span className="block text-lg font-black">{p.name}</span><span className="mt-1 block text-base font-bold text-blue-800">{p.price}</span>{i===selected&&<span className="mt-1 block text-xs font-semibold text-blue-800">Selected package</span>}</th>)}</tr></thead><tbody><tr><th scope="row" className="border-b border-slate-200 p-3 align-top text-slate-600">Best for</th>{list.map((p,i)=><td key={p.name} className={`border-b border-slate-200 p-4 align-top ${i===selected?"bg-blue-100/80":""}`}>{p.idealFor}</td>)}</tr><tr><th scope="row" className="border-b border-slate-200 p-3 align-top text-slate-600">Included features</th>{list.map((p,i)=><td key={p.name} className={`border-b border-slate-200 p-4 align-top ${i===selected?"bg-blue-100/80":""}`}><ul className="space-y-2">{p.features.map(feature=><li key={feature} className="flex items-start gap-2"><span className="font-bold text-blue-700">✓</span>{feature}</li>)}</ul></td>)}</tr><tr><th scope="row" className="p-3 align-top text-slate-600">{ai?"Project scope":"Typical delivery"}</th>{list.map((p,i)=><td key={p.name} className={`p-4 align-top ${i===selected?"bg-blue-100/80":""}`}>{p.timeline}<div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>onSelect(i)} className={secondary}>Select</button><button type="button" onClick={openCalendly} className={primary}>{p.cta}</button></div></td>)}</tr></tbody></table></div><div className="mt-4 grid gap-3 md:hidden">{list.map((p,i)=><article key={p.name} className={`rounded-xl border p-4 ${selected===i?"border-[#0647ed] bg-blue-100/70":"border-white bg-white/70"}`}><h3 className="text-lg font-black">{p.name}</h3><p className="mt-1 font-bold text-blue-800">{p.price}</p><p className="mt-2 text-sm text-slate-700">{p.idealFor}</p><ul className="mt-3 space-y-2 text-sm">{p.features.map(feature=><li key={feature} className="flex items-start gap-2"><span className="text-blue-800">✓</span>{feature}</li>)}</ul><p className="mt-3 text-sm font-semibold">{p.timeline}</p><div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>onSelect(i)} className={secondary}>Select</button><button type="button" onClick={openCalendly} className={primary}>{p.cta}</button></div></article>)}</div></motion.div>}</AnimatePresence></section>;
+}
+
+function CarePlan({ care,onToggle,ai }: {care:boolean;onToggle:()=>void;ai:boolean}) {
+  const reduced=useReducedMotion();
+  const ref=useRef<HTMLDivElement>(null);
+  const visible=useInView(ref,{amount:"some"});
+  return <div id="care-plan" ref={ref} className={`mt-8 scroll-mt-24 ${ai?"hidden target:block":""}`}><section data-nav-theme="dark" className="relative isolate overflow-hidden rounded-[28px] bg-[#101114] p-5 text-white sm:p-8 lg:p-10"><div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-32 -z-10 h-96 w-96 rounded-full border-[65px] border-[#2563eb]/20"/><div className="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]"><div><div className="flex flex-wrap gap-2"><span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold text-blue-200">Optional add-on</span><span className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-xs font-semibold text-emerald-200">No lock-in · 30 days’ written notice</span></div><h2 className="mt-4 text-3xl font-black tracking-[-.035em] sm:text-4xl">Website <span className="text-[#8fc3ff]">Care Plan.</span></h2><div className="mt-3 flex items-baseline gap-2"><span className="text-5xl font-black">£149</span><span className="text-sm text-slate-300">/ month</span></div><p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300">Keep your website secure, updated and performing month after month while you focus on running your business.</p><p className="mt-3 text-sm text-slate-300">Add to any package or start as a standalone service after launch.</p><div className="mt-5 flex flex-wrap gap-2"><button type="button" onClick={openCalendly} className={primary}>Add Care Plan →</button>{!ai&&<button type="button" onClick={onToggle} aria-pressed={care} className="min-h-11 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-blue-300">{care?"✓ Included in estimate":"Include in my estimate +"}</button>}</div><p className="mt-3 text-xs text-slate-400">Cancel with 30 days’ written notice.</p></div><div className="min-w-0 rounded-[22px] border border-white/15 bg-[#162338]/90 p-3 sm:p-4"><div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3"><div><h3 className="text-sm font-bold">Website care dashboard</h3><p className="mt-1 text-xs text-slate-400">Illustrative service overview · not live data</p></div><span className="flex items-center gap-1.5 text-xs font-semibold text-blue-200"><i className={`h-2 w-2 rounded-full bg-blue-400 ${visible&&!reduced?"wp-price-pulse":""}`}/>Care plan</span></div><div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">{careFeatures.map((feature,i)=><motion.div key={feature.title} initial={reduced?false:{opacity:.6,y:5}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.1}} transition={{duration:reduced?0:.3,delay:reduced?0:i*.045}} className="min-w-0 rounded-xl border border-white/10 bg-white/5 p-3"><div className="flex items-center justify-between gap-2"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/20 text-blue-200"><CareIcon name={feature.icon}/></span><span className="text-[10px] font-semibold text-blue-200">Included</span></div><p className="mt-2 text-sm font-bold">{feature.short}</p><p className="mt-1 text-xs leading-relaxed text-slate-300">{feature.title}</p><div aria-hidden="true" className="mt-3 h-1 overflow-hidden rounded-full bg-white/10">{visible&&!reduced?<motion.div animate={{x:["-100%","240%"]}} transition={{duration:2.8,repeat:Infinity,delay:i*.23,ease:"linear"}} className="h-full w-1/3 rounded-full bg-blue-400/60"/>:<div className="h-full w-full bg-blue-400/40"/>}</div></motion.div>)}</div></div></div></section></div>;
+}
+
+export default function Pricing(){
   const [ai,setAi]=useState(false);
   const [choice,setChoice]=useState(1);
   const [expanded,setExpanded]=useState(false);
-  const options=ai?["Answer customer questions","Connect AI to business tools","Automate repetitive tasks","Not sure yet"]:["Build a professional online presence","Generate more enquiries or bookings","Sell products or services online","Integrate tools (CRM, email, etc.)"];
-  const aiPlans=[
-    {name:"AI Chatbots & RAG",price:"Custom quote",tagline:"Customer support and knowledge retrieval",features:["Customer support","Document retrieval","Source citations"],timeline:"Scope agreed together",idealFor:"Businesses needing intelligent customer assistance",cta:"Discuss your project",popular:false},
-    {name:"Agentic AI & Integrations",price:"Custom quote",tagline:"Connected applications and intelligent agents",features:["Tool-using agents","Human approvals","Connected applications"],timeline:"Scope agreed together",idealFor:"Businesses connecting AI to existing tools",cta:"Discuss your project",popular:false},
-    {name:"Business & Workflow Automation",price:"Custom quote",tagline:"Streamline repetitive business tasks",features:["CRM workflows","Onboarding","Reporting","Repetitive task automation"],timeline:"Scope agreed together",idealFor:"Businesses streamlining operations",cta:"Discuss your project",popular:false}
-  ];
+  const [care,setCare]=useState(false);
+  const reduced=useReducedMotion();
+  const options=ai?aiGoals:websiteGoals;
   const list:Plan[]=ai?aiPlans:plans;
   const selected=choice===3?(ai?1:2):choice;
   const featured=list[selected];
-  const images=ai?["/ai/02.webp","/ai/01.webp","/ai/04.webp"]:["/portfolio/advisory.webp","/portfolio/saas.webp","/portfolio/fashion.webp"];
-  return <section id="pricing" data-nav-theme="dark" className="relative overflow-hidden bg-[#121119] pt-28 pb-16 text-[#f1eff6] lg:pt-32 lg:pb-24">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{background:"radial-gradient(ellipse at 90% 0%,#39304b 0%,transparent 35%)"}}/>
-    <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-      <header className="mb-9 text-center">
-        <span className="inline-block rounded-full border border-[#51465f] px-5 py-2 text-xs font-bold tracking-[.16em] text-[#cdbbe9]">PACKAGES &amp; SOLUTIONS</span>
-        <h1 className="mt-5 text-3xl font-black tracking-tight sm:text-5xl">Website Packages &amp; AI Automations</h1>
-        <p className="mt-3 text-base text-[#bbb7c7] sm:text-lg">Choose a package, or tell us your goals and we’ll recommend the right fit.</p>
-        <div className="mx-auto mt-7 grid max-w-xl grid-cols-2 rounded-full border border-[#484151] bg-[#1c1a25] p-1" role="group" aria-label="Pricing category">{["Website Packages","AI & Automation"].map((label,i)=><button key={label} type="button" aria-pressed={ai===(i===1)} onClick={()=>{setAi(i===1);setChoice(1);setExpanded(false)}} className={"rounded-full px-3 py-3 text-sm font-bold transition-colors "+(ai===(i===1)?"bg-gradient-to-r from-[#f0eaf7] to-[#c5b1e6] text-[#18141f]":"text-[#cdbbe9] hover:bg-white/5")}>{label}</button>)}</div>
-      </header>
-      <div className="grid gap-4 lg:grid-cols-[.8fr_2.2fr]">
-        <aside className="relative overflow-hidden rounded-3xl border border-[#51495f] bg-[#1b1924] p-6 lg:p-7">
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-10 h-44 w-[130%] rounded-[50%] bg-[#756091]/40 blur-xl"/>
-          <div className="relative"><p className="text-xs font-bold tracking-[.15em] text-[#cdbbe9]">FIND YOUR FIT</p><h3 className="mt-4 text-2xl font-bold leading-tight sm:text-3xl">{ai?"What would you like to automate?":"What do you need from your website?"}</h3><p className="mt-4 text-sm leading-relaxed text-[#bbb7c7]">Select your main goal and we’ll highlight the best starting point.</p>
-          <div className="mt-6 grid gap-2" role="group" aria-label="Project goals">{options.map((label,i)=><button key={label} type="button" aria-pressed={choice===i} onClick={()=>{setChoice(i);setExpanded(false)}} className={"flex items-center gap-3 rounded-xl border p-3 text-left text-sm transition-colors "+(choice===i?"border-[#c8afea] bg-[#3b304c]":"border-[#494354] bg-[#201e29] hover:bg-[#302a3c]")}><span aria-hidden="true" className={"flex h-5 w-5 shrink-0 items-center justify-center rounded border "+(choice===i?"border-[#d1b9ef] bg-[#d1b9ef] text-[#241b32]":"border-[#777083]")}>{choice===i?"✓":""}</span>{label}</button>)}</div></div>
-        </aside>
-        <div className="grid min-w-0 gap-4">
-          <motion.article key={featured.name} initial={{opacity:.65}} animate={{opacity:1}} className="relative grid min-w-0 gap-5 overflow-hidden rounded-3xl border border-[#817091] bg-[#211d2c] p-6 xl:grid-cols-[1fr_1.05fr_1fr]" style={{backgroundImage:"radial-gradient(ellipse at 55% 10%,#514367 0%,transparent 65%)"}}>
-            <div className="relative z-10 flex flex-col items-start"><span className="rounded-full bg-[#d4baf1] px-3 py-1 text-xs font-bold text-[#21192c]">{featured.popular?"★ Most Popular":"Suggested for you"}</span><h3 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{featured.name}</h3><p className="mt-2 text-sm leading-relaxed text-[#c6c1d0]">{featured.tagline}</p><p className="mt-4 text-4xl font-black">{featured.price}</p><p className="mt-1 text-xs text-[#c6c1d0]">{ai?"Tailored quotation":"One-time project fee"}</p><button type="button" onClick={openCalendly} className="mt-5 rounded-xl bg-[#f1edf6] px-4 py-3 text-sm font-bold text-[#21192c] hover:bg-white">{featured.cta} →</button></div>
-            <div className="relative flex min-h-[150px] items-center justify-center" style={{perspective:800}}><div className="w-full max-w-[330px]" style={{transform:"rotateY(-18deg) rotateZ(-8deg)"}}><div className="overflow-hidden rounded-lg border-[6px] border-[#111116] bg-black shadow-2xl"><img src={images[selected]} alt="Illustrative project concept" className="aspect-[16/10] w-full object-cover"/></div><div className="mx-auto h-2 w-[110%] -translate-x-[4.5%] rounded-b-xl bg-gradient-to-b from-[#aaa6b2] to-[#393640]"/></div></div>
-            <div className="relative z-10"><ul className="grid gap-2.5">{featured.features.map(feature=><li key={feature} className="flex items-start gap-2 text-xs leading-relaxed sm:text-sm"><span aria-hidden="true" className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#57456f] text-[#e5d7f6]">✓</span>{feature}</li>)}</ul><p className="mt-3 text-xs text-[#c6c1d0]">{ai?"Scope, hosting, API usage and ongoing support agreed separately.":"Typical delivery: "+featured.timeline}</p></div>
-          </motion.article>
-          <div className="grid gap-4 sm:grid-cols-2">{list.map((p,i)=>i===selected?null:<article key={p.name} className="relative min-h-[190px] overflow-hidden rounded-3xl border border-[#51495f] bg-[#1c1a25] p-6">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-[18%] top-[20%] w-[65%] opacity-60" style={{transform:"perspective(600px) rotateY(-20deg) rotateZ(-12deg)"}}><div className="overflow-hidden rounded-xl border-[5px] border-[#101016] shadow-2xl"><img src={images[i]} alt="" className="aspect-video w-full object-cover"/></div></div>
-            <div className="relative z-10 max-w-[68%]"><h3 className="text-2xl font-bold">{p.name}</h3><p className="mt-2 text-sm text-[#c6c1d0]">{p.tagline}</p><p className="mt-4 text-3xl font-black">{p.price}</p><p className="mt-1 text-xs text-[#c6c1d0]">{ai?"Tailored quotation":"One-time project fee"}</p></div><button type="button" aria-label={"Explore "+p.name} onClick={()=>{setChoice(i);setExpanded(false)}} className="absolute bottom-5 right-5 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#9b8cae] bg-[#24202e] text-xl hover:bg-[#514367]">→</button>
-          </article>)}</div>
-        </div>
-      </div>
-      <div className="my-7"><button type="button" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)} className="rounded-xl border border-[#51495f] px-5 py-3 text-sm font-semibold text-[#e2d5f4]">{expanded?"Hide":"Compare"} all package details {expanded?"−":"+"}</button>{expanded&&<div className="mt-4 grid gap-4 md:grid-cols-3">{list.map(p=><article key={p.name} className="rounded-2xl border border-[#51495f] p-5"><h3 className="text-xl font-bold">{p.name}</h3><p className="mt-2 text-sm text-[#c6c1d0]">{p.idealFor}</p><ul className="mt-4 space-y-2 text-sm">{p.features.map(x=><li key={x}>✓ {x}</li>)}</ul><p className="mt-4 text-sm">{p.timeline}</p><button type="button" onClick={openCalendly} className="mt-4 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#21192c]">{p.cta}</button></article>)}</div>}</div>
-      {!ai&&<div className="mb-7 flex flex-wrap gap-3 text-xs text-[#c6c1d0]">{[...trustPoints.map(t=>t.label),...includedForAll].map(t=><span key={t} className="rounded-full border border-[#51495f] px-3 py-2">{t}</span>)}</div>}
-      {/* Anchor outside the animated card so the entrance offset never obscures it. */}
-      <div id="care-plan" className={ai ? "scroll-mt-24 hidden target:block" : "scroll-mt-24"}>
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, delay: 0.25 }}
-          data-nav-theme="dark" className="relative overflow-hidden rounded-3xl border border-[#51495f] bg-[#211d2c]"
-        >
-          {/* Atmosphere glows */}
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage:
-                "radial-gradient(ellipse 75% 65% at 0% 50%, rgba(167,139,202,0.18), transparent 58%), radial-gradient(ellipse 55% 55% at 100% 50%, rgba(197,175,232,0.12), transparent 58%)",
-            }}
-          />
-          {/* Top accent line */}
-          <div
-            className="absolute left-0 right-0 top-0 h-[2px]"
-            style={{
-              background: "linear-gradient(90deg, #a78bca 0%, #c5afe8 50%, transparent 100%)",
-            }}
-          />
-
-          <div className="relative z-10 p-7 lg:p-10">
-            <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
-
-              {/* ── Left: copy + features ── */}
-              <div className="flex-1">
-                {/* Status badges */}
-                <div className="mb-5 flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-[#a78bca]/30 bg-[#a78bca]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#cdbbe9]">
-                    Optional Add-On
-                  </span>
-                  <span className="rounded-full border border-[#22c55e]/25 bg-[#22c55e]/10 px-3 py-1 text-[11px] font-bold text-[#4ade80]">
-                    ✓ No lock-in · Cancel with 30 days’ written notice
-                  </span>
-                </div>
-
-                <h3 className="mb-1 text-2xl font-black leading-tight text-white lg:text-3xl">
-                  Website Care Plan
-                </h3>
-                <p className="mb-4 text-xl font-bold text-[#cdbbe9]">£149 / month</p>
-
-                <p className="mb-7 max-w-xl text-sm leading-relaxed text-white/60">
-                  Your website is your 24/7 sales asset — don&apos;t let it go stale or go down.
-                  We handle every maintenance task every month so you can focus on running your
-                  business, not managing hosting panels.
-                </p>
-
-                {/* Features grid — outcome-focused copy */}
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {[
-                    "Monthly security scans & hardening",
-                    "Daily automated cloud backups",
-                    "Performance monitoring & monthly report",
-                    "Plugin & software updates handled",
-                    "Priority support — fixes within 24 hrs",
-                    "Minor content edits included",
-                  ].map((item) => (
-                    <div key={item} className="flex items-center gap-2.5">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#a78bca]/18">
-                        <svg className="h-3 w-3 text-[#cdbbe9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                        </svg>
-                      </span>
-                      <span className="text-sm text-white/75">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* ── Right: price card + CTA ── */}
-              <div className="lg:w-60 shrink-0">
-                <div className="mb-4 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-center">
-                  <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/40">
-                    Monthly Fee
-                  </p>
-                  <p className="text-5xl font-black text-white">£149</p>
-                  <p className="mt-1 text-sm text-white/35">per month</p>
-                  <div className="my-4 h-px bg-white/10" />
-                  <p className="text-[11px] leading-relaxed text-white/45">
-                    Add to any package or start as a standalone service after launch.
-                  </p>
-                </div>
-
-                <motion.button
-                  type="button"
-                  onClick={openCalendly}
-                  whileHover={{ scale: 1.04, boxShadow: "0 0 28px rgba(167,139,202,0.25)" }}
-                  whileTap={{ scale: 0.97 }}
-                  className="mb-2 w-full cursor-pointer rounded-xl bg-[#c5afe8] px-6 py-3.5 text-center text-sm font-semibold text-[#21192c] transition-colors duration-200 hover:bg-[#d4baf1]"
-                >
-                  Add Care Plan →
-                </motion.button>
-                <p className="text-center text-xs text-white/28">
-                  Cancel with 30 days’ written notice
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </div>
+  const previews=(ai?aiPreviews:websitePreviews)[selected];
+  function chooseCategory(value:boolean){if(value!==ai){setAi(value);setChoice(1);setExpanded(false);}}
+  return <section id="pricing" data-nav-theme="light" className="relative overflow-clip bg-[#e9eef5] px-3 pb-8 pt-24 text-[#101828] sm:px-6 lg:pt-28">
+    <div className="relative isolate mx-auto max-w-[1440px] rounded-[32px] border-[5px] border-white/90 bg-[#dce5f1] p-4 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-gradient-to-br from-[#f6f7f9] via-[#dce5f1] to-[#b9cde8]"><motion.div animate={reduced?{}:{rotate:[-24,-16,-24],y:[0,-15,0]}} transition={{duration:12,repeat:Infinity,ease:"easeInOut"}} className="absolute -right-24 top-10 h-[430px] w-[430px] rounded-full border-[75px] border-[#2375f5] opacity-50 shadow-[inset_12px_18px_30px_#063c9d,20px_35px_65px_#2b64b36b] sm:h-[560px] sm:w-[560px] sm:border-[95px]" style={{borderTopColor:"#78c7ff",borderBottomColor:"#123c9b"}}/><div className="absolute left-[27%] top-[42%] h-[300px] w-[85%] -rotate-12 rounded-[80px] border border-white/65 bg-gradient-to-br from-white/85 to-[#97bdec]/45 shadow-[0_30px_70px_#3469b830]"/></div>
+      <header className="relative mb-7 max-w-4xl"><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Packages &amp; solutions</span><h1 className="mt-6 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Website Packages.<span className="block text-[#0647ed]">Intelligent Automations.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">Choose a package, or tell us your goals and we’ll recommend the right fit.</p></header>
+      <div className="mb-4 inline-grid w-full max-w-xl grid-cols-2 gap-1 rounded-2xl border border-white/90 bg-white/55 p-1.5 shadow-sm" role="group" aria-label="Pricing category">{["Website Packages","AI & Automation"].map((label,i)=><button key={label} type="button" aria-pressed={ai===(i===1)} onClick={()=>chooseCategory(i===1)} className={`relative isolate min-h-11 rounded-xl px-2 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-blue-600 ${ai===(i===1)?"text-white":"text-slate-700 hover:bg-white/80"}`}>{ai===(i===1)&&<motion.span layoutId={reduced?undefined:"wp-pricing-tab"} transition={{duration:reduced?0:.25}} className="absolute inset-0 -z-10 rounded-xl bg-[#0647ed] shadow-sm"/>}{label}</button>)}</div>
+      <div className={`${panel} mb-3`}><div><h2 className="text-xl font-black tracking-tight sm:text-2xl">{ai?"What would you like to automate?":"What do you need from your website?"}</h2><p className="mt-1 text-sm text-slate-700">Select your main goal to find the best starting point.</p></div><div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Project goals">{options.map((label,i)=><button key={label} type="button" aria-pressed={choice===i} onClick={()=>{setChoice(i);setExpanded(false);}} className={`flex min-h-12 items-center gap-2 rounded-xl border p-3 text-left text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-blue-600 ${choice===i?"border-[#0647ed] bg-[#0647ed] text-white shadow-sm":"border-white/90 bg-white/75 text-slate-700 hover:bg-white"}`}><span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${choice===i?"border-white bg-white text-[#0647ed]":"border-slate-400 text-slate-400"}`}>{choice===i?"✓":""}</span>{label}</button>)}</div></div>
+      <div className="grid gap-3 md:grid-cols-3" role="group" aria-label="Choose a package">{list.map((plan,i)=>{const isSelected=selected===i;return <motion.article key={plan.name} initial={reduced?false:{opacity:0,y:6}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.25,delay:reduced?0:i*.045}} className={`relative isolate flex min-w-0 flex-col overflow-hidden rounded-[24px] border p-5 sm:p-6 ${isSelected?"border-blue-400 bg-[#0647ed] text-white shadow-[0_12px_28px_-12px_#0647ed75]":i===2?"border-white/90 bg-[#101114] text-white":"border-white/90 bg-white/75 text-[#101828]"}`}>
+        {isSelected&&<span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 -z-10 h-44 w-44 rounded-full border-[32px] border-white/15"/>}<div className="flex min-h-6 items-start justify-between gap-2"><span className={`text-xs font-bold uppercase tracking-wider ${isSelected||i===2?"text-blue-100":"text-blue-900"}`}>{ai?"Tailored solution":"Website package"}</span>{plan.popular&&<span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${isSelected?"bg-white text-blue-800":"bg-blue-100 text-blue-900"}`}>★ Most Popular</span>}</div><h3 className="mt-3 text-2xl font-black leading-tight tracking-tight">{plan.name}</h3><p className={`mt-2 text-sm leading-relaxed ${isSelected||i===2?"text-blue-100":"text-slate-600"}`}>{plan.tagline}</p><p className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{plan.price}</p><p className={`mt-1 text-xs ${isSelected||i===2?"text-blue-100":"text-slate-600"}`}>{ai?"Tailored quotation":"One-time project fee"}</p><ul className={`mt-4 flex-1 space-y-2 border-t pt-4 text-sm ${isSelected||i===2?"border-white/25":"border-slate-200"}`}>{plan.features.slice(0,3).map(feature=><li key={feature} className="flex gap-2"><span className={isSelected||i===2?"text-blue-200":"text-blue-700"}>✓</span>{feature}</li>)}</ul><button type="button" aria-pressed={isSelected} aria-label={`Select ${plan.name}`} onClick={()=>setChoice(i)} className={`mt-5 min-h-11 w-full rounded-full px-4 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${isSelected?"bg-white text-blue-800":"bg-[#0647ed] text-white hover:bg-blue-700"}`}>{isSelected?"✓ Selected package":"Select package →"}</button>
+      </motion.article>})}</div>
+      <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"><section className={panel} aria-labelledby="pricing-configurator-title"><span className="text-xs font-bold uppercase tracking-widest text-blue-900">Your estimate</span><h2 id="pricing-configurator-title" className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">Build your package.</h2><AnimatePresence mode="wait" initial={false}><motion.div key={featured.name} initial={reduced?false:{opacity:0,x:10}} animate={{opacity:1,x:0}} exit={{opacity:0,x:reduced?0:-10}} transition={{duration:reduced?0:.22,ease:"easeInOut"}} className="mt-4 rounded-2xl border border-white bg-white/70 p-4"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-sm font-bold text-blue-900">{featured.name}</p><p className="mt-1 text-xs text-slate-600">{featured.idealFor}</p></div><span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-900">{ai?"Custom scope":featured.timeline}</span></div><ul className="mt-4 grid gap-2 sm:grid-cols-2">{featured.features.map(feature=><li key={feature} className="flex items-start gap-2 text-sm text-slate-700"><span className="font-bold text-blue-700">✓</span>{feature}</li>)}</ul></motion.div></AnimatePresence>
+      {!ai&&<label className="mt-3 flex cursor-pointer items-start gap-3 rounded-2xl border border-white bg-white/65 p-4"><input type="checkbox" checked={care} onChange={e=>setCare(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#0647ed]"/><span className="min-w-0 flex-1"><span className="block text-sm font-bold">Add Website Care Plan</span><span className="mt-1 block text-xs text-slate-600">Optional ongoing maintenance · £149/month</span></span></label>}
+      <div className="mt-4 rounded-2xl border border-white/90 bg-[#a9d1ff]/65 p-4"><p className="text-xs font-bold uppercase tracking-wider text-blue-900">{ai?"Tailored quotation":"Estimated investment"}</p><div className="mt-2 flex flex-wrap items-end justify-between gap-2" aria-live="polite"><div><motion.p key={featured.price} initial={reduced?false:{opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.25}} className="text-3xl font-black tabular-nums sm:text-4xl">{featured.price}</motion.p><p className="mt-1 text-xs text-slate-700">{ai?"Scope, hosting, API usage and ongoing support agreed separately.":"One-time project fee"}</p></div>{!ai&&care&&<div className="rounded-xl bg-white/70 px-3 py-2"><p className="text-xs font-bold text-slate-600">Ongoing care</p><p className="text-xl font-black text-blue-900">£149<span className="text-xs font-semibold"> / month</span></p></div>}</div><button type="button" onClick={openCalendly} className={`${primary} mt-4 w-full sm:w-auto`}>{featured.cta} →</button></div>
+      </section><PreviewCarousel key={`${ai}-${selected}`} items={previews} ai={ai}/></div>
+      <PlanComparison list={list} selected={selected} ai={ai} expanded={expanded} onToggle={()=>setExpanded(v=>!v)} onSelect={setChoice}/>
+      {!ai&&<div className="mt-3 flex flex-wrap gap-2">{[...trustPoints.map(t=>t.label),...includedForAll].map(label=><span key={label} className="rounded-full border border-white/90 bg-white/65 px-3 py-2 text-xs font-semibold text-slate-700">✓ {label}</span>)}</div>}
+      <CarePlan care={care} ai={ai} onToggle={()=>setCare(v=>!v)}/>
+    </div><style>{`.wp-price-pulse{animation:wpPricePulse 2s ease-in-out infinite}@keyframes wpPricePulse{0%,100%{opacity:1}50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.wp-price-pulse{animation:none!important}}`}</style>
   </section>;
 }

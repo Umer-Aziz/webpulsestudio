@@ -1,58 +1,22 @@
 "use client";
-import Link from "next/link";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
+import Image from "next/image";
+import { motion, useReducedMotion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 const benefits = [
-  {
-    title: "20% Off",
-    description: "Any package, founding clients only",
-    iconGradient: "from-[#1d4ed8] to-[#3b82f6]",
-    glowColor: "rgba(59,130,246,0.2)",
-    borderHover: "rgba(59,130,246,0.35)",
-    icon: (
-      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M13 10l-2 5-2-5m2-7l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Priority Build",
-    description: "Jump to the front of the queue",
-    iconGradient: "from-[#0891b2] to-[#06b6d4]",
-    glowColor: "rgba(6,182,212,0.2)",
-    borderHover: "rgba(6,182,212,0.35)",
-    icon: (
-      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M13 10V3L4 14h7v7l9-11h-7z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Shape Our Story",
-    description: "Your review helps us grow",
-    iconGradient: "from-[#6366f1] to-[#8b5cf6]",
-    glowColor: "rgba(99,102,241,0.2)",
-    borderHover: "rgba(99,102,241,0.35)",
-    icon: (
-      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-      </svg>
-    ),
-  },
+  { title:"20% Off", description:"Any package, founding clients only", symbol:"%" },
+  { title:"Priority Build", description:"Jump to the front of the queue", symbol:"↗" },
+  { title:"Shape Our Story", description:"Your review helps us grow", symbol:"✦" },
 ];
-
 export default function Testimonials(){
-return <section id="testimonials" data-nav-theme="light" className="relative overflow-hidden bg-[#f5f9ff] py-14 text-[#0f172a] lg:py-20">
-<div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{background:"radial-gradient(ellipse at 0% 100%,#dbeafe 0%,transparent 35%),radial-gradient(ellipse at 90% 0%,#dbeafe 0%,transparent 35%)"}}/>
-<div className="relative mx-auto grid max-w-[1440px] items-center gap-6 px-4 sm:px-8 lg:grid-cols-[1.2fr_.85fr_1fr]">
-<motion.div initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true}}>
-<span className="inline-flex rounded-full border border-[#93b9e8] px-4 py-2 text-xs font-bold tracking-widest text-[#2563eb]">● LIMITED AVAILABILITY</span>
-<h2 className="mt-5 text-4xl font-black leading-tight tracking-tight sm:text-5xl">Become a <span className="block text-[#2563eb]">Founding Client</span></h2>
-<p className="mt-4 max-w-lg leading-relaxed text-[#475569]">We&apos;re accepting a small number of founding clients who get premium quality at a reduced rate — in exchange for an honest review after launch.</p>
-<div className="mt-6 flex flex-wrap items-center gap-4"><Link href="/contact" className="rounded-full bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] px-5 py-3 text-sm font-bold text-white hover:brightness-110">Claim Founding Client Spot →</Link><span className="text-xs text-[#475569]">Limited founding client availability</span></div>
-</motion.div>
-<div className="grid gap-3">{benefits.map(b=><motion.div key={b.title} whileHover={{y:-2}} className="flex items-center gap-4 rounded-2xl border border-[#d6e5f5] bg-[#ffffff] p-4"><div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#2563eb]">{b.icon}</div><div><h3 className="text-lg font-bold">{b.title}</h3><p className="mt-1 text-sm text-[#475569]">{b.description}</p></div></motion.div>)}</div>
-<div className="relative flex min-h-[270px] items-center justify-center overflow-hidden rounded-3xl border border-[#93b9e8] bg-[#eff6ff] p-6" style={{perspective:900,backgroundImage:"radial-gradient(ellipse at 50% 15%,#345a87,transparent 75%)"}}><div className="absolute bottom-0 h-20 w-full bg-[#c7ddf5]" style={{clipPath:"polygon(0 65%,60% 0,100% 30%,100% 100%,0 100%)"}}/><div className="relative w-full" style={{transform:"rotateY(-19deg) rotateZ(-8deg)"}}><div className="overflow-hidden rounded-lg border-[6px] border-[#111116] shadow-2xl"><img src="/portfolio/saas.webp" alt="Illustrative WebPulse website concept" className="aspect-[16/10] w-full object-cover"/></div><div className="mx-auto h-3 w-[110%] -translate-x-[4.5%] rounded-b-xl bg-gradient-to-b from-[#aaa6b2] to-[#393640]"/></div></div>
-</div></section>
+  const reduced=useReducedMotion();
+  const ref=useRef<HTMLDivElement>(null);
+  const visible=useInView(ref,{amount:"some"});
+  return <section id="testimonials" data-nav-theme="light" className="relative bg-[#e9eef5] px-3 pb-16 pt-1 sm:px-6"><div ref={ref} data-nav-theme="dark" className="relative isolate mx-auto grid max-w-[1440px] gap-5 overflow-hidden rounded-[32px] border-[5px] border-white/90 bg-[#101114] p-5 text-white shadow-[0_24px_65px_-40px_#375784] sm:rounded-[44px] sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] lg:items-center lg:p-12">
+    <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 -z-10 h-[500px] w-[500px] rotate-[-24deg] rounded-full border-[75px] border-blue-600/20"/><motion.div aria-hidden="true" animate={visible&&!reduced?{x:["-30%","35%","-30%"],opacity:[.25,.6,.25]}:{opacity:.25}} transition={{duration:10,repeat:Infinity,ease:"easeInOut"}} className="pointer-events-none absolute -bottom-12 left-[20%] -z-10 h-64 w-[65%] rounded-full bg-blue-600/30 blur-[70px]"/>
+    <div><span className="inline-flex items-center gap-2 rounded-full border border-blue-300/25 bg-blue-400/10 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-blue-200"><i className="h-2 w-2 rounded-full bg-blue-300"/>Limited availability</span><h2 className="mt-4 text-3xl font-black leading-tight tracking-[-.035em] sm:text-5xl">Become a <span className="block text-[#8fc3ff]">Founding Client.</span></h2><p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">We’re accepting a small number of founding clients who get premium quality at a reduced rate — in exchange for an honest review after launch.</p><Link href="/contact" className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#0647ed] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_30px_#0647ed55] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">Claim Founding Client Spot →</Link><p className="mt-2 text-xs text-slate-400">Limited founding client availability</p><div className="mt-6 grid gap-2 sm:grid-cols-3">{benefits.map((benefit,i)=><motion.div key={benefit.title} initial={reduced?false:{opacity:.6,y:6}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:reduced?0:.35,delay:reduced?0:i*.06}} className="rounded-2xl border border-white/15 bg-white/5 p-3"><span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600/30 text-lg font-black text-blue-200">{benefit.symbol}</span><h3 className="mt-2 text-base font-bold">{benefit.title}</h3><p className="mt-1 text-xs leading-relaxed text-slate-300">{benefit.description}</p></motion.div>)}</div></div>
+    <div className="relative min-w-0 overflow-hidden rounded-[24px] border border-white/15 bg-gradient-to-br from-[#273c58] via-[#162338] to-[#0d1727] p-4 sm:p-6"><div className="relative flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-widest text-blue-200">Founding client offer</p><p className="mt-1 text-5xl font-black tracking-tighter sm:text-6xl">20% <span className="text-[#8fc3ff]">off.</span></p></div><span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white">Any package*</span></div><div className="mt-5 p-1" style={{perspective:900}}><motion.div animate={visible&&!reduced?{y:[0,-5,0],rotateZ:[-2,-1,-2]}:{y:0,rotateZ:0}} transition={{duration:5,repeat:Infinity,ease:"easeInOut"}} className="mx-auto w-full max-w-[520px] rounded-xl border border-white/80 bg-white/90 p-1.5 shadow-[0_24px_40px_-12px_#000b]"><div aria-hidden="true" className="flex h-6 items-center gap-1.5 px-2"><i className="h-1.5 w-1.5 rounded-full bg-slate-300"/><i className="h-1.5 w-1.5 rounded-full bg-slate-300"/><i className="h-1.5 w-1.5 rounded-full bg-slate-300"/><span className="mx-auto h-2 w-1/3 rounded-full bg-slate-200"/></div><Image src="/portfolio/saas.webp" width={1536} height={1024} alt="Illustrative WebPulse website concept" unoptimized className="block h-auto w-full rounded-lg"/></motion.div></div><p className="mt-4 text-xs text-slate-300">*Founding clients only. Subject to limited availability and an honest review after launch.</p></div>
+  </div></section>;
 }
