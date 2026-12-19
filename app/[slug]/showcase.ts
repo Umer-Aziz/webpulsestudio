@@ -7,65 +7,65 @@ export type Project = {
 };
 
 const projects = {
-  forma: {
-    name: "Forma",
+  merefold: {
+    name: "Merefold Architects",
     sector: "Architecture",
     src: "/studio/leeds.webp",
-    alt: "A laptop displaying Forma’s architectural portfolio with a sunlit brick and concrete house.",
+    alt: "A courtyard house, selected building projects and the Leeds architecture studio’s process.",
   },
-  forge: {
-    name: "Forge / 01",
+  rivet: {
+    name: "Rivet/09",
     sector: "Engineering",
     src: "/studio/sheffield.webp",
-    alt: "A black and orange engineering homepage with a machined steel part on a workshop monitor.",
+    alt: "Engineering site with a precision turbine, machining capabilities and a Sheffield workshop.",
   },
-  mill: {
-    name: "Mill & Vale",
-    sector: "Menswear",
+  vellune: {
+    name: "Vellune",
+    sector: "Fashion",
     src: "/studio/bradford.webp",
-    alt: "An editorial menswear shop featuring a wool coat, shown on a laptop beside woven fabrics.",
+    alt: "A winter fashion collection with an overlapping mobile coat page, colour swatches and sizes.",
   },
-  rowan: {
-    name: "Rowan House",
+  yewCourt: {
+    name: "The Yew Court",
     sector: "Hospitality",
     src: "/studio/york.webp",
-    alt: "A tablet showing a townhouse hotel in York and a prominent booking button.",
+    alt: "York hotel site with a garden view, availability search, rooms and afternoon tea.",
   },
-  copper: {
-    name: "Copperline",
+  pipefolk: {
+    name: "Pipefolk",
     sector: "Plumbing",
     src: "/studio/plumbers.webp",
-    alt: "A mobile plumbing website with a prominent call button beside copper pipe fittings.",
+    alt: "A plumbing service finder and a mobile appointment calendar.",
   },
-  sable: {
-    name: "Sable",
+  cinderFig: {
+    name: "Cinder Fig",
     sector: "Dining",
     src: "/studio/restaurant.webp",
-    alt: "Restaurant website on a tablet with a signature pasta dish and a table booking link.",
+    alt: "A wood-fired restaurant’s menu, open kitchen and table reservations.",
   },
-  luma: {
-    name: "Luma Dental",
+  lumaVale: {
+    name: "Luma Vale Dental",
     sector: "Dentistry",
     src: "/studio/dentists.webp",
-    alt: "A pale green dental practice homepage with a smiling portrait and new patient link.",
+    alt: "Dental treatments, clear aligners, the practice team and new patient booking.",
   },
-  daybreak: {
-    name: "Daybreak",
+  crumbolt: {
+    name: "Crumbolt Coffee",
     sector: "Independent café",
     src: "/studio/seo.webp",
-    alt: "A Leeds café’s mobile website with a photograph of the shopfront and a directions button.",
+    alt: "A coffee shop with fresh roasts, a café map and directions.",
   },
-  strata: {
-    name: "Strata",
+  kyntr: {
+    name: "Kyntr",
     sector: "Sportswear",
     src: "/studio/care.webp",
-    alt: "A running shoe shop with a close-up product image and a red shopping button.",
+    alt: "Running apparel shop with a race collection and mobile shoe selector.",
   },
-  stillform: {
-    name: "Stillform",
+  orra: {
+    name: "Orra Works",
     sector: "Furniture",
     src: "/studio/planning.webp",
-    alt: "A furniture website displayed beside initial layout sketches and colour samples.",
+    alt: "Furniture catalogue with a walnut lounge chair, finish options and workshop photography.",
   },
 } satisfies Record<string, Project>;
 
@@ -91,7 +91,7 @@ const features: Record<string, Feature> = {
     title: ["Web design", "in Leeds"],
     intro:
       "We build websites for Leeds studios and professional firms. Show the work you’re proud of and give new clients a clear way to get in touch.",
-    gallery: ["forma", "luma", "daybreak"],
+    gallery: ["merefold", "lumaVale", "crumbolt"],
     heading: "Show what goes into the work.",
     lead: "Imagine a Leeds architecture practice with a portfolio of beautiful houses. A prospective client also wants to know what the practice could do with their own terrace.",
     notes: [
@@ -116,7 +116,7 @@ const features: Record<string, Feature> = {
     title: ["Web design", "in Sheffield"],
     intro:
       "We build websites that help Sheffield makers, engineers and specialist teams explain their capabilities and receive better quote requests.",
-    gallery: ["forge", "copper", "strata"],
+    gallery: ["rivet", "pipefolk", "kyntr"],
     heading: "From a drawing to a quote.",
     lead: "Consider a Sheffield machine shop. A buyer arrives with a drawing and a deadline. They need to know whether the shop can make the part before they pick up the phone.",
     notes: [
@@ -141,7 +141,7 @@ const features: Record<string, Feature> = {
     title: ["Web design", "in Bradford"],
     intro:
       "We design online shops and business websites for Bradford brands, with product photography, clear prices and easy ways to buy or enquire.",
-    gallery: ["mill", "stillform", "strata"],
+    gallery: ["vellune", "orra", "kyntr"],
     heading: "Bring the texture of a shop online.",
     lead: "For a Bradford clothing label, a customer looking at a coat needs to judge the weight of the fabric, the fit and the colour from a small screen.",
     notes: [
@@ -166,7 +166,7 @@ const features: Record<string, Feature> = {
     title: ["Web design", "in York"],
     intro:
       "We create websites for York hotels, restaurants and independent businesses that help visitors plan a trip, check availability and book directly.",
-    gallery: ["rowan", "sable", "daybreak"],
+    gallery: ["yewCourt", "cinderFig", "crumbolt"],
     heading: "Make the stay easy to picture.",
     lead: "Take a small townhouse hotel in York. Guests comparing rooms might care as much about stairs, parking and the walk from the station as they do about the view.",
     notes: [
@@ -195,7 +195,7 @@ const features: Record<string, Feature> = {
     title: ["Websites for", "plumbers"],
     intro:
       "Help a homeowner with a leak reach you quickly, while giving someone planning a bathroom time to compare your work and request a quote.",
-    gallery: ["copper", "forge", "daybreak"],
+    gallery: ["pipefolk", "rivet", "crumbolt"],
     heading: "Test the path to a call.",
     lead: "Open your homepage on a phone. Imagine a customer standing in their kitchen with one hand free. Can they tell whether you cover their street and when you can help?",
     notes: [
@@ -224,7 +224,7 @@ const features: Record<string, Feature> = {
     title: ["Restaurant", "web design"],
     intro:
       "A diner wants to see tonight’s menu, check a time and reserve a table. Here’s how to keep all three within easy reach on a phone.",
-    gallery: ["sable", "rowan", "daybreak"],
+    gallery: ["cinderFig", "yewCourt", "crumbolt"],
     heading: "Follow a diner to their table.",
     lead: "Try booking for four this Friday evening. Start on the homepage and use just your phone, as a guest might on the way home.",
     notes: [
@@ -253,7 +253,7 @@ const features: Record<string, Feature> = {
     title: ["Dental", "website design"],
     intro:
       "Give new patients a clear sense of the practice, the people they’ll meet and what to expect when they request their first appointment.",
-    gallery: ["luma", "forma", "stillform"],
+    gallery: ["lumaVale", "merefold", "orra"],
     heading: "Walk through a first visit.",
     lead: "Someone considering a new practice may have a simple question before they’re ready to book. Check what they can learn without having to call reception.",
     notes: [
@@ -282,7 +282,7 @@ const features: Record<string, Feature> = {
     title: ["Local SEO", "services"],
     intro:
       "Help nearby customers find the right branch, check your hours and get directions. Start with the details people use when they’re ready to visit.",
-    gallery: ["daybreak", "copper", "rowan"],
+    gallery: ["crumbolt", "pipefolk", "yewCourt"],
     heading: "Check the route to your door.",
     lead: "Use a café as a test case. A visitor looking for coffee on a Sunday needs to know which entrance to use and whether the café will still be open when they arrive.",
     notes: [
@@ -315,7 +315,7 @@ const features: Record<string, Feature> = {
     title: ["Website", "maintenance"],
     intro:
       "Keep your UK business website working after launch. Use this monthly checklist to catch broken journeys, outdated information and missed enquiries.",
-    gallery: ["strata", "mill", "luma"],
+    gallery: ["kyntr", "vellune", "lumaVale"],
     heading: "Run a monthly site check.",
     lead: "A shop can look fine while a size selector or delivery option has stopped working. Pick one complete customer journey and test it from beginning to end.",
     notes: [
@@ -344,7 +344,7 @@ const features: Record<string, Feature> = {
     title: ["Website", "planning guide"],
     intro:
       "Turn the ideas in your head into a brief a designer can quote from. Work through five decisions, then copy the checklist to share with your team.",
-    gallery: ["stillform", "forma", "mill"],
+    gallery: ["orra", "merefold", "vellune"],
     heading: "Write a brief you can use.",
     lead: "Start with one customer and one decision. A furniture maker, for example, might want a buyer to request a timber sample before ordering a made-to-measure table.",
     notes: [
