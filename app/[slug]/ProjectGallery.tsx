@@ -1,6 +1,13 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type TouchEvent,
+} from "react";
 import Image from "next/image";
 import type { Project } from "./showcase";
 import s from "./destination.module.css";
@@ -27,7 +34,13 @@ function Arrow({ back = false }: { back?: boolean }) {
 }
 
 export default function ProjectGallery({ projects }: { projects: Project[] }) {
-  const [index, setIndex] = useState(0);
+  const [{ index, direction }, setSlide] = useState({ index: 0, direction: 0 });
+  const [paused, setPaused] = useState(false);
+  const [touching, setTouching] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const spread = useRef<HTMLDivElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -38,10 +51,73 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
     setExpanded(true);
   }
 
-  function step(by: number) {
-    setZoomed(false);
-    setIndex((i) => (i + by + projects.length) % projects.length);
+  const step = useCallback(
+    (by: number) => {
+      setZoomed(false);
+      setSlide(({ index }) => ({
+        index: (index + by + projects.length) % projects.length,
+        direction: by,
+      }));
+    },
+    [projects.length],
+  );
+
+  useEffect(() => {
+    const el = spread.current;
+    if (!el) return;
+    const query = window.matchMedia(
+      "(max-width: 680px) and (prefers-reduced-motion: no-preference)",
+    );
+    const sync = () => setMobile(query.matches && !document.hidden);
+    sync();
+    query.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setVisible(entry.intersectionRatio >= 0.4);
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      query.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  const playing = mobile && visible && !paused && !expanded && !touching;
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => step(1), 5000);
+    return () => window.clearTimeout(timer);
+  }, [playing, index, step]);
+
+  function endTouch() {
+    touch.current = null;
+    setTouching(false);
   }
+
+  const swipe = {
+    onTouchStart(e: TouchEvent) {
+      if (zoomed || e.touches.length !== 1) return endTouch();
+      const point = e.touches[0];
+      touch.current = { x: point.clientX, y: point.clientY };
+      setTouching(true);
+    },
+    onTouchEnd(e: TouchEvent) {
+      if (!touch.current) return;
+      const point = e.changedTouches[0];
+      const dx = point.clientX - touch.current.x;
+      const dy = point.clientY - touch.current.y;
+      endTouch();
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (e.cancelable) e.preventDefault();
+        step(dx < 0 ? 1 : -1);
+      }
+    },
+    onTouchCancel: endTouch,
+  };
 
   function navigate(event: KeyboardEvent) {
     if (
@@ -70,11 +146,30 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
   );
   const caption = (inDialog = false) => (
     <div className={s.caption}>
-      <div aria-live="polite" aria-atomic="true">
+      <div aria-live={playing ? "off" : "polite"} aria-atomic="true">
         <strong>{project.name}</strong>
         <span className={s.sector}>{project.sector} concept</span>
       </div>
       <div className={s.controls}>
+        {!inDialog && mobile && (
+          <button
+            type="button"
+            aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+            onClick={() => setPaused(!paused)}
+          >
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d={paused ? "M6 4v16l14-8z" : "M5 4h5v16H5zM14 4h5v16h-5z"}
+              />
+            </svg>
+          </button>
+        )}
         {!inDialog && (
           <button
             type="button"
@@ -120,7 +215,7 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
       className={s.gallery}
     >
       {caption()}
-      <div className={s.spread}>
+      <div ref={spread} className={s.spread} {...swipe}>
         {projects.map((item, i) => {
           const active = i === index;
           const next = i === (index + 1) % projects.length;
@@ -130,9 +225,12 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
               type="button"
               className={s.photo}
               data-position={active ? "centre" : next ? "right" : "left"}
+              data-wrap={!active && direction === (next ? 1 : -1)}
               aria-haspopup={active ? "dialog" : undefined}
-              aria-label={(active ? "Enlarge " : "Show ") + item.name + " design"}
-              onClick={active ? openGallery : () => setIndex(i)}
+              aria-label={
+                (active ? "Enlarge " : "Show ") + item.name + " design"
+              }
+              onClick={active ? openGallery : () => step(next ? 1 : -1)}
             >
               {photo(item, active)}
             </button>
@@ -182,6 +280,7 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
         {expanded && (
           <div
             key={project.src + zoomed}
+            {...swipe}
             className={s.canvas}
             data-zoomed={zoomed}
             tabIndex={0}
