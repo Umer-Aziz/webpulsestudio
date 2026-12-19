@@ -40,7 +40,7 @@ function FeaturedFrame({ project, onOpen }: { project: Project; onOpen: () => vo
     ry.set(((event.clientX - bounds.left) / bounds.width - .5) * 5);
   }
   return <div className="relative min-w-0 overflow-hidden rounded-[22px] border border-white/90 bg-gradient-to-br from-[#f8fbff] via-[#c9dbef] to-[#7faff1] p-3 sm:p-6 lg:p-8" style={{ perspective: 1100 }}>
-    <div aria-hidden="true" className="absolute -bottom-[55%] -right-[18%] h-[135%] w-[72%] rotate-[-24deg] rounded-[32%] border-[35px] border-white/30 shadow-[inset_0_10px_50px_#0647ed30] sm:border-[55px]" />
+    <div aria-hidden="true" className="absolute -bottom-[40%] -right-[18%] h-[105%] w-[70%] -rotate-[18deg] rounded-[24px] border border-white/65 bg-gradient-to-br from-white/45 to-blue-500/20 shadow-[0_20px_40px_#0647ed20]" />
     <motion.button type="button" aria-label={`Explore ${project.name}`} onClick={onOpen} onPointerMove={move} onPointerLeave={() => { rx.set(0); ry.set(0); }} style={{ rotateX, rotateY }} className="relative block w-full rounded-xl border border-white/95 bg-white p-1.5 text-left shadow-[0_24px_40px_-15px_#17375d75] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:rounded-2xl sm:p-2">
       <div className="flex h-7 items-center gap-1.5 px-2 text-slate-500"><span className="h-1.5 w-1.5 rounded-full bg-slate-300"/><span className="h-1.5 w-1.5 rounded-full bg-slate-300"/><span className="h-1.5 w-1.5 rounded-full bg-slate-300"/><span className="mx-auto rounded-full bg-slate-100 px-4 py-0.5 text-[9px] font-semibold">{project.name} · design concept</span></div>
       <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-[#101114] sm:rounded-xl">
