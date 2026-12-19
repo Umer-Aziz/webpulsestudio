@@ -112,7 +112,7 @@ export default function Contact() {
     "w-full rounded-xl border border-white/12 bg-[#211d2c]/70 px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#60a5fa] focus:ring-2 focus:ring-[#3b82f6]/25 transition-all duration-200";
 
   return (
-    <section id="contact" data-nav-theme="dark" className="relative overflow-hidden bg-[#121119] py-16 lg:py-20"><div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-32 h-[340px] w-[650px] rotate-[-24deg] rounded-[50%] border-t border-[#c5afe8]/70 bg-gradient-to-b from-[#514367] to-transparent shadow-[0_-10px_45px_rgba(167,139,202,.25)]"/>
+    <section id="contact" data-nav-theme="dark" className="relative overflow-hidden bg-[#121119] pt-28 pb-16 lg:pt-32 lg:pb-20"><div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-32 h-[340px] w-[650px] rotate-[-24deg] rounded-[50%] border-t border-[#c5afe8]/70 bg-gradient-to-b from-[#514367] to-transparent shadow-[0_-10px_45px_rgba(167,139,202,.25)]"/>
       {/* Background texture */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -143,12 +143,12 @@ export default function Contact() {
             <span className="mb-5 inline-flex rounded-full border border-white/18 bg-white/[0.05] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#c5afe8]">
               Let’s work together
             </span>
-            <h2 className="mb-6 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
+            <h1 className="mb-6 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
               Your next big idea
               <span className="block bg-gradient-to-r from-[#e2d5f4] via-[#c5afe8] to-[#b59adf] bg-clip-text text-transparent">
                 starts here.
               </span>
-            </h2>
+            </h1>
             <p className="mb-6 text-lg leading-relaxed text-white/65">
               Tell us what you need and we&apos;ll reply with a clear, no-pressure proposal
               tailored to your business goals.

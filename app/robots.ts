@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { siteUrl } from "./lib/navigation";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -9,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/_next/"],
       },
     ],
-    sitemap: "https://webpulsestudio.co.uk/sitemap.xml",
-    host: "https://webpulsestudio.co.uk",
+    sitemap: siteUrl + "/sitemap.xml",
+    host: siteUrl,
   };
 }

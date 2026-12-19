@@ -107,12 +107,12 @@ export default function Pricing() {
   const selected=choice===3?(ai?1:2):choice;
   const featured=list[selected];
   const images=ai?["/ai/02.webp","/ai/01.webp","/ai/04.webp"]:["/portfolio/advisory.webp","/portfolio/saas.webp","/portfolio/fashion.webp"];
-  return <section id="pricing" data-nav-theme="dark" className="relative overflow-hidden bg-[#121119] py-16 text-[#f1eff6] lg:py-24">
+  return <section id="pricing" data-nav-theme="dark" className="relative overflow-hidden bg-[#121119] pt-28 pb-16 text-[#f1eff6] lg:pt-32 lg:pb-24">
     <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{background:"radial-gradient(ellipse at 90% 0%,#39304b 0%,transparent 35%)"}}/>
     <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
       <header className="mb-9 text-center">
         <span className="inline-block rounded-full border border-[#51465f] px-5 py-2 text-xs font-bold tracking-[.16em] text-[#cdbbe9]">PACKAGES &amp; SOLUTIONS</span>
-        <h2 className="mt-5 text-3xl font-black tracking-tight sm:text-5xl">Website Packages &amp; AI Automations</h2>
+        <h1 className="mt-5 text-3xl font-black tracking-tight sm:text-5xl">Website Packages &amp; AI Automations</h1>
         <p className="mt-3 text-base text-[#bbb7c7] sm:text-lg">Choose a package, or tell us your goals and we’ll recommend the right fit.</p>
         <div className="mx-auto mt-7 grid max-w-xl grid-cols-2 rounded-full border border-[#484151] bg-[#1c1a25] p-1" role="group" aria-label="Pricing category">{["Website Packages","AI & Automation"].map((label,i)=><button key={label} type="button" aria-pressed={ai===(i===1)} onClick={()=>{setAi(i===1);setChoice(1);setExpanded(false)}} className={"rounded-full px-3 py-3 text-sm font-bold transition-colors "+(ai===(i===1)?"bg-gradient-to-r from-[#f0eaf7] to-[#c5b1e6] text-[#18141f]":"text-[#cdbbe9] hover:bg-white/5")}>{label}</button>)}</div>
       </header>
@@ -135,8 +135,9 @@ export default function Pricing() {
         </div>
       </div>
       <div className="my-7"><button type="button" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)} className="rounded-xl border border-[#51495f] px-5 py-3 text-sm font-semibold text-[#e2d5f4]">{expanded?"Hide":"Compare"} all package details {expanded?"−":"+"}</button>{expanded&&<div className="mt-4 grid gap-4 md:grid-cols-3">{list.map(p=><article key={p.name} className="rounded-2xl border border-[#51495f] p-5"><h3 className="text-xl font-bold">{p.name}</h3><p className="mt-2 text-sm text-[#c6c1d0]">{p.idealFor}</p><ul className="mt-4 space-y-2 text-sm">{p.features.map(x=><li key={x}>✓ {x}</li>)}</ul><p className="mt-4 text-sm">{p.timeline}</p><button type="button" onClick={openCalendly} className="mt-4 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#21192c]">{p.cta}</button></article>)}</div>}</div>
-      {!ai&&<><div className="mb-7 flex flex-wrap gap-3 text-xs text-[#c6c1d0]">{[...trustPoints.map(t=>t.label),...includedForAll].map(t=><span key={t} className="rounded-full border border-[#51495f] px-3 py-2">{t}</span>)}</div>
-        {/* ── Care Plan — featured card ── */}
+      {!ai&&<div className="mb-7 flex flex-wrap gap-3 text-xs text-[#c6c1d0]">{[...trustPoints.map(t=>t.label),...includedForAll].map(t=><span key={t} className="rounded-full border border-[#51495f] px-3 py-2">{t}</span>)}</div>}
+      {/* Anchor outside the animated card so the entrance offset never obscures it. */}
+      <div id="care-plan" className={ai ? "scroll-mt-24 hidden target:block" : "scroll-mt-24"}>
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -238,8 +239,7 @@ export default function Pricing() {
             </div>
           </div>
         </motion.div>
-
-      </>}
+      </div>
     </div>
   </section>;
 }

@@ -4,7 +4,7 @@ export default function SectionMotion(){
  useEffect(()=>{
   if(!("IntersectionObserver" in window))return;
   const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
-  const headings=Array.from(document.querySelectorAll<HTMLElement>("main section:not(#home) h2"));
+  const headings=Array.from(document.querySelectorAll<HTMLElement>("main section :is(h1, h2)"));
   const observer=new IntersectionObserver(entries=>{
    for(const entry of entries){
     const el=entry.target as HTMLElement;

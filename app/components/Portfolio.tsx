@@ -1,4 +1,5 @@
 "use client";
+import { MotionLink } from "./MotionLink";
 
 import ConceptCarousel from "./ConceptCarousel";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -64,7 +65,7 @@ function JourneyVisual({index}:{index:number}){
 
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="relative overflow-clip bg-[#f5f9ff] pt-8 pb-8 lg:pt-10 lg:pb-12">
+    <section id="portfolio" className="relative overflow-clip bg-[#f5f9ff] pt-28 pb-8 lg:pt-32 lg:pb-12">
 
       {/* Background decoration */}
       <div
@@ -95,12 +96,12 @@ export default function Portfolio() {
           <span className="mb-4 inline-flex rounded-full border border-[#bfdbfe] bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563eb] shadow-sm">
             Our Work
           </span>
-          <h2 className="mb-5 text-3xl sm:text-4xl lg:text-5xl font-black text-[#020617] leading-tight">
+          <h1 className="mb-5 text-3xl sm:text-4xl lg:text-5xl font-black text-[#020617] leading-tight">
             Selected Concepts
             <span className="block bg-gradient-to-r from-[#2563eb] via-[#0891b2] to-[#6366f1] bg-clip-text text-transparent">
               Built to Perform
             </span>
-          </h2>
+          </h1>
           <p className="text-[#475569] text-lg max-w-2xl mx-auto">
             Here&apos;s how we think about building websites that actually grow businesses
           </p>
@@ -126,8 +127,8 @@ export default function Portfolio() {
               Want to be featured here?
             </p>
           </div>
-          <motion.a
-            href="#contact"
+          <MotionLink
+            href="/contact"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="flex-shrink-0 inline-flex items-center gap-2 rounded-full bg-[#2563eb] px-6 py-3 text-sm font-bold text-white shadow-[0_6px_22px_rgba(37,99,235,0.35)] transition-colors duration-200 hover:bg-[#1d4ed8]"
@@ -136,7 +137,7 @@ export default function Portfolio() {
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M7 17L17 7M17 7H8m9 0v9" />
             </svg>
-          </motion.a>
+          </MotionLink>
         </motion.div>
 
       </div>

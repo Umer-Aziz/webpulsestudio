@@ -63,11 +63,11 @@ const proofStats = [
 export default function About(){
 return <section id="about" data-nav-theme="dark" className="relative overflow-hidden bg-[#0b1220] pb-14 text-[#f1f5f9] lg:pb-20">
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-<div className="border-t border-[#334155] pt-12">
+<div className="pt-28 lg:pt-32">
 <div className="grid items-center gap-6 lg:grid-cols-[1.1fr_1.25fr_.75fr]">
 <motion.div initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true}}>
 <span className="inline-block rounded-full border border-[#5279a8] px-4 py-2 text-xs font-bold tracking-widest text-[#bfdbfe]">● ABOUT US</span>
-<h2 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:text-4xl">Built in Leeds.<span className="block text-[#93c5fd]">Building for Growing UK Businesses.</span></h2>
+<h1 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:text-4xl">Built in Leeds.<span className="block text-[#93c5fd]">Building for Growing UK Businesses.</span></h1>
 <p className="mt-4 leading-relaxed text-[#c1cddd]">We combine strategy, design and development to build websites that help local businesses look credible, rank better and convert more enquiries.</p>
 <div className="mt-5 flex flex-wrap gap-2">{["Local team","Transparent process","Results focused"].map(t=><span key={t} className="rounded-full border border-[#334967] px-3 py-1.5 text-xs">{t}</span>)}</div>
 </motion.div>

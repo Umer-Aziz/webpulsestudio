@@ -1,7 +1,8 @@
 // Server component — renders JSON-LD structured data for SEO.
 // Google uses these schemas for rich results, local pack, and business knowledge panels.
 
-const BASE_URL = "https://webpulsestudio.co.uk";
+import { siteUrl as BASE_URL } from "../lib/navigation";
+
 const LOGO_URL = `${BASE_URL}/opengraph-image`;
 const EMAIL = "hello@webpulsestudio.co.uk";
 
@@ -223,12 +224,15 @@ const webPageSchema = {
   dateModified: new Date().toISOString().split("T")[0],
 };
 
+export function HomePageSchema() {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />;
+}
+
 export default function StructuredData() {
   const schemas = [
     organizationSchema,
     localBusinessSchema,
     websiteSchema,
-    webPageSchema,
   ];
 
   return (
