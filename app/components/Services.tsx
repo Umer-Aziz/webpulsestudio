@@ -165,7 +165,7 @@ export default function Services(){
  <div className="absolute -bottom-28 -left-20 h-72 w-[70%] -rotate-12 rounded-[90px] bg-gradient-to-br from-white to-[#a4b9d4] shadow-2xl"/>
  </div>
  <header className="relative mb-8 grid items-center gap-3 lg:grid-cols-[1fr_190px]">
- <div><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Services</span><h1 className="mt-6 max-w-5xl text-[clamp(2.2rem,4.5vw,4.6rem)] font-black leading-[1.04] tracking-[-.055em]">Designed to attract.<br/>Built to convert.</h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">We design each touchpoint to remove friction and increase trust, so more of the right visitors enquire, book and become long-term customers.</p></div>
+ <div><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Services</span><h1 className="mt-6 max-w-5xl text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Designed to attract.<span className="block text-[#0647ed]">Built to convert.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">We design each touchpoint to remove friction and increase trust, so more of the right visitors enquire, book and become long-term customers.</p></div>
  <div ref={welcomeRef} className="mx-auto w-full max-w-[190px]"><HeroWelcome visible={welcomeVisible}/></div>
  </header>
  <div className="grid gap-3 lg:grid-cols-[.95fr_1.12fr_1fr]">
