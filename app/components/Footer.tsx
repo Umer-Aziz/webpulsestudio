@@ -5,9 +5,10 @@ import { motion } from "framer-motion";
 import { openCalendly } from "@/app/lib/calendly";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { navLinks } from "@/app/lib/navigation";
 
-const quickLinks = [...navLinks, { href: "/#explore", label: "Resources / Guides" }];
+const explorePages = ["/services", "/ai-automation", "/about", "/contact"];
 
 const services = [{label:"Website Design",href:"/services"},{label:"AI & Automation",href:"/ai-automation"},{label:"Website Care Plan",href:"/pricing#care-plan"},{label:"SEO Optimisation",href:"/local-seo"},{label:"Ongoing Maintenance",href:"/website-maintenance"}];
 
@@ -43,6 +44,12 @@ const social = [
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const pathname = usePathname();
+  const explorePath = explorePages.includes(pathname) ? pathname : "/";
+  const quickLinks = [
+    ...navLinks,
+    { href: explorePath + "#explore", label: "Resources / Guides" },
+  ];
 
   return (
     <footer data-nav-theme="dark" className="relative overflow-hidden bg-[#091426]">

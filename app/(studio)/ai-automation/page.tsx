@@ -1,3 +1,4 @@
+import ExploreWebPulse from "@/app/components/ExploreWebPulse";
 import { sectionMetadata } from "@/app/lib/navigation";
 import AIServices from "@/app/components/AIServices";
 
@@ -8,5 +9,10 @@ export const metadata = sectionMetadata(
 );
 
 export default function AIServicesPage() {
-  return <AIServices />;
+  return (
+    <>
+      <AIServices />
+      <ExploreWebPulse currentSection="ai-automation" />
+    </>
+  );
 }

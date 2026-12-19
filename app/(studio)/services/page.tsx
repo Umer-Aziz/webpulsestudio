@@ -1,3 +1,4 @@
+import ExploreWebPulse from "@/app/components/ExploreWebPulse";
 import { sectionMetadata } from "@/app/lib/navigation";
 import Services from "@/app/components/Services";
 
@@ -8,5 +9,10 @@ export const metadata = sectionMetadata(
 );
 
 export default function ServicesPage() {
-  return <Services />;
+  return (
+    <>
+      <Services />
+      <ExploreWebPulse currentSection="services" />
+    </>
+  );
 }

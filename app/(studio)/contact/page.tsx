@@ -1,3 +1,4 @@
+import ExploreWebPulse from "@/app/components/ExploreWebPulse";
 import { sectionMetadata } from "@/app/lib/navigation";
 import Contact from "@/app/components/Contact";
 
@@ -9,8 +10,11 @@ export const metadata = sectionMetadata(
 
 export default function ContactPage() {
   return (
-    <div data-tour="Contact|Ready to talk? Let us know what you want to build.">
-      <Contact />
-    </div>
+    <>
+      <div data-tour="Contact|Ready to talk? Let us know what you want to build.">
+        <Contact />
+      </div>
+      <ExploreWebPulse />
+    </>
   );
 }
