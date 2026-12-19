@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState, type FormEvent, type RefObject } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { openCalendly } from "@/app/lib/calendly";
 
 type FormState = "idle" | "submitting" | "success" | "error";
@@ -19,433 +19,339 @@ const businessTypes = [
 ];
 
 const planOptions = [
-  { value: "Starter", label: "Starter", price: "£499", color: "#64748b" },
-  { value: "Business", label: "Business", price: "£999", color: "#3b82f6" },
-  { value: "Pro", label: "Pro", price: "£1,999", color: "#06b6d4" },
-  { value: "Agentic AI", label: "Agentic AI", price: "Custom quote", color: "#a78bfa" },
-  { value: "AI Chatbot", label: "AI Chatbot", price: "Custom quote", color: "#a78bfa" },
-  { value: "RAG Assistant", label: "RAG Assistant", price: "Custom quote", color: "#a78bfa" },
-  { value: "Workflow Automation", label: "Workflow Automation", price: "Custom quote", color: "#a78bfa" },
-  { value: "Business Automation", label: "Business Automation", price: "Custom quote", color: "#a78bfa" },
-  { value: "AI Integrations", label: "AI Integrations", price: "Custom quote", color: "#a78bfa" },
-  { value: "Not sure", label: "Not sure", price: "Advise me", color: "#8b5cf6" },
+  { value: "Starter", label: "Starter", price: "£499" },
+  { value: "Business", label: "Business", price: "£999" },
+  { value: "Pro", label: "Pro", price: "£1,999" },
+  { value: "Agentic AI", label: "Agentic AI", price: "Custom quote" },
+  { value: "AI Chatbot", label: "AI Chatbot", price: "Custom quote" },
+  { value: "RAG Assistant", label: "RAG Assistant", price: "Custom quote" },
+  { value: "Workflow Automation", label: "Workflow Automation", price: "Custom quote" },
+  { value: "Business Automation", label: "Business Automation", price: "Custom quote" },
+  { value: "AI Integrations", label: "AI Integrations", price: "Custom quote" },
+  { value: "Not sure", label: "Not sure", price: "Advise me" },
 ] as const;
 
-const contactDetails = [
-  {
-    label: "Email us",
-    value: "hello@webpulsestudio.co.uk",
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-      </svg>
-    ),
-  },
-  {
-    label: "Based in",
-    value: "Leeds, Yorkshire, UK",
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-      </svg>
-    ),
-  },
-  {
-    label: "Average response",
-    value: "Within 1 working day",
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-          d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    ),
-  },
+type Glyph = "web" | "spark" | "layers" | "question" | "calendar" | "mail" | "pin" | "clock" | "arrow" | "check" | "copy" | "file" | "send" | "chat" | "rocket" | "pulse";
+function Icon({ name, className = "h-5 w-5" }: { name: Glyph; className?: string }) {
+  const paths: Record<Glyph, string> = {
+    web:"M3 4h18v16H3V4Zm0 5h18M6 6.5h.01M9 6.5h.01M6 12h5v5H6v-5Zm8 0h4m-4 3h4",
+    spark:"m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2Z",
+    layers:"m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5",
+    question:"M9.1 9a3 3 0 1 1 4.5 2.6c-1.2.7-1.6 1.4-1.6 2.4m0 3h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z",
+    calendar:"M8 3v4m8-4v4M3 10h18M3 5h18v16H3V5Zm5 9h2m4 0h2m-8 4h2",
+    mail:"M3 6h18v12H3V6Zm0 1 9 6 9-6",
+    pin:"M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
+    clock:"M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
+    arrow:"M5 12h14m-6-6 6 6-6 6",
+    check:"m5 12 5 5L19 7",
+    copy:"M8 8h13v13H8V8Zm8-3V3H3v13h2",
+    file:"M5 3h10l4 4v14H5V3Zm10 0v5h4M8 12h8m-8 4h8",
+    send:"m2 3 20 9-20 9 4-9-4-9Zm4 9h16",
+    chat:"M3 4h18v14h-9l-6 4v-4H3V4Zm5 6h8m-8 4h5",
+    rocket:"M12 16 8 12c1-5 5-9 13-9 0 8-4 12-9 13Zm-4-4H4l-2 5 6-1m4 0v4l5-2v-4M5 19l-2 2m13-12h.01",
+    pulse:"M2 12h5l3-7 3 14 3-7h6",
+  };
+  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}><path d={paths[name]}/></svg>;
+}
+
+const services: {value:string;description:string;icon:Glyph}[] = [
+  {value:"Website design",description:"A modern, high-performing website",icon:"web"},
+  {value:"AI & Automation",description:"Save time and grow with AI",icon:"spark"},
+  {value:"Both",description:"Website + AI automation",icon:"layers"},
+  {value:"Not sure yet",description:"Help me find the right fit",icon:"question"},
 ];
+const budgets = ["£499–£999","£1,000–£2,000","£2,000+","Not sure yet"];
+const titles = ["What are we building?","What is your estimated budget?","Let’s get to know you."];
+const stepNames = ["Project","Budget","Your details"];
+const AUTO_MS = 3000;
+const ease = [0.22,1,0.36,1] as const;
+const surface = "rounded-[26px] border border-white/90 bg-white/70 shadow-[0_16px_40px_-28px_#315a90] sm:rounded-[32px]";
+const primary = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0647ed] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_22px_#0647ed30] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-60";
+const secondary = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white bg-white/85 px-5 py-3 text-sm font-bold text-[#1748a6] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-60";
+const inputClass = "w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-[#101828] placeholder:text-slate-500 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-200 disabled:opacity-70";
+const labelClass = "mb-1.5 block text-xs font-bold text-slate-700";
+type Fields = {name:string;email:string;phone:string;businessType:string;plan:string;message:string};
+
+function usePreview(count:number, ref:RefObject<HTMLDivElement|null>) {
+  const visible = useInView(ref,{amount:"some"});
+  const reduced = useReducedMotion();
+  const [index,setIndex] = useState(0);
+  const [paused,setPaused] = useState(false);
+  const [hovered,setHovered] = useState(false);
+  const [pageVisible,setPageVisible] = useState(true);
+  useEffect(()=>{
+    const sync=()=>setPageVisible(!document.hidden);
+    sync();
+    document.addEventListener("visibilitychange",sync);
+    return ()=>document.removeEventListener("visibilitychange",sync);
+  },[]);
+  const running=visible&&pageVisible&&!paused&&!hovered&&!reduced;
+  useEffect(()=>{
+    if(!running)return;
+    const timer=window.setTimeout(()=>setIndex(i=>(i+1)%count),AUTO_MS);
+    return ()=>window.clearTimeout(timer);
+  },[running,count,index]);
+  return {index,paused,running,reduced,setHovered,select:(next:number)=>setIndex((next+count)%count),toggle:()=>setPaused(p=>!p)};
+}
+type Preview = ReturnType<typeof usePreview>;
+
+function PreviewControls({preview,labels,label,dark=false}:{preview:Preview;labels:string[];label:string;dark?:boolean}) {
+  const neutral=dark?"bg-white/10 text-white hover:bg-white/20 focus-visible:outline-blue-300":"border border-white bg-white/90 text-[#101828] hover:bg-white focus-visible:outline-blue-700";
+  const button="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
+  return <>
+    <div className="flex gap-1.5" aria-label={`Select ${label} stage`}>{labels.map((name,i)=><button key={name} type="button" onClick={()=>preview.select(i)} aria-label={`Show ${name}`} aria-current={preview.index===i?"step":undefined} className="group min-h-9 flex-1 rounded-full py-3 focus-visible:outline-2 focus-visible:outline-blue-500"><span className={`relative block h-1.5 overflow-hidden rounded-full ${preview.index===i?dark?"bg-blue-300/35":"bg-blue-200":dark?"bg-white/15 group-hover:bg-white/30":"bg-slate-300/80 group-hover:bg-slate-400"}`}>{preview.index===i&&<span key={preview.running?`play-${i}`:`hold-${i}`} className={`absolute inset-0 origin-left rounded-full ${dark?"bg-[#8fc3ff]":"bg-[#0647ed]"} ${preview.running?"wp-contact-progress":""}`}/>}</span></button>)}</div>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <span className="text-2xl font-light tabular-nums">{String(preview.index+1).padStart(2,"0")} <span className={`text-xs ${dark?"text-slate-400":"text-slate-600"}`}>/ {String(labels.length).padStart(2,"0")}</span></span>
+      <div className="flex gap-2">
+        <button type="button" aria-label={`Previous ${label} stage`} onClick={()=>preview.select(preview.index-1)} className={button+" "+neutral}>←</button>
+        {!preview.reduced&&<button type="button" aria-label={preview.paused?`Resume ${label} autoplay`:`Pause ${label} autoplay`} onClick={preview.toggle} className={button+" "+neutral}>{preview.paused?"▶":"Ⅱ"}</button>}
+        <button type="button" aria-label={`Next ${label} stage`} onClick={()=>preview.select(preview.index+1)} className={button+" bg-[#0647ed] text-white hover:bg-blue-700 focus-visible:outline-blue-400"}>→</button>
+      </div>
+    </div>
+  </>;
+}
+
+const envelopeStages=[
+  {title:"Start with an idea.",description:"Tell us what you want to build."},
+  {title:"Shape your project brief.",description:"Choose your service and starting budget."},
+  {title:"Send your enquiry.",description:"Share your details when you are ready."},
+  {title:"Plan the next step.",description:"We aim to respond within one working day."},
+];
+
+function EnvelopeArt({stage,reduced,playing=false,confirmed=false}:{stage:number;reduced:boolean|null;playing?:boolean;confirmed?:boolean}) {
+  const sealed=stage>=2;
+  const complete=stage===3;
+  const duration=reduced?0:.7;
+  return <div aria-hidden="true" className="relative isolate aspect-[1.36] min-w-0 overflow-hidden rounded-[20px] border border-white/85 bg-[#b7d1ef]">
+    <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_35%_15%,#f9fcff_0%,#d4e7fb_40%,#91b8e7_100%)]"/>
+    <div className="absolute inset-0 -z-10 opacity-60" style={{backgroundImage:"linear-gradient(#8cb2dd32 1px,transparent 1px),linear-gradient(90deg,#8cb2dd32 1px,transparent 1px)",backgroundSize:"22px 22px",maskImage:"radial-gradient(ellipse,#000,transparent 80%)"}}/>
+    <div className="absolute -bottom-[12%] -left-[15%] -z-10 h-[45%] w-[85%] -rotate-12 rounded-[32px] border border-white/75 bg-gradient-to-br from-white/75 to-blue-300/20 shadow-[0_24px_50px_#315a9040]"/>
+    <div className="absolute -right-[12%] -top-[19%] -z-10 h-[65%] w-[58%] rotate-12 rounded-[32px] border-2 border-white/75 bg-white/30"/>
+    <div className="absolute bottom-[13%] left-[15%] right-[14%] h-[19%] -rotate-6 rounded-[50%] bg-[#214f86]/20 blur-2xl"/>
+    <motion.div initial={false} animate={{x:complete?"-7%":sealed?"6%":"0%",y:sealed?"2%":"5%",rotate:complete?-8:-5,scale:complete?.87:1}} transition={{duration,ease}} className="absolute left-[15%] top-[36%] h-[49%] w-[70%]">
+      <div className="absolute inset-0 rounded-[13px] border-2 border-white/90 bg-gradient-to-br from-[#f3f9ff] to-[#80afe5] shadow-[0_22px_45px_-11px_#214c8d80] sm:rounded-[21px]"/>
+      <div className="absolute inset-[1px] rounded-[12px] bg-[#94b7df] opacity-60 sm:rounded-[20px]" style={{clipPath:"polygon(0 0,100% 0,50% 65%)"}}/>
+      <motion.div initial={false} animate={{y:stage===0?"-64%":stage===1?"-38%":sealed?"-2%":"-64%",opacity:sealed?.35:1,scale:stage===0?1:stage===1?.98:.94}} transition={{duration,ease}} className="absolute left-[9%] top-[4%] h-[88%] w-[82%] rounded-xl border border-white bg-gradient-to-br from-white to-[#e4effd] p-2.5 shadow-[0_8px_25px_#1d468d44] sm:rounded-2xl sm:p-4">
+        <div className="flex items-center justify-between gap-1"><span className="flex items-center gap-1 text-[9px] font-bold text-[#1748a6] sm:text-xs"><Icon name="pulse" className="h-4 w-4 text-[#0647ed]"/>Project brief</span><span className="rounded-full bg-blue-100 px-1.5 py-0.5 text-[8px] font-semibold text-blue-700 sm:text-[10px]">WebPulse</span></div>
+        <div className="mt-2 h-1.5 w-3/5 rounded bg-blue-300 sm:mt-3 sm:h-2"/><div className="mt-1.5 h-1 w-4/5 rounded bg-slate-300"/><div className="mt-1.5 h-1 w-2/3 rounded bg-slate-200"/>
+        <div className="mt-2 flex gap-1.5">{[0,1,2].map(i=><span key={i} className={`h-4 flex-1 rounded border border-blue-200/80 transition-colors duration-500 sm:h-6 ${stage>=1?"bg-blue-200":"bg-[#edf4fd]"}`}/>)}</div>
+      </motion.div>
+      <div className="absolute inset-[1px] z-10 rounded-[12px] bg-gradient-to-br from-[#f3f9ff]/85 via-[#b9d8f8] to-[#80abe0] sm:rounded-[20px]" style={{clipPath:"polygon(0 0,53% 60%,0 100%)"}}/>
+      <div className="absolute inset-[1px] z-10 rounded-[12px] bg-gradient-to-bl from-white/90 via-[#bdd8f5] to-[#91b7e5] sm:rounded-[20px]" style={{clipPath:"polygon(100% 0,47% 60%,100% 100%)"}}/>
+      <div className="absolute inset-[1px] z-10 rounded-[12px] bg-gradient-to-br from-[#e5f1ff] via-[#bad4f3] to-[#8bb5e6] sm:rounded-[20px]" style={{clipPath:"polygon(0 100%,50% 36%,100% 100%)"}}/>
+      <motion.div initial={false} animate={{rotateX:sealed?0:170,opacity:sealed?1:.72}} transition={{duration,ease}} style={{transformOrigin:"top center",clipPath:"polygon(0 0,100% 0,50% 75%)"}} className="absolute inset-[1px] z-20 rounded-t-[12px] bg-gradient-to-b from-white via-[#d1e4fa] to-[#92b8e6] sm:rounded-t-[20px]"/>
+      <motion.div initial={false} animate={{scale:sealed?1:.85,opacity:sealed?1:0}} transition={{duration:reduced?0:.3,delay:reduced?0:sealed?.28:0}} className="absolute left-1/2 top-[54%] z-30 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#0647ed] text-white shadow-[0_5px_14px_#215ed061] sm:h-12 sm:w-12"><Icon name="pulse" className="h-5 w-5 sm:h-6 sm:w-6"/></motion.div>
+    </motion.div>
+    <motion.div initial={false} animate={{opacity:stage===2?1:0,x:stage===2?0:-12}} transition={{duration,ease}} className="absolute right-[6%] top-[14%] flex items-center gap-1.5 rounded-full border border-white bg-white/80 px-3 py-1.5 text-[10px] font-bold text-[#1748a6] shadow-md sm:text-xs"><Icon name="send" className="h-4 w-4"/><span>{confirmed?"Enquiry sent":"Enquiry preview"}</span><i className={`h-1.5 w-1.5 rounded-full bg-blue-600 ${playing?"wp-contact-pulse":""}`}/></motion.div>
+    <motion.div initial={false} animate={{opacity:complete?1:0,scale:complete?1:.9,y:complete?0:6}} transition={{duration:reduced?0:.4,ease,delay:reduced?0:complete?.18:0}} className="absolute right-[5%] top-[12%] rounded-xl border border-white bg-white/90 p-2.5 shadow-[0_12px_30px_#315a9050] sm:p-3"><div className="flex items-center gap-2"><span className={`flex h-8 w-8 items-center justify-center rounded-full ${confirmed?"bg-emerald-100 text-emerald-700":"bg-blue-100 text-blue-700"}`}><Icon name={confirmed?"check":"chat"} className="h-5 w-5"/></span><span className="text-xs font-bold text-[#183c70]">{confirmed?"Message sent":"Next steps"}</span></div></motion.div>
+    {!confirmed&&<span className="absolute bottom-2 left-3 text-[9px] font-medium text-[#183c70] sm:text-xs">Illustrative enquiry journey · no message sent</span>}
+  </div>;
+}
+
+function SuccessEnvelope({reduced}:{reduced:boolean|null}) {
+  const [stage,setStage]=useState(1);
+  useEffect(()=>{
+    if(reduced)return;
+    const close=window.setTimeout(()=>setStage(2),220);
+    const deliver=window.setTimeout(()=>setStage(3),1050);
+    return ()=>{window.clearTimeout(close);window.clearTimeout(deliver);};
+  },[reduced]);
+  return <EnvelopeArt stage={reduced?3:stage} reduced={reduced} confirmed/>;
+}
+
+function EnvelopePreview() {
+  const ref=useRef<HTMLDivElement>(null);
+  const preview=usePreview(envelopeStages.length,ref);
+  return <div ref={ref} className={`${surface} min-w-0 p-3 sm:p-5`} aria-label="Illustrative enquiry preview">
+    <div className="flex items-center justify-between gap-2 px-1 pb-3 text-xs font-bold"><span className="text-slate-700">Your next project</span><span className="flex items-center gap-2 text-[#1748a6]"><i className={`h-2 w-2 rounded-full bg-blue-600 ${preview.running?"wp-contact-pulse":""}`}/>{preview.reduced?"Manual preview":preview.paused?"Paused":"Auto preview"}</span></div>
+    <div onPointerEnter={e=>{if(e.pointerType==="mouse")preview.setHovered(true);}} onPointerLeave={()=>preview.setHovered(false)}><EnvelopeArt stage={preview.index} reduced={preview.reduced} playing={preview.running}/></div>
+    <div className="grid min-h-[76px] items-center px-1 pt-3" aria-live={preview.running?"off":"polite"}>{envelopeStages.map((stage,i)=><motion.div key={stage.title} initial={false} animate={{opacity:i===preview.index?1:0,y:preview.reduced?0:i===preview.index?0:5}} transition={{duration:preview.reduced?0:.3,ease}} aria-hidden={i!==preview.index} className="col-start-1 row-start-1"><p role="heading" aria-level={2} className="text-lg font-black tracking-tight sm:text-xl">{stage.title}</p><p className="mt-1 text-xs leading-relaxed text-slate-700 sm:text-sm">{stage.description}</p></motion.div>)}</div>
+    <PreviewControls preview={preview} labels={envelopeStages.map(s=>s.title)} label="enquiry preview"/>
+  </div>;
+}
+
+function ContactCards() {
+  const [copyState,setCopyState]=useState<"idle"|"copied"|"error">("idle");
+  const copyEmail=async()=>{try{await navigator.clipboard.writeText("hello@webpulsestudio.co.uk");setCopyState("copied");}catch{setCopyState("error");}};
+  return <div className="mt-5 grid gap-3 sm:grid-cols-2 sm:mt-7 lg:grid-cols-[1.3fr_.85fr_.85fr]">
+    <div className="min-w-0 rounded-[24px] border border-white bg-white/75 p-5 sm:p-6">
+      <div className="flex items-center gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#dbeafe] text-[#0647ed]"><Icon name="mail" className="h-6 w-6"/></span><p className="text-sm font-bold text-slate-700">Email us</p></div>
+      <a href="mailto:hello@webpulsestudio.co.uk" className="mt-4 block break-all text-sm font-black text-[#1748a6] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-blue-700 sm:text-base">hello@webpulsestudio.co.uk</a>
+      <button type="button" onClick={copyEmail} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-white bg-[#ebf3ff] px-3 text-xs font-bold text-[#1748a6] hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-blue-700"><Icon name={copyState==="copied"?"check":"copy"} className="h-4 w-4"/>{copyState==="copied"?"Copied":"Copy email"}</button><span aria-live="polite" className="ml-2 text-xs text-slate-600">{copyState==="error"?"Copy unavailable — use the email link.":""}</span>
+    </div>
+    <div className="relative isolate overflow-hidden rounded-[24px] bg-[#101828] p-5 text-white sm:p-6"><div aria-hidden="true" className="absolute -right-10 -top-10 -z-10 h-40 w-44 rotate-12 rounded-3xl border border-blue-200/25 bg-gradient-to-br from-blue-500/30 to-transparent"/><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-200/20 bg-[#243959] text-blue-200"><Icon name="clock" className="h-6 w-6"/></span><p className="mt-4 text-xs font-semibold text-blue-200">Average response</p><p className="mt-1 text-2xl font-black tracking-tight">1 working day.</p></div>
+    <div className="min-w-0 rounded-[24px] border border-white bg-[#c4def8] p-5 sm:col-span-2 sm:p-6 lg:col-span-1"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white bg-white/75 text-[#0647ed]"><Icon name="pin" className="h-6 w-6"/></span><p className="mt-4 text-xs font-semibold text-[#1748a6]">Based in</p><p className="mt-1 text-2xl font-black tracking-tight">Leeds, Yorkshire.</p><p className="mt-1 text-sm text-slate-700">Working with businesses across the UK.</p></div>
+  </div>;
+}
+
+const journey:{name:string;description:string;icon:Glyph}[]=[
+  {name:"Send your enquiry",description:"Tell us about your business and project goals.",icon:"send"},
+  {name:"Let’s discuss",description:"Understand your requirements and the right approach.",icon:"chat"},
+  {name:"Get your proposal",description:"Receive a tailored project recommendation.",icon:"file"},
+  {name:"Start building",description:"Move forward when you are ready.",icon:"rocket"},
+];
+function ContactJourney() {
+  const ref=useRef<HTMLDivElement>(null);
+  const preview=usePreview(journey.length,ref);
+  return <section data-nav-theme="dark" aria-labelledby="contact-journey-title" className="mt-5 rounded-[26px] bg-[#101114] p-4 text-white sm:mt-7 sm:rounded-[32px] sm:p-8">
+    <div ref={ref}>
+      <header className="flex flex-wrap items-end justify-between gap-3"><div><h2 id="contact-journey-title" className="text-3xl font-black tracking-[-.035em] sm:text-4xl">From hello <span className="text-[#8fc3ff]">to launch.</span></h2><p className="mt-2 text-sm text-slate-300">What happens after you get in touch.</p></div><span className="flex items-center gap-2 text-xs font-semibold text-blue-200"><i className={`h-2 w-2 rounded-full bg-blue-300 ${preview.running?"wp-contact-pulse":""}`}/>Project journey</span></header>
+      <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_.8fr] lg:gap-6">
+        <div className="relative grid gap-3 sm:grid-cols-4">
+          <div aria-hidden="true" className="absolute bottom-7 left-[25px] top-6 w-0.5 bg-[#415b7b] sm:bottom-auto sm:left-[12.5%] sm:right-[12.5%] sm:top-[26px] sm:h-0.5 sm:w-auto"><motion.div initial={false} animate={{scaleY:preview.index/3}} transition={{duration:preview.reduced?0:.55,ease}} className="absolute inset-0 origin-top bg-[#8fc3ff] sm:hidden"/><motion.div initial={false} animate={{scaleX:preview.index/3}} transition={{duration:preview.reduced?0:.55,ease}} className="absolute inset-0 hidden origin-left bg-[#8fc3ff] sm:block"/></div>
+          {journey.map((stage,i)=><button key={stage.name} type="button" onClick={()=>preview.select(i)} aria-current={i===preview.index?"step":undefined} className="relative z-10 flex min-h-14 items-center gap-3 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-blue-300 sm:flex-col sm:gap-2 sm:text-center"><span className={`flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl border transition-colors duration-300 ${i===preview.index?"border-blue-300 bg-[#0647ed] text-white shadow-[0_0_20px_#4786f55e]":i<preview.index?"border-[#5379aa] bg-[#25466b] text-blue-200":"border-[#34465e] bg-[#192536] text-slate-300"}`}><Icon name={stage.icon} className="h-6 w-6"/></span><span className="text-sm font-bold">{stage.name}</span></button>)}
+        </div>
+        <div className="min-w-0 rounded-2xl border border-white/15 bg-[#17253a] p-4 sm:p-5">
+          <div className="grid min-h-[100px]" onPointerEnter={e=>{if(e.pointerType==="mouse")preview.setHovered(true);}} onPointerLeave={()=>preview.setHovered(false)} aria-live={preview.running?"off":"polite"}>{journey.map((stage,i)=><motion.div key={stage.name} initial={false} animate={{opacity:i===preview.index?1:0,y:preview.reduced?0:i===preview.index?0:5}} transition={{duration:preview.reduced?0:.3,ease}} aria-hidden={i!==preview.index} className="col-start-1 row-start-1"><p role="heading" aria-level={3} className="text-2xl font-bold">{stage.name}</p><p className="mt-2 text-sm leading-relaxed text-slate-300">{stage.description}</p></motion.div>)}</div>
+          <PreviewControls preview={preview} labels={journey.map(s=>s.name)} label="contact journey" dark/>
+        </div>
+      </div>
+    </div>
+  </section>;
+}
 
 export default function Contact() {
   const [step,setStep]=useState(0);
   const [service,setService]=useState("Website design");
   const [budget,setBudget]=useState("Not sure yet");
-  const [formState, setFormState] = useState<FormState>("idle");
-  const [fields, setFields] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    businessType: "",
-    plan: "",
-    message: "",
-  });
+  const [formState,setFormState]=useState<FormState>("idle");
+  const [fields,setFields]=useState<Fields>({name:"",email:"",phone:"",businessType:"",plan:"",message:""});
+  const submitLock=useRef(false);
+  const stepTitle=useRef<HTMLParagraphElement>(null);
+  const successRef=useRef<HTMLDivElement>(null);
+  const reduced=useReducedMotion();
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    setFields((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleChange=(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>)=>{
+    setFields(prev=>({...prev,[e.target.name]:e.target.value}));
   };
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const goTo=(next:number)=>{
+    if(submitLock.current||formState==="success")return;
+    setStep(Math.max(0,Math.min(2,next)));
+    if(formState==="error")setFormState("idle");
+    window.requestAnimationFrame(()=>{
+      const title=stepTitle.current;
+      if(!title)return;
+      title.focus({preventScroll:true});
+      const rect=title.getBoundingClientRect();
+      if(rect.top<100||rect.bottom>window.innerHeight)title.scrollIntoView({behavior:reduced?"instant":"smooth",block:"start"});
+    });
+  };
+  const handleSubmit=async(e:FormEvent<HTMLFormElement>)=>{
     e.preventDefault();
+    if(submitLock.current||formState==="success")return;
+    const payload={website:new FormData(e.currentTarget).get("website"),...fields,service,budget};
+    submitLock.current=true;
     setFormState("submitting");
-
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          website: new FormData(e.currentTarget).get("website"),
-          ...fields,
-          service, budget,
-        }),
-      });
-
-      const data = (await res.json()) as { success: boolean };
-      setFormState(data.success ? "success" : "error");
-    } catch {
-      setFormState("error");
-    }
+      const res=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const data=(await res.json()) as {success:boolean};
+      setFormState(res.ok&&data.success===true?"success":"error");
+    } catch {setFormState("error");}
+    finally {submitLock.current=false;}
   };
 
-  const inputClass =
-    "w-full rounded-xl border border-white/12 bg-[#211d2c]/70 px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#60a5fa] focus:ring-2 focus:ring-[#3b82f6]/25 transition-all duration-200";
+  useEffect(()=>{
+    if(formState!=="success")return;
+    // Wait for the outgoing form animation before focusing the confirmation.
+    const timer=window.setTimeout(()=>{
+      const target=successRef.current;
+      if(!target)return;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({behavior:reduced?"instant":"smooth",block:"nearest"});
+    },reduced?0:330);
+    return ()=>window.clearTimeout(timer);
+  },[formState,reduced]);
 
-  return (
-    <section id="contact" data-nav-theme="dark" className="relative overflow-hidden bg-[#121119] pt-28 pb-16 lg:pt-32 lg:pb-20"><div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-32 h-[340px] w-[650px] rotate-[-24deg] rounded-[50%] border-t border-[#c5afe8]/70 bg-gradient-to-b from-[#514367] to-transparent shadow-[0_-10px_45px_rgba(167,139,202,.25)]"/>
-      {/* Background texture */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 70% 50% at 8% -12%, rgba(167,139,202,0.22), transparent 62%), radial-gradient(ellipse 54% 44% at 102% 10%, rgba(139,92,246,0.12), transparent 58%), radial-gradient(ellipse 44% 38% at 50% 110%, rgba(99,102,241,0.14), transparent 62%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.14]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(145deg, rgba(148,163,184,0.04) 0 1px, transparent 1px 22px)",
-        }}
-      />
+  const submitting=formState==="submitting";
+  const completed=formState==="success";
+  const selectedPlan=planOptions.find(plan=>plan.value===fields.plan);
+  const reduceDuration=reduced?0:.26;
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-          {/* Left — copy */}
-          <motion.div
-            initial={{ opacity: 0, x: -32 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.65 }}
-            className="lg:col-span-5"
-          >
-            <span className="mb-5 inline-flex rounded-full border border-white/18 bg-white/[0.05] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#c5afe8]">
-              Let’s work together
-            </span>
-            <h1 className="mb-6 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
-              Your next big idea
-              <span className="block bg-gradient-to-r from-[#e2d5f4] via-[#c5afe8] to-[#b59adf] bg-clip-text text-transparent">
-                starts here.
-              </span>
-            </h1>
-            <p className="mb-6 text-lg leading-relaxed text-white/65">
-              Tell us what you need and we&apos;ll reply with a clear, no-pressure proposal
-              tailored to your business goals.
-            </p>
-
-            {/* Primary CTA — Calendly */}
-            <motion.button
-              type="button"
-              onClick={openCalendly}
-              whileHover={{ scale: 1.03, boxShadow: "0 0 32px rgba(59,130,246,0.4)" }}
-              whileTap={{ scale: 0.97 }}
-              className="mb-2 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#c5afe8] hover:bg-[#d4baf1] px-6 py-4 text-sm font-semibold text-[#21192c] transition-colors duration-200 shadow-lg shadow-blue-500/25 cursor-pointer"
-            >
-              <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              Book a Strategy Call — Pick a Time Now
-              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </motion.button>
-            <p className="mb-6 text-center text-xs text-white/30">Free. No commitment. Typically 20 minutes.</p>
-
-            {/* Divider */}
-            <div className="mb-6 flex items-center gap-3">
-              <div className="h-px flex-1 bg-white/10" />
-              <span className="text-white/30 text-xs font-medium">or send a project enquiry</span>
-              <div className="h-px flex-1 bg-white/10" />
-            </div>
-
-            {/* Contact details */}
-            <div className="flex flex-col gap-3.5">
-              {contactDetails.map((item) => (
-                <div key={item.label} className="rounded-2xl border border-white/12 bg-white/[0.045] p-4 backdrop-blur-sm">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#3b82f6]/12 flex items-center justify-center text-[#c5afe8] flex-shrink-0">
-                      {item.icon}
-                    </div>
-                    <div>
-                      <div className="mb-0.5 text-[11px] uppercase tracking-[0.15em] text-white/45">
-                        {item.label}
-                      </div>
-                      <div className="text-sm font-medium text-white/88">{item.value}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {[
-                "No pressure consultation",
-                "Clear fixed pricing",
-                "Strategic recommendations",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold tracking-wide text-white/78"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right — form */}
-          <motion.div
-            initial={{ opacity: 0, x: 32 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.65, delay: 0.1 }}
-            className="lg:col-span-7"
-          >
-            <div className="rounded-3xl border border-white/14 bg-white/[0.045] p-6 lg:p-8 backdrop-blur-sm shadow-[0_30px_70px_-40px_rgba(2,6,23,0.95)]">
-              <div className="mb-6 flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c5afe8]">
-                    Project Enquiry · Step {step+1} of 3
-                  </p>
-                  <h3 className="text-lg font-bold text-white">{["What are we building?","What is your estimated budget?","Let’s get to know you."][step]}</h3>
-                </div>
-                <span className="rounded-full border border-white/14 bg-white/[0.05] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">
-                  No obligation quote
-                </span>
-              </div>
-
-              <div className="mb-6 flex gap-2" aria-label={"Step "+(step+1)+" of 3"}>{[0,1,2].map(i=><div key={i} className={"h-1.5 flex-1 rounded-full "+(i<=step?"bg-[#c5afe8]":"bg-white/15")}/>)}</div>
-              {/* Success state */}
-              {formState === "success" && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="text-center py-10"
-                >
-                  <div className="w-16 h-16 rounded-full bg-[#22c55e]/15 flex items-center justify-center mx-auto mb-5">
-                    <svg className="w-8 h-8 text-[#22c55e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <h3 className="text-white font-bold text-xl mb-2">Message Sent!</h3>
-                  <p className="text-white/50 text-sm">
-                    We&apos;ll be in touch within one working day with your free quote.
-                  </p>
-                </motion.div>
-              )}
-
-              {/* Error state */}
-              {formState === "error" && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mb-5 rounded-xl border border-red-500/25 bg-red-500/10 p-4 text-sm text-red-300"
-                >
-                  Something went wrong — please try again or email us directly at{" "}
-                  <span className="font-medium">hello@webpulsestudio.co.uk</span>
-                </motion.div>
-              )}
-
-              {/* Form */}
-              {formState !== "success" && step<2 && <div className="min-h-[280px]"><p className="mb-5 text-sm text-slate-300">{step===0?"Choose the option that best fits your project.":"Choose a starting budget; AI projects are quoted individually."}</p><div className="grid gap-3 sm:grid-cols-2" role="group" aria-label={step===0?"Service":"Budget"}>{(step===0?["Website design","AI & Automation","Both","Not sure yet"]:["£499–£999","£1,000–£2,000","£2,000+","Not sure yet"]).map((v,i)=>{const selected=(step===0?service:budget)===v;return <button key={v} type="button" aria-pressed={selected} onClick={()=>step===0?setService(v):setBudget(v)} className={"flex min-h-[88px] items-center gap-3 rounded-2xl border p-4 text-left text-white "+(selected?"border-[#c5afe8] bg-[#514367]/40":"border-white/20 bg-white/5 hover:bg-white/10")}><span className="text-xl text-[#c5afe8]" aria-hidden="true">{step===0?["▣","✦","▱","?"][i]:"£"}</span><span className="flex-1"><span className="block font-bold">{v}</span>{step===0&&<span className="mt-1 block text-xs text-slate-300">{["A modern, high-performing website","Save time and grow with AI","Website + AI automation","Help me find the right fit"][i]}</span>}</span><span aria-hidden="true" className={"rounded-full border px-1.5 "+(selected?"bg-[#c5afe8] text-slate-900":"border-white/30")}>{selected?"✓":"○"}</span></button>})}</div><div className="mt-8 flex justify-end gap-3">{step>0&&<button type="button" onClick={()=>setStep(step-1)} className="rounded-xl border border-white/20 px-5 py-3 text-white">Back</button>}<button type="button" onClick={()=>setStep(step+1)} className="rounded-xl bg-[#c5afe8] px-8 py-3 font-bold text-[#21192c] hover:bg-[#d4baf1]">Continue →</button></div></div>}
-              {formState !== "success" && step===2 && (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4"><div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div><div className="flex items-center justify-between gap-2 text-sm text-blue-200"><span>{service} · {budget}</span><button type="button" onClick={()=>setStep(1)} className="underline">Back</button></div>
-                  {/* Name + Email */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-white/50 text-xs uppercase tracking-wider mb-1.5">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        name="name"
-                        required
-                        value={fields.name}
-                        onChange={handleChange}
-                        placeholder="Jane Smith"
-                        className={inputClass}
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-white/50 text-xs uppercase tracking-wider mb-1.5">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        name="email"
-                        required
-                        value={fields.email}
-                        onChange={handleChange}
-                        placeholder="jane@example.co.uk"
-                        className={inputClass}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Phone */}
-                  <div>
-                    <label className="block text-white/50 text-xs uppercase tracking-wider mb-1.5">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={fields.phone}
-                      onChange={handleChange}
-                      placeholder="07xxx xxxxxx"
-                      className={inputClass}
-                    />
-                  </div>
-
-                  {/* Business type */}
-                  <div>
-                    <label className="block text-white/50 text-xs uppercase tracking-wider mb-1.5">
-                      Business Type *
-                    </label>
-                    <select
-                      name="businessType"
-                      required
-                      value={fields.businessType}
-                      onChange={handleChange}
-                      className={`${inputClass} cursor-pointer`}
-                    >
-                      <option value="" disabled className="bg-[#0d1117]">
-                        Select your industry
-                      </option>
-                      {businessTypes.map((bt) => (
-                        <option key={bt} value={bt} className="bg-[#0d1117]">
-                          {bt}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {/* Plan selection */}
-                  <div>
-                    <label className="block text-white/50 text-xs uppercase tracking-wider mb-1.5">
-                      Interested In
-                    </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {planOptions.map((opt) => (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          onClick={() =>
-                            setFields((prev) => ({ ...prev, plan: opt.value }))
-                          }
-                          className={`relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border p-3 text-center transition-all duration-200 ${
-                            fields.plan === opt.value
-                              ? "border-opacity-70 bg-opacity-20 shadow-[0_10px_24px_-18px_rgba(59,130,246,0.8)]"
-                              : "border-white/10 bg-white/[0.03] hover:bg-white/[0.06]"
-                          }`}
-                          style={
-                            fields.plan === opt.value
-                              ? {
-                                  borderColor: opt.color,
-                                  background: `${opt.color}18`,
-                                  color: opt.color,
-                                }
-                              : {}
-                          }
-                        >
-                          {fields.plan === opt.value && (
-                            <div
-                                className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full"
-                                style={{ background: opt.color }}
-                            >
-                              <svg className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                              </svg>
-                            </div>
-                          )}
-                          <span
-                            className="text-sm font-bold mb-0.5"
-                            style={{ color: fields.plan === opt.value ? opt.color : "rgba(255,255,255,0.8)" }}
-                          >
-                            {opt.label}
-                          </span>
-                          <span className="text-xs" style={{ color: fields.plan === opt.value ? `${opt.color}cc` : "rgba(255,255,255,0.35)" }}>
-                            {opt.price}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Message */}
-                  <div>
-                    <label className="block text-white/50 text-xs uppercase tracking-wider mb-1.5">
-                      Tell Us About Your Project *
-                    </label>
-                    <textarea
-                      name="message"
-                      required
-                      rows={4}
-                      value={fields.message}
-                      onChange={handleChange}
-                      placeholder="e.g. I run a plumbing business in leeds and need a website to generate more leads..."
-                      className={`${inputClass} resize-none`}
-                    />
-                  </div>
-
-                  {/* Submit */}
-                  <motion.button
-                    type="submit"
-                    disabled={formState === "submitting"}
-                    whileHover={{ scale: formState === "submitting" ? 1 : 1.02 }}
-                    whileTap={{ scale: formState === "submitting" ? 1 : 0.97 }}
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#e2d5f4] to-[#c5afe8] py-4 text-sm font-semibold text-[#21192c] transition-opacity duration-200 hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {formState === "submitting" ? (
-                      <>
-                        <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor"
-                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                        </svg>
-                        Sending…
-                      </>
-                    ) : (
-                      <>
-                        Get My Free Quote
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                      </>
-                    )}
-                  </motion.button>
-
-                  <p className="text-white/25 text-xs text-center">
-                    No spam. No obligation. We typically reply within one working day.
-                  </p>
-                </form>
-              )}
-            </div>
-          </motion.div>
-        </div>
+  return <section id="contact" data-nav-theme="light" data-static-headings="true" className="relative overflow-clip bg-[#e9eef5] px-3 pb-16 pt-24 text-[#101828] sm:px-6 lg:pt-28">
+    <div className="relative isolate mx-auto max-w-[1440px] rounded-[32px] border-[5px] border-white/90 bg-[#dce5f1] p-4 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-gradient-to-br from-[#f6f7f9] via-[#dce5f1] to-[#b9cde8]"><div className="absolute -right-[12%] top-10 h-[400px] w-[60%] -rotate-12 rounded-[46px] border border-white/65 bg-gradient-to-br from-white/55 to-[#75a9e8]/20 shadow-[0_30px_70px_#3469b820]"/><div className="absolute -left-[13%] top-[54%] h-[300px] w-[55%] rotate-12 rounded-[40px] border border-white/50 bg-white/20"/></div>
+      <div className="grid items-center gap-6 lg:grid-cols-[.94fr_1.06fr] lg:gap-10">
+        <header className="min-w-0">
+          <span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.18em]">WebPulse Studio / Contact</span>
+          <h1 className="mt-5 text-3xl font-black leading-[1.08] tracking-[-.04em] sm:text-5xl xl:text-6xl">Your next big idea.<span className="mt-1 block text-[#0647ed]">Starts here.</span></h1>
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-lg">Tell us what you need and we&apos;ll reply with a clear, no-pressure proposal tailored to your business goals.</p>
+          <div className="relative isolate mt-6 overflow-hidden rounded-[24px] border border-white bg-[#bcd8f7] p-4 sm:p-6">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 -z-10 h-40 w-44 -rotate-12 rounded-[24px] border border-white/70 bg-white/30"/>
+            <div className="flex items-start gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white bg-white/80 text-[#0647ed]"><Icon name="calendar" className="h-6 w-6"/></span><div><p className="text-xl font-black tracking-tight sm:text-2xl">Let&apos;s talk strategy.</p><p className="mt-1 text-xs leading-relaxed text-slate-700 sm:text-sm">Free consultation. No commitment. Clear recommendations.</p></div></div>
+            <div className="mt-4 flex flex-wrap gap-2"><motion.button type="button" onClick={openCalendly} whileHover={reduced?undefined:{y:-2}} whileTap={reduced?undefined:{scale:.98}} className={primary}>Book a Strategy Call <Icon name="arrow" className="h-4 w-4"/></motion.button><a href="#project-enquiry" className={secondary}>Send an enquiry</a></div>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">{["No pressure consultation","Clear fixed pricing","Strategic recommendations"].map(item=><span key={item} className="rounded-full border border-white bg-white/65 px-3 py-1.5 text-xs font-semibold text-slate-700">{item}</span>)}</div>
+        </header>
+        <EnvelopePreview/>
       </div>
-    </section>
-  );
+      <ContactCards/>
+      <section id="project-enquiry" aria-labelledby="project-enquiry-title" className="mt-5 scroll-mt-28 sm:mt-7">
+        <div className="mb-4"><h2 id="project-enquiry-title" className="text-2xl font-black tracking-[-.035em] sm:text-4xl">Build your <span className="text-[#0647ed]">project brief.</span></h2><p className="mt-2 text-sm text-slate-700">Tell us what you have in mind, in three simple steps.</p></div>
+        <div className="grid items-start gap-4 lg:grid-cols-[1.35fr_.65fr] lg:gap-5">
+          <div className={`${surface} min-w-0 p-4 sm:p-7`}>
+            <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-bold text-[#1748a6]">{completed?"Enquiry received":`Project enquiry · Step ${step+1} of 3`}</p><span className="rounded-full border border-white bg-white/75 px-3 py-1.5 text-xs font-semibold text-slate-700">No obligation quote</span></div>
+            <div className="mt-4 grid grid-cols-3 gap-2" aria-label="Enquiry progress">{stepNames.map((name,i)=><div key={name}><div className="relative h-1.5 overflow-hidden rounded-full bg-slate-300/80"><motion.span initial={false} animate={{scaleX:i<=step||completed?1:0}} transition={{duration:reduced?0:.36,ease}} className="absolute inset-0 origin-left rounded-full bg-[#0647ed]"/></div><p aria-current={i===step&&!completed?"step":undefined} className={`mt-2 text-[10px] font-bold sm:text-xs ${i<=step||completed?"text-[#1748a6]":"text-slate-600"}`}>{name}</p></div>)}</div>
+            {!completed&&<p ref={stepTitle} tabIndex={-1} role="heading" aria-level={3} className="mt-6 scroll-mt-28 text-2xl font-black tracking-[-.035em] outline-none sm:text-3xl">{titles[step]}</p>}
+            {!completed&&<p className="mt-2 text-sm text-slate-700">{step===0?"Choose the option that best fits your project.":step===1?"Choose a starting budget; AI projects are quoted individually.":"Tell us a little about your business and your project."}</p>}
+            {!completed&&step>0&&<div className="mt-3 flex flex-wrap gap-1.5 lg:hidden"><span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-bold text-[#1748a6]">{service}</span><span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-bold text-[#1748a6]">{budget}</span>{fields.plan&&<span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-bold text-[#1748a6]">{fields.plan}</span>}</div>}
+            <AnimatePresence initial={false} mode="wait">
+              {completed?<motion.div key="success" initial={reduced?false:{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:reduceDuration,ease}} ref={successRef} tabIndex={-1} role="status" className="mt-6 scroll-mt-28 text-center outline-none">
+                <div className="mx-auto max-w-[320px]"><SuccessEnvelope reduced={reduced}/></div>
+                <div className="mx-auto mt-5 flex h-14 w-14 items-center justify-center rounded-full border border-emerald-200 bg-emerald-100 text-emerald-700"><Icon name="check" className="h-8 w-8"/></div>
+                <p role="heading" aria-level={3} className="mt-3 text-2xl font-black">Message sent!</p><p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-700">We&apos;ll be in touch within one working day with your free quote.</p>
+              </motion.div>:step<2?<motion.div key={step} initial={reduced?false:{opacity:0,y:5}} animate={{opacity:1,y:0}} exit={{opacity:0,y:reduced?0:-4}} transition={{duration:reduceDuration,ease}} className="mt-5 min-h-[220px]">
+                <div className="grid gap-3 sm:grid-cols-2" role="group" aria-label={step===0?"Service":"Budget"}>
+                  {(step===0?services:budgets.map(value=>({value,description:value==="Not sure yet"?"Help me decide":"",icon:"file" as Glyph}))).map(option=>{
+                    const selected=(step===0?service:budget)===option.value;
+                    return <button key={option.value} type="button" aria-pressed={selected} onClick={()=>step===0?setService(option.value):setBudget(option.value)} className={`group flex min-h-[90px] min-w-0 items-center gap-3 rounded-2xl border p-3.5 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:p-4 ${selected?"border-[#0647ed] bg-[#deebff] shadow-[0_8px_20px_-15px_#0647ed]":"border-white bg-white/90 hover:border-blue-300 hover:bg-blue-50"}`}>
+                      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white ${selected?"bg-[#0647ed] text-white":"bg-[#e4efff] text-[#1748a6]"}`}>{step===0?<Icon name={option.icon}/>:<span className="text-lg font-bold">£</span>}</span>
+                      <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-[#101828]">{option.value}</span>{option.description&&<span className="mt-1 block text-xs leading-relaxed text-slate-600">{option.description}</span>}</span>
+                      <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${selected?"border-[#0647ed] bg-[#0647ed] text-white":"border-slate-300 bg-white"}`}>{selected&&<Icon name="check" className="h-3.5 w-3.5"/>}</span>
+                    </button>;
+                  })}
+                </div>
+                <div className="mt-6 flex flex-wrap justify-end gap-2">{step>0&&<button type="button" onClick={()=>goTo(step-1)} className={secondary}>← Back</button>}<button type="button" onClick={()=>goTo(step+1)} className={primary}>Continue <Icon name="arrow" className="h-4 w-4"/></button></div>
+              </motion.div>:<motion.form key="details" onSubmit={handleSubmit} initial={reduced?false:{opacity:0,y:5}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:reduceDuration,ease}} className="mt-5">
+                <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off"/></div>
+                {formState==="error"&&<div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-relaxed text-red-800">Something went wrong — please try again or email us at <a href="mailto:hello@webpulsestudio.co.uk" className="break-all font-bold underline">hello@webpulsestudio.co.uk</a>.</div>}
+                <fieldset disabled={submitting} className="grid min-w-0 gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div><label htmlFor="contact-name" className={labelClass}>Full name *</label><input id="contact-name" type="text" name="name" required maxLength={150} autoComplete="name" value={fields.name} onChange={handleChange} placeholder="Jane Smith" className={inputClass}/></div>
+                    <div><label htmlFor="contact-email" className={labelClass}>Email address *</label><input id="contact-email" type="email" name="email" required maxLength={254} autoComplete="email" value={fields.email} onChange={handleChange} placeholder="jane@example.co.uk" className={inputClass}/></div>
+                  </div>
+                  <div><label htmlFor="contact-phone" className={labelClass}>Phone number</label><input id="contact-phone" type="tel" name="phone" autoComplete="tel" maxLength={254} value={fields.phone} onChange={handleChange} placeholder="07xxx xxxxxx" className={inputClass}/></div>
+                  <div><label htmlFor="contact-industry" className={labelClass}>Business type *</label><select id="contact-industry" name="businessType" required value={fields.businessType} onChange={handleChange} className={inputClass+" cursor-pointer"}><option value="" disabled>Select your industry</option>{businessTypes.map(type=><option key={type} value={type}>{type}</option>)}</select></div>
+                  <div><p id="contact-plan-label" className={labelClass}>Interested in <span className="font-normal text-slate-500">(optional)</span></p><div role="group" aria-labelledby="contact-plan-label" className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">{planOptions.map(opt=><button key={opt.value} type="button" aria-pressed={fields.plan===opt.value} onClick={()=>setFields(prev=>({...prev,plan:opt.value}))} className={`relative min-h-[78px] min-w-0 rounded-xl border p-2.5 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${fields.plan===opt.value?"border-[#0647ed] bg-[#deebff] text-[#1748a6]":"border-white bg-white/90 text-slate-700 hover:border-blue-300"}`}><span className="block text-xs font-bold leading-snug sm:text-sm">{opt.label}</span><span className="mt-1 block text-[11px] leading-tight text-slate-600">{opt.price}</span>{fields.plan===opt.value&&<span className="absolute right-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#0647ed] text-white"><Icon name="check" className="h-2.5 w-2.5"/></span>}</button>)}</div></div>
+                  <div><label htmlFor="contact-message" className={labelClass}>Tell us about your project *</label><textarea id="contact-message" name="message" required maxLength={5000} rows={4} value={fields.message} onChange={handleChange} placeholder="e.g. I run a plumbing business in Leeds and need a website to generate more leads..." className={inputClass+" resize-y"}/><p className="mt-1 text-right text-xs tabular-nums text-slate-500">{fields.message.length}/5000</p></div>
+                  <div className="flex flex-wrap items-center gap-2"><button type="button" onClick={()=>goTo(1)} className={secondary}>← Back</button><button type="submit" disabled={submitting} className={primary+" flex-1"}>{submitting?<><span aria-hidden="true" className="h-4 w-4 rounded-full border-2 border-white/40 border-t-white motion-safe:animate-spin"/>Sending…</>:<>Get My Free Quote <Icon name="arrow" className="h-4 w-4"/></>}</button></div>
+                </fieldset>
+                <p aria-live="polite" className="mt-3 text-center text-xs leading-relaxed text-slate-600">{submitting?"Submitting your project enquiry…":"No spam. No obligation. We typically reply within one working day."}</p>
+              </motion.form>}
+            </AnimatePresence>
+          </div>
+          <aside className="min-w-0 lg:sticky lg:top-28" aria-label="Live project brief">
+            <div className="rounded-[26px] border border-white bg-[#bdd8f6] p-4 sm:rounded-[32px] sm:p-6">
+              <div className="flex items-center justify-between gap-2"><span className="flex items-center gap-2 text-sm font-bold text-[#1748a6]"><Icon name="file" className="h-5 w-5"/>Your project brief</span><span className="rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-bold text-[#1748a6]">{completed?"Submitted":submitting?"Sending":"Draft"}</span></div>
+              <div className="mt-4 rounded-2xl border border-white bg-white/85 p-4 shadow-[0_10px_24px_-18px_#315a90]">
+                <p className="text-xs font-medium text-slate-600">Selected service</p><p className="mt-1 break-words text-lg font-black text-[#101828]">{service}</p>
+                <div className="my-3 h-px bg-blue-100"/><p className="text-xs font-medium text-slate-600">Estimated budget</p><p className="mt-1 text-lg font-black text-[#101828]">{budget}</p>
+                <div className="my-3 h-px bg-blue-100"/><p className="text-xs font-medium text-slate-600">Package preference</p><p className="mt-1 break-words text-sm font-bold text-[#101828]">{selectedPlan?`${selectedPlan.label} · ${selectedPlan.price}`:"Not selected"}</p>
+                {fields.businessType&&<><div className="my-3 h-px bg-blue-100"/><p className="text-xs font-medium text-slate-600">Industry</p><p className="mt-1 break-words text-sm font-bold text-[#101828]">{fields.businessType}</p></>}
+              </div>
+              <div className="mt-4 space-y-2">{stepNames.map((name,i)=><div key={name} className="flex items-center gap-2 text-xs font-semibold text-[#183c70]"><span className={`flex h-5 w-5 items-center justify-center rounded-full border ${i<step||completed?"border-[#0647ed] bg-[#0647ed] text-white":i===step?"border-[#0647ed] bg-white text-[#0647ed]":"border-blue-300 bg-white/40 text-slate-500"}`}>{i<step||completed?<Icon name="check" className="h-3 w-3"/>:i+1}</span>{name}<span className="ml-auto font-medium">{i<step||completed?"Complete":i===step?"In progress":"Pending"}</span></div>)}</div>
+              <p className="mt-4 text-xs leading-relaxed text-slate-700">{completed?"Your enquiry has been submitted.":"Your brief updates as you choose. Nothing is sent until you submit your enquiry."}</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <ContactJourney/>
+    </div>
+    <style>{`
+      @keyframes wpContactPulse{0%,100%{opacity:1}50%{opacity:.4}}
+      @keyframes wpContactProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+      .wp-contact-pulse{animation:wpContactPulse 1.5s ease-in-out infinite}
+      .wp-contact-progress{animation:wpContactProgress 3s linear both}
+      @media(prefers-reduced-motion:reduce){.wp-contact-pulse,.wp-contact-progress{animation:none!important}}
+    `}</style>
+  </section>;
 }
