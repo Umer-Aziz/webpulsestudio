@@ -55,16 +55,16 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
     }
   }
 
-  const photo = (
+  const photo = (item: Project, active = true) => (
     <Image
-      key={project.src}
-      src={project.src}
-      alt={project.alt}
+      key={item.src}
+      src={item.src}
+      alt={item.alt}
       width={1122}
       height={1402}
       unoptimized
       loading="eager"
-      fetchPriority="high"
+      fetchPriority={active ? "high" : "auto"}
       className={s.picture}
     />
   );
@@ -119,16 +119,26 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
       onKeyDown={navigate}
       className={s.gallery}
     >
-      <button
-        className={s.photo}
-        type="button"
-        aria-haspopup="dialog"
-        aria-label={"Enlarge " + project.name + " design"}
-        onClick={openGallery}
-      >
-        {photo}
-      </button>
       {caption()}
+      <div className={s.spread}>
+        {projects.map((item, i) => {
+          const active = i === index;
+          const next = i === (index + 1) % projects.length;
+          return (
+            <button
+              key={item.src}
+              type="button"
+              className={s.photo}
+              data-position={active ? "centre" : next ? "right" : "left"}
+              aria-haspopup={active ? "dialog" : undefined}
+              aria-label={(active ? "Enlarge " : "Show ") + item.name + " design"}
+              onClick={active ? openGallery : () => setIndex(i)}
+            >
+              {photo(item, active)}
+            </button>
+          );
+        })}
+      </div>
       <dialog
         ref={dialog}
         className={s.viewer}
@@ -177,7 +187,7 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
             tabIndex={0}
             aria-label="Design preview"
           >
-            {photo}
+            {photo(project)}
           </div>
         )}
         {caption(true)}

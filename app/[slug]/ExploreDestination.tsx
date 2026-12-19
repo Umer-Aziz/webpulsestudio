@@ -102,14 +102,16 @@ export default function ExploreDestination({
         >
           <div className={s.wrap + " " + s.heroGrid}>
             <div className={s.copy}>
-              <div className={s.eyebrow}>
-                <Link href="/#explore">Explore WebPulse</Link>
-                <span aria-hidden="true">/</span>
-                {feature.category}
+              <div>
+                <div className={s.eyebrow}>
+                  <Link href="/#explore">Explore WebPulse</Link>
+                  <span aria-hidden="true">/</span>
+                  {feature.category}
+                </div>
+                <h1>
+                  {feature.title[0]} <span>{feature.title[1]}.</span>
+                </h1>
               </div>
-              <h1>
-                {feature.title[0]} <span>{feature.title[1]}.</span>
-              </h1>
               <p>{feature.intro}</p>
               <div className={s.actions}>
                 {city ? (
