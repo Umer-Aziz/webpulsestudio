@@ -1,3 +1,4 @@
+import SectionMotion from "../components/SectionMotion";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/Footer";
@@ -60,8 +61,8 @@ function Related({ feature }: { feature: Feature }) {
                 <div className={s.thumbnail}>
                   <Image
                     src={image.src}
-                    width={720}
-                    height={540}
+                    width={1122}
+                    height={1402}
                     sizes="(max-width: 680px) 92vw, (max-width: 1220px) 32vw, 395px"
                     alt=""
                   />
@@ -94,9 +95,10 @@ export default function ExploreDestination({
     <>
       <Navbar />
       <main className={s.page}>
+        <SectionMotion key={slug} />
         <section
-          data-nav-theme={city ? "light" : "dark"}
-          className={s.hero + " " + (city ? s.city : s.guide)}
+          data-nav-theme="light"
+          className={s.hero}
         >
           <div className={s.wrap + " " + s.heroGrid}>
             <div className={s.copy}>

@@ -29,14 +29,26 @@ function Arrow({ back = false }: { back?: boolean }) {
 export default function ProjectGallery({ projects }: { projects: Project[] }) {
   const [index, setIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const project = projects[index];
 
+  function openGallery() {
+    dialog.current?.showModal();
+    setExpanded(true);
+  }
+
   function step(by: number) {
+    setZoomed(false);
     setIndex((i) => (i + by + projects.length) % projects.length);
   }
 
   function navigate(event: KeyboardEvent) {
+    if (
+      zoomed &&
+      event.target === event.currentTarget.querySelector("[data-zoomed]")
+    )
+      return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
       step(event.key === "ArrowLeft" ? -1 : 1);
@@ -48,21 +60,40 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
       key={project.src}
       src={project.src}
       alt={project.alt}
-      width={1448}
-      height={1086}
+      width={1122}
+      height={1402}
       unoptimized
       loading="eager"
       fetchPriority="high"
       className={s.picture}
     />
   );
-  const caption = (
+  const caption = (inDialog = false) => (
     <div className={s.caption}>
       <div aria-live="polite" aria-atomic="true">
         <strong>{project.name}</strong>
         <span className={s.sector}>{project.sector} concept</span>
       </div>
       <div className={s.controls}>
+        {!inDialog && (
+          <button
+            type="button"
+            aria-label="View fullscreen"
+            onClick={openGallery}
+          >
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7" />
+            </svg>
+          </button>
+        )}
         <span className={s.counter}>
           0{index + 1} <span>/</span> 0{projects.length}
         </span>
@@ -93,39 +124,31 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
         type="button"
         aria-haspopup="dialog"
         aria-label={"Enlarge " + project.name + " design"}
-        onClick={() => {
-          dialog.current?.showModal();
-          setExpanded(true);
-        }}
+        onClick={openGallery}
       >
         {photo}
-        <span className={s.expand}>
-          <svg
-            aria-hidden="true"
-            width="19"
-            height="19"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7" />
-          </svg>
-        </span>
       </button>
-      {caption}
+      {caption()}
       <dialog
         ref={dialog}
         className={s.viewer}
         aria-label="Enlarged website designs"
-        onClose={() => setExpanded(false)}
+        onClose={() => {
+          setExpanded(false);
+          setZoomed(false);
+        }}
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close();
         }}
       >
-        <div className={s.viewerBody}>
+        <div className={s.toolbar}>
+          <button
+            type="button"
+            aria-pressed={zoomed}
+            onClick={() => setZoomed(!zoomed)}
+          >
+            {zoomed ? "Fit to screen" : "Zoom in"}
+          </button>
           <button
             type="button"
             className={s.close}
@@ -145,9 +168,19 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
               <path d="m6 6 12 12M6 18 18 6" />
             </svg>
           </button>
-          {expanded && photo}
-          {caption}
         </div>
+        {expanded && (
+          <div
+            key={project.src + zoomed}
+            className={s.canvas}
+            data-zoomed={zoomed}
+            tabIndex={0}
+            aria-label="Design preview"
+          >
+            {photo}
+          </div>
+        )}
+        {caption(true)}
       </dialog>
     </div>
   );
