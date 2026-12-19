@@ -1,7 +1,7 @@
 "use client";
 import HeroWelcome from "./HeroWelcome";
-import { useRef } from "react";
-import CompanionRail from "./CompanionRail";
+import { useRef, useState } from "react";
+
 
 import { motion, useReducedMotion, useInView } from "framer-motion";
 import type { ReactNode } from "react";
@@ -149,222 +149,43 @@ const services: Service[] = [
   },
 ];
 
-export default function Services() {
-  const reduced = useReducedMotion();
-  const welcomeRef=useRef<HTMLDivElement>(null);
-  const welcomeVisible=useInView(welcomeRef,{amount:.35});
-  return (
-    <section id="services" data-nav-theme="dark" className="relative overflow-hidden bg-[#0a0f17] pt-28 pb-12 lg:pt-32 lg:pb-16">
-      {/* base canvas */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(165deg, #090d15 0%, #0e1420 42%, #0b111c 100%)",
-        }}
-      />
 
-      {/* color atmosphere */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 85% 55% at 8% -12%, rgba(56,189,248,0.18), transparent 62%), radial-gradient(ellipse 70% 52% at 100% 8%, rgba(99,102,241,0.18), transparent 60%), radial-gradient(ellipse 60% 48% at 50% 110%, rgba(20,184,166,0.15), transparent 64%)",
-        }}
-      />
-
-      {/* contour texture */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.22]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(120deg, rgba(148,163,184,0.05) 0 1px, transparent 1px 18px), repeating-linear-gradient(35deg, rgba(148,163,184,0.04) 0 1px, transparent 1px 24px)",
-        }}
-      />
-
-      {/* fine grain */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.09]"
-        style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.45) 0.75px, transparent 0.75px)",
-          backgroundSize: "2.8px 2.8px",
-        }}
-      />
-
-      {/* edge vignette */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 50%, transparent 30%, rgba(2,6,23,0.58) 100%)",
-        }}
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="relative mb-9 grid items-center gap-6 lg:mb-12 lg:grid-cols-[minmax(260px,30%)_minmax(0,1fr)]"><motion.div
-          className="text-center lg:col-start-2 lg:row-start-1"
-          initial={reduced ? false : { opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="mb-4 inline-flex items-center rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7dd3fc]">
-            Services
-          </span>
-          <h1 className="mb-5 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl xl:text-6xl">
-            Designed to attract.
-            <span className="block bg-gradient-to-r from-[#93c5fd] via-[#67e8f9] to-[#a5b4fc] bg-clip-text text-transparent">
-              Built to convert.
-            </span>
-          </h1>
-          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/70">
-            We design each touchpoint to remove friction and increase trust, so more of
-            the right visitors enquire, book and become long-term customers.
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            {[
-              "Brand Positioning",
-              "Lead Conversion",
-              "Local Visibility",
-            ].map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold tracking-wide text-white/80"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </motion.div><div ref={welcomeRef} className="relative lg:col-start-1 lg:row-start-1"><HeroWelcome visible={welcomeVisible}/></div></div>
-
-        {/* Bento grid */}
-        <CompanionRail kind="web"><div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {services.map((service, i) => (
-            <motion.div
-              key={service.title}
-              initial={reduced ? false : { opacity: 0.65, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.08 }}
-              transition={{ duration: reduced ? 0 : 0.35, delay: reduced ? 0 : (i % 2) * 0.04 }}
-              whileHover={reduced ? {} : { y: -4 }}
-              className={`group relative cursor-default overflow-hidden rounded-3xl border border-white/[0.14] bg-white/[0.05] shadow-[0_20px_55px_-30px_rgba(2,6,23,0.9)] backdrop-blur-md ${
-                ""
-              }`}
-              style={{ boxShadow: `0 0 0 0 ${service.glow}` }}
-            >
-              {/* soft sheen */}
-              <div
-                className="pointer-events-none absolute inset-0 rounded-3xl"
-                style={{
-                  background:
-                    "linear-gradient(155deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 36%, rgba(255,255,255,0) 72%)",
-                }}
-              />
-
-              {/* glow ring */}
-              <div
-                className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                style={{ boxShadow: `inset 0 0 0 1px ${service.accent}55, 0 0 30px -10px ${service.glow}` }}
-              />
-
-              {/* tint wash */}
-              <div
-                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                style={{
-                  background: `radial-gradient(ellipse 75% 75% at 0% 0%, ${service.accent}20, transparent 62%)`,
-                }}
-              />
-
-              {/* top accent */}
-              <div
-                className="absolute left-0 right-0 top-0 z-10 h-[2px]"
-                style={{
-                  background: `linear-gradient(90deg, ${service.accent}, transparent 70%)`,
-                }}
-              />
-
-              {/* decorative step number */}
-              <div
-                className="pointer-events-none absolute right-4 top-2 text-[80px] font-black leading-none tracking-tight opacity-[0.12] sm:text-[92px]"
-                style={{ color: service.accent }}
-              >
-                {service.step}
-              </div>
-
-              {/* icon watermark */}
-              <div
-                className="pointer-events-none absolute -bottom-5 -right-6 h-32 w-32 opacity-[0.09] sm:h-36 sm:w-36"
-                style={{ color: service.accent }}
-              >
-                {service.icon}
-              </div>
-
-              <figure className="relative z-10 m-3 overflow-hidden rounded-2xl border border-white/10 bg-[#0a0f17]">
-                  <img src={`/services/${service.step}.webp`} alt={service.title+" illustrative concept"} loading={i < 2 ? "eager" : "lazy"} decoding="async" width={1648} height={928} className="block aspect-video w-full object-contain transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.035]" />
-                  <figcaption className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-1 text-[10px] text-white">Illustrative concept · sample data</figcaption>
-                </figure>
-              <div className="relative z-10 flex flex-col p-5 lg:p-6">
-                <span
-                  className="mb-5 self-start rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em]"
-                  style={{
-                    color: service.accent,
-                    background: `${service.accent}1a`,
-                    border: `1px solid ${service.accent}3d`,
-                  }}
-                >
-                  {service.category}
-                </span>
-
-                <h3 className="mb-3 text-xl font-bold leading-tight text-white">
-                  {service.title}
-                </h3>
-                <p className="mb-5 text-sm leading-relaxed text-white/70">
-                  {service.description}
-                </p>
-
-                <ul className="flex flex-col gap-2">
-                  {service.outcomes.map((outcome) => (
-                    <li key={outcome} className="flex items-center gap-2.5">
-                      <span
-                        className="flex h-[18px] w-[18px] flex-shrink-0 items-center justify-center rounded-full"
-                        style={{ background: `${service.accent}24` }}
-                      >
-                        <svg
-                          width="10"
-                          height="10"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke={service.accent}
-                          strokeWidth={3}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M5 13l4 4L19 7" />
-                        </svg>
-                      </span>
-                      <span className="text-xs font-medium text-white/80">{outcome}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          ))}
-        </div></CompanionRail>
-
-        <motion.p
-          className="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-white/55"
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.12 }}
-        >
-          Your website is not just a brochure. It should be your hardest working sales
-          asset, running every day to attract, qualify and convert higher-value customers.
-        </motion.p>
-      </div>
-    </section>
-  );
+export default function Services(){
+ const reduced=useReducedMotion();
+ const welcomeRef=useRef<HTMLDivElement>(null);
+ const welcomeVisible=useInView(welcomeRef,{amount:.35});
+ const [selected,setSelected]=useState(0);
+ const service=services[selected];
+ return <section id="services" data-nav-theme="light" className="relative bg-[#e9eef5] px-3 pb-16 pt-28 text-[#101828] sm:px-6 lg:pt-32">
+ <div className="relative isolate mx-auto max-w-[1440px] overflow-hidden rounded-[32px] border-[5px] border-white/90 bg-[#dce5f1] p-5 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
+ <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+ <div className="absolute inset-0 bg-gradient-to-br from-[#f6f7f9] via-[#dce5f1] to-[#b9cde8]"/>
+ <motion.div animate={reduced?{}:{rotate:[-24,-16,-24],y:[0,-18,0]}} transition={{duration:12,repeat:Infinity,ease:"easeInOut"}} className="absolute left-[35%] top-[24%] h-[420px] w-[420px] rounded-full border-[76px] border-[#2375f5] shadow-[inset_12px_18px_30px_#063c9d,20px_35px_65px_#2b64b36b] sm:h-[560px] sm:w-[560px] sm:border-[105px]" style={{background:"transparent",borderTopColor:"#78c7ff",borderRightColor:"#0752d5",borderBottomColor:"#123c9b"}}/>
+ <motion.div animate={reduced?{}:{rotate:[-32,-27,-32],y:[0,12,0]}} transition={{duration:10,repeat:Infinity,ease:"easeInOut"}} className="absolute -right-[8%] top-[36%] h-[260px] w-[60%] rounded-[60px] border border-white/80 bg-gradient-to-br from-white via-[#b6e0ff] to-[#2478ef] shadow-[0_30px_60px_#3469b86b]" style={{backgroundImage:"repeating-linear-gradient(90deg,#ffffff60 0px,#ffffff60 3px,transparent 4px,transparent 17px),linear-gradient(145deg,#fff,#a9d8ff,#2678f0)"}}/>
+ <div className="absolute -bottom-28 -left-20 h-72 w-[70%] -rotate-12 rounded-[90px] bg-gradient-to-br from-white to-[#a4b9d4] shadow-2xl"/>
+ </div>
+ <header className="relative mb-8 grid items-center gap-3 lg:grid-cols-[1fr_190px]">
+ <div><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Services</span><h1 className="mt-6 max-w-5xl text-[clamp(2.2rem,4.5vw,4.6rem)] font-black leading-[1.04] tracking-[-.055em]">Designed to attract.<br/>Built to convert.</h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">We design each touchpoint to remove friction and increase trust, so more of the right visitors enquire, book and become long-term customers.</p></div>
+ <div ref={welcomeRef} className="mx-auto w-full max-w-[190px]"><HeroWelcome visible={welcomeVisible}/></div>
+ </header>
+ <div className="grid gap-3 lg:grid-cols-[.95fr_1.12fr_1fr]">
+ <div className="flex min-w-0 flex-col rounded-[22px] border border-white/80 bg-white/50 p-5 shadow-sm backdrop-blur-xl sm:p-7">
+ <span className="text-[10px] font-bold uppercase tracking-[.2em] text-slate-600">01 / Explore</span><h2 className="mt-3 text-2xl font-bold tracking-tight">Our capabilities</h2><p className="mt-3 text-sm text-slate-700">Digital solutions shaped around your business.</p>
+ <div className="mt-8 flex flex-col gap-1 lg:mt-auto lg:pt-10">{services.map((item,i)=><button key={item.step} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)} className={`flex items-center justify-between gap-3 border-b border-slate-500/30 py-3 text-left text-sm transition-colors ${selected===i?"font-bold text-blue-800":"text-slate-700 hover:text-blue-800"}`}><span>{item.title}</span><span aria-hidden="true">{selected===i?"↗":"↘"}</span></button>)}</div>
+ </div>
+ <div className="relative flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-white/80 bg-[#a9d1ff]/60 p-5 shadow-sm backdrop-blur-xl sm:p-7">
+ <div className="flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-blue-900">02 / Featured service</span><div aria-hidden="true" className="flex -space-x-2">{[0,1,2].map(n=><span key={n} className="h-7 w-7 rounded-full border border-white"/>)}</div></div>
+ <motion.div key={service.step} initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.3}} className="flex flex-1 flex-col">
+ <h2 className="mt-5 text-3xl font-bold uppercase leading-tight tracking-[-.04em]">{service.title}</h2><p className="mt-5 text-sm leading-relaxed text-slate-800">{service.description}</p>
+ <ul className="mt-5 space-y-2 text-sm font-medium text-slate-800">{service.outcomes.map(item=><li key={item} className="flex gap-2"><span className="text-blue-800">✓</span>{item}</li>)}</ul>
+ <div className="mt-auto pt-8"><div className="flex items-end justify-between"><span className="text-5xl font-light tracking-tighter">{service.step}<span className="text-xl text-slate-600"> / 06</span></span><span className="h-10 w-10 text-blue-900">{service.icon}</span></div><div className="mt-3 h-2 overflow-hidden rounded-full bg-white/70"><motion.div className="h-full rounded-full bg-blue-700" animate={{width:`${(selected+1)/6*100}%`}} transition={{duration:reduced?0:.35}}/></div></div>
+ </motion.div>
+ <div className="mt-5 flex justify-between border-t border-slate-800/50 pt-4"><button type="button" aria-label="Previous service" onClick={()=>setSelected(v=>(v+5)%6)} className="rounded-full bg-white/70 px-4 py-2 hover:bg-white">←</button><button type="button" aria-label="Next service" onClick={()=>setSelected(v=>(v+1)%6)} className="rounded-full bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">→</button></div>
+ </div>
+ <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+ {[services[(selected+1)%6],services[(selected+2)%6]].map((item,i)=><button key={i} type="button" onClick={()=>setSelected(Number(item.step)-1)} className={`group flex min-h-[190px] flex-col rounded-[22px] border border-white/70 p-5 text-left backdrop-blur-xl transition-colors sm:p-6 ${i===0?"bg-[#101114] text-white hover:bg-[#172b4d]":"bg-white/80 text-slate-900 hover:bg-white"}`}><div className="flex items-center justify-between"><span className="text-xs font-medium opacity-80">{item.category}</span><span className="flex h-9 w-9 items-center justify-center rounded-full border border-current text-sm">{item.step}</span></div><div className="mt-4 flex items-center gap-2"><span className="h-6 w-6 shrink-0">{item.icon}</span><h3 className="text-xl font-semibold tracking-tight underline decoration-1 underline-offset-4">{item.title}</h3></div><p className="mt-4 text-xs leading-relaxed opacity-80">{item.description}</p><span className="mt-auto self-end pt-3 text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></button>)}
+ </div>
+ </div>
+ <p className="relative mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-slate-700">Your website is not just a brochure. It should be your hardest working sales asset, running every day to attract, qualify and convert higher-value customers.</p>
+ </div></section>
 }
