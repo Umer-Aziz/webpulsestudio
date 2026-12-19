@@ -163,8 +163,8 @@ export default function Services(){
  const [focused,setFocused]=useState(false);
  const [pageVisible,setPageVisible]=useState(true);
  useEffect(()=>{const sync=()=>setPageVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync)},[]);
- useEffect(()=>{if(reduced||paused||hovered||focused||!galleryVisible||!pageVisible)return;const timer=window.setTimeout(()=>setSelected(v=>(v+1)%services.length),5000);return()=>window.clearTimeout(timer)},[selected,reduced,paused,hovered,focused,galleryVisible,pageVisible]);
- return <section id="services" data-nav-theme="light" className="relative bg-[#e9eef5] px-3 pb-16 pt-28 text-[#101828] sm:px-6 lg:pt-32">
+ useEffect(()=>{if(reduced||paused||hovered||focused||!galleryVisible||!pageVisible)return;const timer=window.setTimeout(()=>setSelected(v=>(v+1)%services.length),3000);return()=>window.clearTimeout(timer)},[selected,reduced,paused,hovered,focused,galleryVisible,pageVisible]);
+ return <section id="services" data-nav-theme="light" className="relative bg-[#e9eef5] px-3 pb-16 pt-24 text-[#101828] sm:px-6 lg:pt-28">
  <div className="relative isolate mx-auto max-w-[1440px] overflow-hidden rounded-[32px] border-[5px] border-white/90 bg-[#dce5f1] p-5 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
  <div className="absolute inset-0 bg-gradient-to-br from-[#f6f7f9] via-[#dce5f1] to-[#b9cde8]"/>
