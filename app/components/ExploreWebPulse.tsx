@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { seoPages } from "@/app/lib/seoPages";
 
-export default function ExploreWebPulse() {
+export default function ExploreWebPulse({
+  currentSection,
+}: {
+  currentSection?: "services" | "ai-automation";
+}) {
   return (
     <section
       id="explore"
@@ -36,7 +40,7 @@ export default function ExploreWebPulse() {
             title: "Web Design",
             icon: "▣",
             description: "Modern websites for businesses across Yorkshire.",
-            href: "/services",
+            href: currentSection === "services" ? "#services" : "/services",
             slugs: [
               "web-design-leeds",
               "web-design-sheffield",
@@ -48,7 +52,7 @@ export default function ExploreWebPulse() {
             title: "AI Automation",
             icon: "◇",
             description: "Save time and connect your business systems.",
-            href: "/ai-automation",
+            href: currentSection === "ai-automation" ? "#ai-automation" : "/ai-automation",
             slugs: [],
           },
           {
