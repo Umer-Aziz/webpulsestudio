@@ -403,3 +403,11 @@ body:has(.pulse-booking-dialog[open]){overflow:hidden!important}
 @media(max-width:900px){
  .pulse-copy .pulse-welcome-overlay{width:106px;height:118px;transform:translate(-8%,45%)}
 }
+
+/* Use the site's custom loader instead of the model-viewer loading strip. */
+model-viewer {
+  --progress-bar-height: 0px;
+  --progress-bar-color: transparent;
+  --progress-mask: transparent;
+}
+model-viewer::part(default-progress-bar) { display: none !important; }

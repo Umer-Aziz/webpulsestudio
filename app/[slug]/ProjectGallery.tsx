@@ -37,7 +37,9 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
   const [{ index, direction }, setSlide] = useState({ index: 0, direction: 0 });
   const [paused, setPaused] = useState(false);
   const [touching, setTouching] = useState(false);
-  const [mobile, setMobile] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [autoplayAllowed, setAutoplayAllowed] = useState(false);
   const [visible, setVisible] = useState(false);
   const spread = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -66,9 +68,9 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
     const el = spread.current;
     if (!el) return;
     const query = window.matchMedia(
-      "(max-width: 680px) and (prefers-reduced-motion: no-preference)",
+      "(prefers-reduced-motion: no-preference)",
     );
-    const sync = () => setMobile(query.matches && !document.hidden);
+    const sync = () => setAutoplayAllowed(query.matches && !document.hidden);
     sync();
     query.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
@@ -86,7 +88,7 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
     };
   }, []);
 
-  const playing = mobile && visible && !paused && !expanded && !touching;
+  const playing = autoplayAllowed && visible && !paused && !expanded && !touching && !hovering && !focused;
   useEffect(() => {
     if (!playing) return;
     const timer = window.setTimeout(() => step(1), 5000);
@@ -151,7 +153,7 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
         <span className={s.sector}>{project.sector} concept</span>
       </div>
       <div className={s.controls}>
-        {!inDialog && mobile && (
+        {!inDialog && autoplayAllowed && (
           <button
             type="button"
             aria-label={paused ? "Play slideshow" : "Pause slideshow"}
@@ -212,6 +214,10 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
       aria-roledescription="carousel"
       aria-label="Website design concepts"
       onKeyDown={navigate}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHovering(true); }}
+      onPointerLeave={() => setHovering(false)}
+      onFocusCapture={(e) => { if (e.target.matches(":focus-visible")) setFocused(true); }}
+      onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}
       className={s.gallery}
     >
       {caption()}
