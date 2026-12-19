@@ -1,9 +1,9 @@
 "use client";
 import HeroWelcome from "./HeroWelcome";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 
 
-import { motion, useReducedMotion, useInView } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion, useInView } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface Service {
@@ -156,6 +156,14 @@ export default function Services(){
  const welcomeVisible=useInView(welcomeRef,{amount:.35});
  const [selected,setSelected]=useState(0);
  const service=services[selected];
+ const galleryRef=useRef<HTMLDivElement>(null);
+ const galleryVisible=useInView(galleryRef,{amount:.35});
+ const [paused,setPaused]=useState(false);
+ const [hovered,setHovered]=useState(false);
+ const [focused,setFocused]=useState(false);
+ const [pageVisible,setPageVisible]=useState(true);
+ useEffect(()=>{const sync=()=>setPageVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync)},[]);
+ useEffect(()=>{if(reduced||paused||hovered||focused||!galleryVisible||!pageVisible)return;const timer=window.setTimeout(()=>setSelected(v=>(v+1)%services.length),5000);return()=>window.clearTimeout(timer)},[selected,reduced,paused,hovered,focused,galleryVisible,pageVisible]);
  return <section id="services" data-nav-theme="light" className="relative bg-[#e9eef5] px-3 pb-16 pt-28 text-[#101828] sm:px-6 lg:pt-32">
  <div className="relative isolate mx-auto max-w-[1440px] overflow-hidden rounded-[32px] border-[5px] border-white/90 bg-[#dce5f1] p-5 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -168,22 +176,22 @@ export default function Services(){
  <div><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Services</span><h1 className="mt-6 max-w-5xl text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Designed to attract.<span className="block text-[#0647ed]">Built to convert.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">We design each touchpoint to remove friction and increase trust, so more of the right visitors enquire, book and become long-term customers.</p></div>
  <div ref={welcomeRef} className="mx-auto w-full max-w-[190px]"><HeroWelcome visible={welcomeVisible}/></div>
  </header>
- <div className="grid gap-3 lg:grid-cols-[.95fr_1.12fr_1fr]">
+ <div ref={galleryRef} onPointerEnter={e=>{if(e.pointerType==="mouse")setHovered(true)}} onPointerLeave={()=>setHovered(false)} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocused(true)}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}} className="grid gap-3 lg:grid-cols-[.95fr_1.12fr_1fr]">
  <div className="flex min-w-0 flex-col rounded-[22px] border border-white/80 bg-white/50 p-5 shadow-sm backdrop-blur-xl sm:p-7">
  <span className="text-[10px] font-bold uppercase tracking-[.2em] text-slate-600">01 / Explore</span><h2 className="mt-3 text-2xl font-bold tracking-tight">Our capabilities</h2><p className="mt-3 text-sm text-slate-700">Digital solutions shaped around your business.</p>
  <div className="mt-8 flex flex-col gap-1 lg:mt-auto lg:pt-10">{services.map((item,i)=><button key={item.step} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)} className={`flex items-center justify-between gap-3 border-b border-slate-500/30 py-3 text-left text-sm transition-colors ${selected===i?"font-bold text-blue-800":"text-slate-700 hover:text-blue-800"}`}><span>{item.title}</span><span aria-hidden="true">{selected===i?"↗":"↘"}</span></button>)}</div>
  </div>
  <div className="relative flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-white/80 bg-[#a9d1ff]/60 p-5 shadow-sm backdrop-blur-xl sm:p-7">
  <div className="flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-blue-900">02 / Featured service</span><div aria-hidden="true" className="flex -space-x-2">{[0,1,2].map(n=><span key={n} className="h-7 w-7 rounded-full border border-white"/>)}</div></div>
- <motion.div key={service.step} initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.3}} className="flex flex-1 flex-col">
+ <AnimatePresence mode="wait" initial={false}><motion.div key={service.step} initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:reduced?0:-8}} transition={{duration:reduced?0:.24,ease:"easeInOut"}} className="flex flex-1 flex-col">
  <h2 className="mt-5 text-3xl font-bold uppercase leading-tight tracking-[-.04em]">{service.title}</h2><p className="mt-5 text-sm leading-relaxed text-slate-800">{service.description}</p>
  <ul className="mt-5 space-y-2 text-sm font-medium text-slate-800">{service.outcomes.map(item=><li key={item} className="flex gap-2"><span className="text-blue-800">✓</span>{item}</li>)}</ul>
  <div className="mt-auto pt-8"><div className="flex items-end justify-between"><span className="text-5xl font-light tracking-tighter">{service.step}<span className="text-xl text-slate-600"> / 06</span></span><span className="h-10 w-10 text-blue-900">{service.icon}</span></div><div className="mt-3 h-2 overflow-hidden rounded-full bg-white/70"><motion.div className="h-full rounded-full bg-blue-700" animate={{width:`${(selected+1)/6*100}%`}} transition={{duration:reduced?0:.35}}/></div></div>
- </motion.div>
- <div className="mt-5 flex justify-between border-t border-slate-800/50 pt-4"><button type="button" aria-label="Previous service" onClick={()=>setSelected(v=>(v+5)%6)} className="rounded-full bg-white/70 px-4 py-2 hover:bg-white">←</button><button type="button" aria-label="Next service" onClick={()=>setSelected(v=>(v+1)%6)} className="rounded-full bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">→</button></div>
+ </motion.div></AnimatePresence>
+ <div className="mt-5 flex justify-between border-t border-slate-800/50 pt-4"><button type="button" aria-label="Previous service" onClick={()=>setSelected(v=>(v+5)%6)} className="rounded-full bg-white/70 px-4 py-2 hover:bg-white">←</button><button type="button" aria-label={paused?"Resume automatic rotation":"Pause automatic rotation"} aria-pressed={paused} onClick={()=>setPaused(v=>!v)} className="rounded-full bg-white/70 px-4 py-2 text-sm hover:bg-white">{paused?"▶":"Ⅱ"}</button><button type="button" aria-label="Next service" onClick={()=>setSelected(v=>(v+1)%6)} className="rounded-full bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">→</button></div>
  </div>
  <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-1">
- {[services[(selected+1)%6],services[(selected+2)%6]].map((item,i)=><button key={i} type="button" onClick={()=>setSelected(Number(item.step)-1)} className={`group flex min-h-[190px] flex-col rounded-[22px] border border-white/70 p-5 text-left backdrop-blur-xl transition-colors sm:p-6 ${i===0?"bg-[#101114] text-white hover:bg-[#172b4d]":"bg-white/80 text-slate-900 hover:bg-white"}`}><div className="flex items-center justify-between"><span className="text-xs font-medium opacity-80">{item.category}</span><span className="flex h-9 w-9 items-center justify-center rounded-full border border-current text-sm">{item.step}</span></div><div className="mt-4 flex items-center gap-2"><span className="h-6 w-6 shrink-0">{item.icon}</span><h3 className="text-xl font-semibold tracking-tight underline decoration-1 underline-offset-4">{item.title}</h3></div><p className="mt-4 text-xs leading-relaxed opacity-80">{item.description}</p><span className="mt-auto self-end pt-3 text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></button>)}
+ {[services[(selected+1)%6],services[(selected+2)%6]].map((item,i)=><motion.button key={i} type="button" onClick={()=>setSelected(Number(item.step)-1)} className={`group flex min-h-[190px] flex-col rounded-[22px] border border-white/70 p-5 text-left backdrop-blur-xl transition-colors sm:p-6 ${i===0?"bg-[#101114] text-white hover:bg-[#172b4d]":"bg-white/80 text-slate-900 hover:bg-white"}`}><motion.div key={item.step} initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.4}} className="flex flex-1 flex-col"><div className="flex items-center justify-between"><span className="text-xs font-medium opacity-80">{item.category}</span><span className="flex h-9 w-9 items-center justify-center rounded-full border border-current text-sm">{item.step}</span></div><div className="mt-4 flex items-center gap-2"><span className="h-6 w-6 shrink-0">{item.icon}</span><h3 className="text-xl font-semibold tracking-tight underline decoration-1 underline-offset-4">{item.title}</h3></div><p className="mt-4 text-xs leading-relaxed opacity-80">{item.description}</p><span className="mt-auto self-end pt-3 text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></motion.div></motion.button>)}
  </div>
  </div>
  <p className="relative mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-slate-700">Your website is not just a brochure. It should be your hardest working sales asset, running every day to attract, qualify and convert higher-value customers.</p>
