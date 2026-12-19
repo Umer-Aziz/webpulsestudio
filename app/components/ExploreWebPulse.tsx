@@ -10,6 +10,7 @@ export default function ExploreWebPulse({
     <section
       id="explore"
       data-nav-theme="light"
+      data-static-headings="true"
       data-tour="Explore WebPulse|Explore our local services and practical guides."
       className="relative overflow-hidden bg-[#f5f9ff] px-4 py-10 text-slate-900 sm:px-8 lg:py-14"
     >
