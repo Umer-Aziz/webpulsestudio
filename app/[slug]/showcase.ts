@@ -31,11 +31,11 @@ const projects = {
     src: "/studio/york.webp",
     alt: "York hotel site with a garden view, availability search, rooms and afternoon tea.",
   },
-  pipefolk: {
-    name: "Pipefolk",
+  northwell: {
+    name: "Northwell",
     sector: "Plumbing",
     src: "/studio/plumbers.webp",
-    alt: "A plumbing service finder and a mobile appointment calendar.",
+    alt: "Northwell’s plumbing and heating website with a postcode search, service selection and local team.",
   },
   cinderFig: {
     name: "Cinder Fig",
@@ -116,7 +116,7 @@ const features: Record<string, Feature> = {
     title: ["Web design", "in Sheffield"],
     intro:
       "We build websites that help Sheffield makers, engineers and specialist teams explain their capabilities and receive better quote requests.",
-    gallery: ["rivet", "pipefolk", "kyntr"],
+    gallery: ["rivet", "northwell", "kyntr"],
     heading: "From a drawing to a quote.",
     lead: "Consider a Sheffield machine shop. A buyer arrives with a drawing and a deadline. They need to know whether the shop can make the part before they pick up the phone.",
     notes: [
@@ -195,7 +195,7 @@ const features: Record<string, Feature> = {
     title: ["Websites for", "plumbers"],
     intro:
       "Help a homeowner with a leak reach you quickly, while giving someone planning a bathroom time to compare your work and request a quote.",
-    gallery: ["pipefolk", "rivet", "crumbolt"],
+    gallery: ["northwell", "rivet", "crumbolt"],
     heading: "Test the path to a call.",
     lead: "Open your homepage on a phone. Imagine a customer standing in their kitchen with one hand free. Can they tell whether you cover their street and when you can help?",
     notes: [
@@ -282,7 +282,7 @@ const features: Record<string, Feature> = {
     title: ["Local SEO", "services"],
     intro:
       "Help nearby customers find the right branch, check your hours and get directions. Start with the details people use when they’re ready to visit.",
-    gallery: ["crumbolt", "pipefolk", "yewCourt"],
+    gallery: ["crumbolt", "northwell", "yewCourt"],
     heading: "Check the route to your door.",
     lead: "Use a café as a test case. A visitor looking for coffee on a Sunday needs to know which entrance to use and whether the café will still be open when they arrive.",
     notes: [
