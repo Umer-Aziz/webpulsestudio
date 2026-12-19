@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { MotionLink } from "./MotionLink";
 import ConceptCarousel from "./ConceptCarousel";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 const stages = [
@@ -56,23 +56,44 @@ function ProjectJourney() {
   </section>;
 }
 
+const ribbonProjects = ["fitness","property","fashion","saas","dental","trades","restaurant","advisory"];
+
+function FilmRibbon() {
+  const stage = useRef<HTMLDivElement>(null);
+  const visible = useInView(stage, {amount:"some"});
+  const reduced = useReducedMotion();
+  const [pageVisible,setPageVisible] = useState(true);
+  useEffect(()=>{const sync=()=>setPageVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync);},[]);
+  const running=visible&&pageVisible&&!reduced;
+  return <div ref={stage} aria-hidden="true" className="wp-film-stage absolute -right-[8%] top-1 aspect-[1.7] w-[46%] opacity-35 sm:-right-[4%] sm:top-4 sm:w-[43%] sm:opacity-70 lg:top-7 lg:w-[40%] lg:opacity-100" style={{perspective:1000,maskImage:"linear-gradient(to right, transparent 0%, black 16%, black 100%)"}}>
+    <div className="absolute inset-x-[8%] bottom-[8%] h-[12%] rounded-full bg-blue-900/25 blur-xl"/>
+    {[false,true].map(front=><div key={String(front)} className={`wp-film-band absolute left-[-8%] w-[132%] overflow-hidden rounded-xl border border-white/80 shadow-[0_20px_35px_-14px_#123e886e] ${front?"wp-film-near top-[43%]":"wp-film-far top-[8%]"}`} style={{transform:front?"rotate(-17deg) rotateY(-10deg)":"rotate(17deg) rotateY(-19deg)"}}>
+      <div className="wp-film-perforations"/>
+      <div className="wp-film-track flex w-max" style={{animationPlayState:running?"running":"paused",animationDirection:front?"normal":"reverse"}}>{[0,1].map(copy=><div key={copy} className="flex shrink-0 gap-1.5 pr-1.5">{ribbonProjects.map(slug=><div key={slug} className="wp-film-frame relative aspect-[16/10] shrink-0 overflow-hidden rounded-[4px] border border-white/40 bg-[#101114]"><Image src={`/portfolio/${slug}.webp`} alt="" fill sizes="(max-width: 640px) 84px, 160px" unoptimized className="object-cover object-top"/></div>)}</div>)}</div>
+      <div className="wp-film-perforations"/>
+    </div>)}
+    <style>{`
+      .wp-film-band{background:linear-gradient(180deg,#f5fbff 0%,#9bbbe0 13%,#3a6195 25%,#14263f 45%,#163c73 75%,#b7d8f7 100%);padding:3px 0;}
+      .wp-film-near{box-shadow:0 16px 26px -10px #173e7a80,inset 0 1px 2px #fff;}
+      .wp-film-far{opacity:.64;filter:saturate(.75);}
+      .wp-film-frame{width:clamp(76px,10.5vw,156px)}
+      .wp-film-perforations{height:clamp(5px,0.75vw,10px);background:repeating-linear-gradient(90deg,transparent 0 6px,#e6f2ffb0 6px 13px,transparent 13px 19px);border-top:1px solid #ffffff55;border-bottom:1px solid #ffffff35;margin:2px 0;}
+      .wp-film-track{animation:wpFilmFlow 30s linear infinite;will-change:transform;}
+      .wp-film-far .wp-film-track{animation-duration:38s;}
+      @keyframes wpFilmFlow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+      @media(prefers-reduced-motion:reduce){.wp-film-track{animation:none!important;will-change:auto}}
+    `}</style>
+  </div>;
+}
+
 export default function Portfolio() {
   const reduced = useReducedMotion();
   return <section id="portfolio" data-nav-theme="light" className="relative overflow-clip bg-[#e9eef5] px-3 pb-16 pt-24 text-[#101828] sm:px-6 lg:pt-28">
     <div className="relative isolate mx-auto max-w-[1440px] rounded-[32px] border-[5px] border-white/90 bg-[#dce5f1] p-4 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
-      {/* Portfolio's motif is a studio stack of translucent browser layouts, not the AI ring. */}
+      {/* Actual project artwork travels through two folded passes of a cinematic film ribbon. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-gradient-to-br from-[#f6f7f9] via-[#dce5f1] to-[#b9cde8]">
         <div className="absolute right-0 top-0 h-[340px] w-[52%] bg-[radial-gradient(ellipse_at_top_right,#92c4ff70,transparent_72%)]"/>
-        <div className="absolute -right-6 top-1 h-20 w-[36%] -skew-x-12 rounded-xl border border-white/70 bg-white/25 sm:hidden"/>
-        <div className="absolute -right-[1%] top-5 hidden aspect-[1.4] w-[35%] md:block" style={{perspective:1050,maskImage:"linear-gradient(to right, transparent 0%, black 14%)"}}>
-          <div className="absolute inset-x-[6%] bottom-[8%] h-[12%] rounded-full bg-[#2f66b7]/25 blur-xl"/>
-          <motion.div animate={reduced?{}:{y:[0,-9,0]}} transition={{duration:7,repeat:reduced?0:Infinity,ease:"easeInOut"}} className="absolute left-[13%] top-[6%] h-[76%] w-[76%]">
-            <div className="h-full -rotate-[11deg] overflow-hidden rounded-[20px] border border-white/80 bg-gradient-to-br from-[#8bc9ff] via-[#367ef0] to-[#1847b4] shadow-[0_20px_45px_-16px_#194baf80]" style={{transform:"rotateY(-18deg) rotateZ(-11deg)"}}><div className="m-4 h-2 w-1/3 rounded-full bg-white/55"/><div className="m-4 mt-6 grid grid-cols-2 gap-2"><div className="h-20 rounded-lg bg-white/20"/><div className="h-20 rounded-lg border border-white/30 bg-white/10"/></div></div>
-          </motion.div>
-          <motion.div animate={reduced?{}:{y:[0,6,0]}} transition={{duration:8,repeat:reduced?0:Infinity,ease:"easeInOut"}} className="absolute left-[19%] top-[20%] h-[74%] w-[78%]">
-            <div className="h-full overflow-hidden rounded-[20px] border border-white/95 bg-gradient-to-br from-white/95 via-[#dcecf9]/95 to-[#a9c8ed]/90 p-4 shadow-[0_24px_45px_-16px_#305b9d80,inset_0_1px_1px_white] backdrop-blur-lg" style={{transform:"rotateY(-14deg) rotateZ(5deg)"}}><div className="flex h-4 items-center gap-1.5 border-b border-[#8aafd6]/30 pb-2"><i className="h-1.5 w-1.5 rounded-full bg-blue-400"/><i className="h-1.5 w-1.5 rounded-full bg-slate-400"/><i className="h-1.5 w-1.5 rounded-full bg-slate-400"/><span className="ml-2 h-1.5 w-1/3 rounded-full bg-white/90"/></div><div className="mt-4 grid h-[54%] grid-cols-[.9fr_1.1fr] gap-3"><div className="flex flex-col justify-center gap-2"><div className="h-2 w-1/2 rounded-full bg-[#0647ed]/60"/><div className="h-4 w-full rounded-md bg-[#315c91]/55"/><div className="h-4 w-4/5 rounded-md bg-[#315c91]/40"/><div className="mt-1 h-3 w-1/2 rounded-full bg-[#0647ed]/70"/></div><div className="rounded-xl border border-white/80 bg-gradient-to-br from-[#90cbff] via-[#4f8ff0] to-[#0647ed]/80"/></div><div className="mt-3 grid h-[20%] grid-cols-3 gap-2">{[0,1,2].map(i=><span key={i} className="rounded-lg border border-white/80 bg-white/45"/>)}</div></div>
-          </motion.div>
-        </div>
+        <FilmRibbon/>
         <div className="absolute left-[27%] top-[40%] h-[300px] w-[85%] -rotate-12 rounded-[32px] border border-white/45 bg-gradient-to-br from-white/55 to-[#97bdec]/25 shadow-[0_30px_70px_#3469b820]"/>
       </div>
       <header className="relative mb-7 max-w-4xl"><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Our work</span><h1 className="mt-6 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Selected concepts.<span className="block text-[#0647ed]">Built to perform.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">Explore how we turn distinct business identities into digital experiences built around their customers.</p></header>
