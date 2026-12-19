@@ -4,7 +4,8 @@ export default function SectionMotion(){
  useEffect(()=>{
   if(!("IntersectionObserver" in window))return;
   const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
-  const headings=Array.from(document.querySelectorAll<HTMLElement>("main section:not(#home) :is(h1, h2)"));
+  // Sections with interactive artwork can opt out of the replaying heading transform.
+  const headings=Array.from(document.querySelectorAll<HTMLElement>("main section:not(#home) :is(h1, h2)")).filter(el=>!el.closest("[data-static-headings]"));
   const observer=new IntersectionObserver(entries=>{
    for(const entry of entries){
     const el=entry.target as HTMLElement;
