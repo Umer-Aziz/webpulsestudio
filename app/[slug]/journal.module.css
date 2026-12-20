@@ -1,0 +1,240 @@
+.journal {
+  width: min(100%, 440px);
+  margin-inline: auto;
+  min-width: 0;
+  color: #142b50;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 1.8;
+  perspective: 1000px;
+  isolation: isolate;
+}
+.shadow {
+  position: absolute;
+  inset: 23% 1% 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #4e81c74d 0%, #4e81c721 38%, transparent 72%);
+  transform: translateY(8%);
+  pointer-events: none;
+}
+.book {
+  position: absolute;
+  inset: 5% 5% 10%;
+  transform: rotateX(10deg) rotateZ(-2deg);
+  transform-style: preserve-3d;
+  animation: journalFloat 6s ease-in-out infinite;
+}
+.cover {
+  position: absolute;
+  inset: -3px -5px -7px;
+  border-radius: 12px;
+  background: linear-gradient(115deg, #1246ad, #286bdf 48%, #133a85 52%, #0e337c);
+  box-shadow: 0 13px 27px #26589a40, 0 2px 2px #123f8b55;
+  transform: translateZ(-3px);
+}
+.pageStack {
+  position: absolute;
+  inset: 2px -2px -4px;
+  border-radius: 9px;
+  background: repeating-linear-gradient(0deg, #b1c6df 0 1px, #eaf4ff 1px 3px);
+  transform: translateZ(-1px);
+}
+.basePage {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+}
+.leftBase { left: 0; }
+.rightBase { right: 0; }
+.pageFace {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+  padding: clamp(8px, 1.2vw, 14px);
+  border: 1px solid #fff;
+  color: #142b50;
+}
+.leftFace {
+  border-radius: 9px 0 0 9px;
+  background: linear-gradient(90deg,#fafcff 0%,#eff6ff 86%,#cbddf2 100%);
+}
+.rightFace {
+  border-radius: 0 9px 9px 0;
+  background: linear-gradient(90deg,#cbdff4 0%,#f2f8ff 12%,#fafcff 100%);
+}
+.pageMasthead {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  font-size: clamp(6px, .66vw, 9px);
+  font-weight: 750;
+  letter-spacing: .035em;
+  border-bottom: 1px solid #a9c1de;
+  padding-bottom: 4px;
+  white-space: nowrap;
+}
+.pageCategory {
+  color: #1c56a9;
+  font-size: clamp(7px, .65vw, 9px);
+  font-weight: 750;
+}
+.pageTitle {
+  font-size: clamp(11px, 1.05vw, 17px);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+.blueprint {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  max-height: 92px;
+  margin-top: 2px;
+}
+.drawing path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: journalDraw 1.25s .1s ease-out both;
+}
+.drawingFill { animation: journalReveal 1s .3s both; }
+.pageArtwork {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 1px solid #b5cee8;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #d1e4fa;
+}
+.artwork { object-fit: cover; object-position: top center; }
+.imageCaption {
+  font-size: clamp(7px,.67vw,10px);
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pageRules { display: grid; gap: 3px; }
+.pageRules i {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: #adc6e1;
+}
+.pageRules i:nth-child(2) { width: 82%; }
+.pageRules i:nth-child(3) { width: 61%; }
+.pageNumber {
+  font-size: 8px;
+  font-weight: 700;
+  color: #315b91;
+  line-height: 1;
+}
+.rightFace .pageNumber { text-align: right; }
+.artLayer { position: absolute; inset: 0; visibility: hidden; }
+.artLayer[data-active="true"] { visibility: visible; }
+.spine {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 2px;
+  background: #829fbe;
+  z-index: 4;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 6;
+  transform-style: preserve-3d;
+}
+.leaf[data-direction="forward"] {
+  left: 50%;
+  transform-origin: left center;
+  animation: journalForward .72s cubic-bezier(.4,0,.24,1) both;
+}
+.leaf[data-direction="backward"] {
+  left: 0;
+  transform-origin: right center;
+  animation: journalBackward .72s cubic-bezier(.4,0,.24,1) both;
+}
+.front, .back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.front { transform: translateZ(.2px); }
+.back { transform: rotateY(180deg) translateZ(.2px); }
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline: 4%;
+}
+.caption { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.caption > span { font-size: 10px; font-weight: 750; color: #315b91; font-variant-numeric: tabular-nums; }
+.guideLink {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #174b9e;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.guideLink:hover { text-decoration: underline; }
+.buttons { display: flex; gap: 5px; flex: none; }
+.buttons button {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  border: 1px solid #ffffffd9;
+  background: #f7fbffbd;
+  color: #184b9d;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+  touch-action: manipulation;
+}
+.buttons button:last-child { background: #0848e7; color: white; border-color: transparent; }
+.buttons button[aria-disabled="true"] { cursor: default; }
+.buttons button:focus-visible, .guideLink:focus-visible { outline: 2px solid #174b9e; outline-offset: 3px; }
+@media (hover:hover) {
+  .buttons button:hover { transform: translateY(-2px); background: white; }
+  .buttons button:last-child:hover { background: #063ab8; }
+}
+@keyframes journalFloat {
+  0%, 100% { transform: translateY(0) rotateX(10deg) rotateZ(-2deg); }
+  50% { transform: translateY(-5px) rotateX(10deg) rotateZ(-1deg); }
+}
+@keyframes journalForward { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+@keyframes journalBackward { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+@keyframes journalDraw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes journalReveal { from { opacity: 0; } to { opacity: 1; } }
+.journal[data-visible="false"] .book, .journal[data-visible="false"] .drawing path, .journal[data-visible="false"] .drawingFill { animation-play-state: paused; }
+@media (max-width: 720px) {
+  .journal { max-width: 360px; }
+  .stage { aspect-ratio: 1.65; }
+  .pageFace { gap: 4px; padding: 8px; }
+  .pageRules i:nth-child(3) { display: none; }
+  .book { inset: 5% 5% 8%; }
+  .buttons button { width: 44px; height: 44px; }
+  .guideLink { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journal *, .journal *::before, .journal *::after { animation: none !important; transition: none !important; }
+}
