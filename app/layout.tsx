@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import WebsiteAssistant from "@/app/components/WebsiteAssistant";
 import Navbar from "@/app/components/Navbar";
 import BackToTop from "@/app/components/BackToTop";
@@ -116,10 +115,7 @@ export default function RootLayout({
         `,
           }}
         />
-        <link
-          rel="stylesheet"
-          href="https://assets.calendly.com/assets/external/widget.css"
-        />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
       </head>
       <body className="antialiased overflow-x-hidden" suppressHydrationWarning>
         <Analytics />
@@ -130,10 +126,6 @@ export default function RootLayout({
         <BackToTop />
         <WebsiteAssistant />
         </CurrencyProvider>
-        <Script
-          src="https://assets.calendly.com/assets/external/widget.js"
-          strategy="lazyOnload"
-        />
       </body>
     </html>
   );
