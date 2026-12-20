@@ -98,7 +98,7 @@ export default function ExploreDestination({
       <main className={`${s.page} ${f.page}`} data-static-headings="true" data-nav-theme="light">
         <section
           data-nav-theme="light"
-          className={f.hero}
+          className={f.hero} data-care={care || undefined}
         >
           <div className={f.heroGrid}>
             <div className={f.heroCopy}>

@@ -92,6 +92,7 @@ function CareScene() {
     <div className={c.scene} role="group" aria-label="Website care tips"
       onKeyDown={e => { if (e.key === "Escape") setActive(null); }}>
       <div className={c.stage}>
+        <div className={c.rear} aria-hidden="true" />
         <Image src="/care/pulse-shield.webp" alt="" width={960} height={960}
           className={c.crystal} priority unoptimized draggable={false} />
         <svg className={c.pulse} viewBox="0 0 260 82" aria-hidden="true" fill="none"
