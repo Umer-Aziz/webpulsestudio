@@ -12,6 +12,15 @@ import { navLinks } from "@/app/lib/navigation";
 // Header-only: the shared footer navigation remains unchanged.
 const headerLinks = navLinks.flatMap<{ href: string; label: string }>(link => link.href === "/portfolio" ? [link, { href: "/blog", label: "Insights" }] : [link]);
 
+// The root layout owns the one persistent header. Keep the standalone demos,
+// confirmation screens and simple service landing pages header-free as before.
+const navbarPaths = new Set<string>([
+  "/", ...headerLinks.map(link => link.href), "/privacy", "/terms",
+  "/web-design-leeds", "/web-design-sheffield", "/web-design-bradford", "/web-design-york",
+  "/websites-for-plumbers", "/websites-for-restaurants", "/websites-for-dentists",
+  "/local-seo", "/website-maintenance",
+]);
+
 /* ─── Logo ──────────────────────────────────────────────────────── */
 function PulseLogo({
   onClick,
@@ -135,18 +144,22 @@ function createBackgroundReader() {
 }
 
 export default function Navbar() {
-  const [dark, setDark] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const showNavbar = navbarPaths.has(pathname);
+  const [appearance, setAppearance] = useState({ pathname, dark: false, scrolled: false });
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  // A new pathname must never inherit a dark section or scroll shadow from
+  // the page being left. Measure the destination before its first paint.
+  const dark = appearance.pathname === pathname && appearance.dark;
+  const scrolled = appearance.pathname === pathname && appearance.scrolled;
 
   /* ── Scroll-based blur ── */
   useLayoutEffect(() => {
+    if (!showNavbar) return;
     let frame = 0;
     const readColor = createBackgroundReader();
     const update = () => {
-      setScrolled(window.scrollY > 60);
       const header = document.querySelector<HTMLElement>("[data-adaptive-nav]");
       const y = header
         ? header.offsetTop + Math.min(header.offsetHeight, 64) / 2
@@ -157,7 +170,8 @@ export default function Navbar() {
           "main section, main > div, footer, [data-nav-theme]",
         ),
       );
-      setDark(resolveNavTheme(sections, x, y, readColor, !isHome && pathname !== "/portfolio" && pathname !== "/blog"));
+      const next = { pathname, dark: resolveNavTheme(sections, x, y, readColor, false), scrolled: window.scrollY > 60 };
+      setAppearance(previous => previous.pathname === next.pathname && previous.dark === next.dark && previous.scrolled === next.scrolled ? previous : next);
     };
     const onScroll = () => {
       cancelAnimationFrame(frame);
@@ -172,7 +186,10 @@ export default function Navbar() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [isHome, pathname]);
+  }, [pathname, showNavbar]);
+
+  // Close on back/forward and navigation initiated outside the header, too.
+  useLayoutEffect(() => { setMobileOpen(false); }, [pathname]);
 
   /* ── Close mobile menu on desktop resize ── */
   useEffect(() => {
@@ -193,14 +210,13 @@ export default function Navbar() {
     }
   };
 
+  if (!showNavbar) return null;
+
   return (
-    <motion.header
+    <header
       data-adaptive-nav
       data-theme={dark ? "dark" : "light"}
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.55, ease: "easeOut" }}
-      className={`pulse-adaptive-nav fixed top-3 left-3 right-3 mx-auto max-w-[1160px] rounded-2xl z-50 transition-all duration-300 ${
+      className={`pulse-adaptive-nav fixed top-3 left-3 right-3 mx-auto max-w-[1160px] rounded-2xl z-50 transition-[background-color,border-color,box-shadow,color] duration-300 motion-reduce:transition-none ${
         scrolled
           ? "bg-white/95 backdrop-blur-xl border border-blue-100 shadow-lg"
           : "bg-white/90 backdrop-blur-xl border border-blue-100"
@@ -320,6 +336,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

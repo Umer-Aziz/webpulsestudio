@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
 import WebsiteAssistant from "@/app/components/WebsiteAssistant";
+import Navbar from "@/app/components/Navbar";
 import BackToTop from "@/app/components/BackToTop";
 import StructuredData from "@/app/components/StructuredData";
 import { Analytics } from "@vercel/analytics/next";
@@ -116,6 +117,7 @@ export default function RootLayout({
         <Analytics />
         <SpeedInsights />
         <StructuredData />
+        <Navbar />
         {children}
         <BackToTop />
         <WebsiteAssistant />

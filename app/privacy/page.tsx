@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import LegalDocument, { LegalSection } from "@/app/components/LegalDocument";
 
@@ -28,7 +27,6 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <Navbar />
       <LegalDocument kind="privacy" lastUpdated={lastUpdated} sections={sections}>
             <p id="document-introduction" data-legal-extra="Introduction" className="text-[#475569] text-base mb-6 pb-6 border-b border-[#dbe5f1]">
               Webpulse Studio (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) is committed to protecting your personal

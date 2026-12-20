@@ -19,7 +19,9 @@ export default function Hero(){
    // Next updates the fragment at navigation commit, after the first render.
    const frame = requestAnimationFrame(() => {
      introPlayed = true;
-     if (!window.location.hash) setShowIntro(true);
+     // The loader belongs to an initial homepage document, not internal navigation.
+     const initialNavigation = performance.getEntriesByType("navigation")[0];
+     if (initialNavigation && new URL(initialNavigation.name).pathname === "/" && !window.location.hash) setShowIntro(true);
    });
    return () => cancelAnimationFrame(frame);
  }, []);

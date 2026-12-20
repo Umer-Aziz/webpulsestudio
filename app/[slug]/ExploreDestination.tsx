@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/Footer";
-import Navbar from "../components/Navbar";
 import { seoPages } from "../lib/seoPages";
 import { featureFor, projectFor, type Feature } from "./showcase";
 import ProjectGallery from "./ProjectGallery";
@@ -94,7 +93,6 @@ export default function ExploreDestination({
   const care = slug === "website-maintenance";
   return (
     <>
-      <Navbar />
       <main className={`${s.page} ${f.page}`} data-static-headings="true" data-nav-theme="light">
         <section
           data-nav-theme="light"

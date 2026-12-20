@@ -1,4 +1,3 @@
-import Navbar from "@/app/components/Navbar";
 import Hero from "@/app/components/Hero";
 import TrustBar from "@/app/components/TrustBar";
 import HowItWorks from "@/app/components/HowItWorks";
@@ -12,7 +11,6 @@ export default function Home() {
   return (
     <>
       <HomePageSchema />
-      <Navbar />
       <main>
         <SectionMotion />
         <Hero />
