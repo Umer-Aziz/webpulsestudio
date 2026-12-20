@@ -1,6 +1,5 @@
 import { sectionMetadata } from "@/app/lib/navigation";
 import Pricing from "@/app/components/Pricing";
-import Testimonials from "@/app/components/Testimonials";
 
 export const metadata = sectionMetadata(
   "/pricing",
@@ -10,13 +9,8 @@ export const metadata = sectionMetadata(
 
 export default function PricingPage() {
   return (
-    <>
-      <div data-tour="Pricing|Find a package or ask us about a tailored AI solution.">
-        <Pricing />
-      </div>
-      <div data-tour="Client experience|Discover how we approach client relationships.">
-        <Testimonials />
-      </div>
-    </>
+    <div data-tour="Pricing|Find a package or ask us about a tailored AI solution.">
+      <Pricing />
+    </div>
   );
 }

@@ -218,6 +218,21 @@ export default function Contact() {
   const [budget,setBudget]=useState("Not sure yet");
   const [formState,setFormState]=useState<FormState>("idle");
   const [fields,setFields]=useState<Fields>({name:"",email:"",phone:"",businessType:"",plan:"",message:""});
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get("quote");
+    if (!plan || !["Starter", "Business", "Pro"].includes(plan)) return;
+    const message = [
+      "Please send me a website quote.",
+      params.get("founding") === "1" ? "Please check my eligibility for the 20% founding client offer." : "",
+      params.get("care") === "1" ? "Please include monthly website care." : "",
+    ].filter(Boolean).join(" ");
+    const frame = requestAnimationFrame(() => {
+      setFields(prev => ({ ...prev, plan: prev.plan || plan, message: prev.message || message }));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const submitLock=useRef(false);
   const stepTitle=useRef<HTMLParagraphElement>(null);
   const successRef=useRef<HTMLDivElement>(null);
