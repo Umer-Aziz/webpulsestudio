@@ -30,7 +30,7 @@ function BrowserPreview() {
             <path pathLength="1" opacity=".3" d="M0 217L264 48 M225 52L747 219M246 15V550M216 180V387M0 274L754 341 M0 364L266 297M15 168V492M0 465L900 454 M0 327L777 362 M626 105V409 M0 210H817M0 59H790 M715 158V409M0 558L900 472" />
           </svg>
           <div className={s.photo}>
-            <Image src="/process/forma.webp" alt="" fill unoptimized draggable={false} />
+            <Image src="/process/forma.webp" alt="Finished Forma architectural website concept featuring a modern villa and pool" fill unoptimized draggable={false} />
           </div>
           <div className={s.beam} />
         </div>

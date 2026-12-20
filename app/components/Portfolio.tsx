@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { MotionLink } from "./MotionLink";
 import ConceptCarousel from "./ConceptCarousel";
+import { concepts } from "../lib/concepts";
 import lens from "./CinematicLens.module.css";
 import { motion, useReducedMotion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -44,7 +45,7 @@ function CinematicLens() {
         e.currentTarget.style.removeProperty("--pan-y");
       }}>
       <div className={lens.world} aria-hidden="true">
-        <Image className={lens.stageArt} src="/portfolio/projection-stage-airy.webp" alt="" fill sizes="(max-width: 640px) 100vw, 720px" priority unoptimized draggable={false}/>
+        <Image className={lens.stageArt} src="/portfolio/projection-stage-airy.webp" alt="Sapphire glass lens projecting website design concepts" fill sizes="(max-width: 640px) 100vw, 720px" priority unoptimized draggable={false}/>
         <svg className={lens.power} viewBox="0 0 600 300" fill="none" preserveAspectRatio="none">
           <path d="M0 194L70 189l4-8 6 20 6-41 7 33 5-13 5 8L126 187" stroke="#43dfff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" opacity=".27" vectorEffect="non-scaling-stroke"/>
           <path d="M0 194L70 189l4-8 6 20 6-41 7 33 5-13 5 8L126 187" stroke="#25c7f2" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
@@ -60,7 +61,7 @@ function CinematicLens() {
                 <div className={lens.panel}>
                   <div className={lens.chrome}><i/><i/><i/><span/></div>
                   <div className={lens.preview}>
-                    <Image src={`/portfolio/${slug}.webp`} alt="" fill sizes="(max-width: 640px) 175px, 350px" unoptimized draggable={false} className={lens.screenshot}/>
+                    <Image src={`/portfolio/${slug}.webp`} alt={`${concepts.find(concept => concept.slug === slug)?.name ?? slug} fictional website design concept`} fill sizes="(max-width: 640px) 175px, 350px" unoptimized draggable={false} className={lens.screenshot}/>
                   </div>
                   <div className={lens.glint}/>
                 </div>

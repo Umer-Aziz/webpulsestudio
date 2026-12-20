@@ -37,7 +37,7 @@ function LeftPage({ guide, page }: { guide: Resource; page: number }) {
 function RightPage({ guide, page }: { guide: Resource; page: number }) {
   return <div className={`${s.pageFace} ${s.rightFace}`}>
     <div className={s.pageMasthead}><span>Design notes</span><span>{guide.kind}</span></div>
-    <div className={s.pageArtwork}>{guide.image&&<Image src={guide.image.src} alt="" fill sizes={sizes} loading="eager" className={s.artwork}/>}</div>
+    <div className={s.pageArtwork}>{guide.image&&<Image src={guide.image.src} alt={guide.image.alt} fill sizes={sizes} loading="eager" className={s.artwork}/>}</div>
     <div className={s.imageCaption}>{guide.image?.name ?? guide.title}</div>
     <div className={s.pageRules}><i/><i/><i/></div>
     <div className={s.pageNumber}>{String(page).padStart(2,"0")}</div>

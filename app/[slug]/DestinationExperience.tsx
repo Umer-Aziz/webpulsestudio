@@ -58,14 +58,14 @@ function CityScene({ slug, project }: { slug:string; project:Project }) {
     <div className={f.cityArt} aria-hidden="true">
       <div className={f.cityGrid}/><div className={f.cityConnection}/><i className={f.cityPacket}/><i className={f.cityPacket}/>
       <div className={f.cityForms}>{[0,1,2,3,4].map(i=><i key={i}><b/><b/><b/></i>)}</div>
-      <div className={f.cityBrowser}><div className={f.browserBar}><i/><i/><i/><span/></div><div className={f.cityImage}><Image src={project.src} alt="" fill sizes="(max-width: 700px) 55vw, 28vw" className={f.sceneImage}/></div></div>
-      <div className={f.cityMobile}><div className={f.mobileNotch}/><div className={f.cityMobileImage}><Image src={project.src} alt="" fill sizes="100px" className={f.sceneImage}/></div></div>
+      <div className={f.cityBrowser}><div className={f.browserBar}><i/><i/><i/><span/></div><div className={f.cityImage}><Image src={project.src} alt={project.alt} fill sizes="(max-width: 700px) 55vw, 28vw" className={f.sceneImage}/></div></div>
+      <div className={f.cityMobile}><div className={f.mobileNotch}/><div className={f.cityMobileImage}><Image src={project.src} alt={project.alt} fill sizes="100px" className={f.sceneImage}/></div></div>
     </div><div className={f.cityCaption}><strong>{city.focus}</strong><span>{project.name} · Fictional design concept</span></div>
   </div>;
 }
 
 function JourneyScene({ step, index, project }: {step:Step;index:number;project:Project}) {
-  return <div className={f.journeyScene} aria-hidden="true"><div className={f.devicePreview}><div className={f.browserBar}><i/><i/><i/><span/></div><div className={f.deviceImage}><Image src={project.src} alt="" fill sizes="(max-width: 700px) 65vw, 30vw" className={f.sceneImage}/></div></div><div className={f.journeyRoute}/><div key={index} className={f.journeyCard}><div className={f.sceneIcon}><Icon name={step.icon}/></div><div><span>Illustrative journey</span><strong>{step.label}</strong><div className={f.miniLines}><i/><i/></div></div></div><div className={f.journeyMobile}><div className={f.journeyMobileImage}><Image src={project.src} alt="" fill sizes="100px" className={f.sceneImage}/></div><span><Icon name={step.icon}/></span></div></div>;
+  return <div className={f.journeyScene} aria-hidden="true"><div className={f.devicePreview}><div className={f.browserBar}><i/><i/><i/><span/></div><div className={f.deviceImage}><Image src={project.src} alt={project.alt} fill sizes="(max-width: 700px) 65vw, 30vw" className={f.sceneImage}/></div></div><div className={f.journeyRoute}/><div key={index} className={f.journeyCard}><div className={f.sceneIcon}><Icon name={step.icon}/></div><div><span>Illustrative journey</span><strong>{step.label}</strong><div className={f.miniLines}><i/><i/></div></div></div><div className={f.journeyMobile}><div className={f.journeyMobileImage}><Image src={project.src} alt={project.alt} fill sizes="100px" className={f.sceneImage}/></div><span><Icon name={step.icon}/></span></div></div>;
 }
 function SeoScene() {
   const [run, replay] = useState(0);
@@ -108,7 +108,7 @@ function SeoScene() {
       }}
       onPointerLeave={e => e.currentTarget.style.removeProperty("--pan")}>
       <div className={m.world} aria-hidden="true">
-        <Image src="/local/town.webp" alt="" fill priority unoptimized className={m.town}/>
+        <Image src="/local/town.webp" alt="Miniature city map illustrating local business discovery" fill priority unoptimized className={m.town}/>
         <div key={run} className={m.sequence}>
           <svg className={m.route} viewBox="0 0 800 500" fill="none" strokeLinecap="round" strokeLinejoin="round">
             <path d="M70 402L212 365L232 342L255 377L285 266L316 390L337 334L360 331L448 315"
@@ -118,8 +118,8 @@ function SeoScene() {
             <circle cx="70" cy="402" r="10" fill="#0af" stroke="white" strokeWidth="4"/>
           </svg>
           <div className={m.radar}><i/><i/><i/></div>
-          <Image className={m.pin} src="/local/pin.webp" alt="" width={422} height={606} priority unoptimized/>
-          <Image className={m.shop} src="/local/cafe.webp" alt="" width={626} height={605} priority unoptimized/>
+          <Image className={m.pin} src="/local/pin.webp" alt="Blue glass WebPulse location pin" width={422} height={606} priority unoptimized/>
+          <Image className={m.shop} src="/local/cafe.webp" alt="Miniature coffee shop illustrating a local search result" width={626} height={605} priority unoptimized/>
           <span className={m.query}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0647ed" strokeWidth="2.5">
               <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
@@ -157,7 +157,7 @@ function CareScene() {
     <div className={c.scene} role="group" aria-label="Website care tips"
       onKeyDown={e => { if (e.key === "Escape") setActive(null); }}>
       <div className={c.stage} data-paused={paused}>
-        <Image src="/care/pulse-shield.webp" alt="" width={960} height={960}
+        <Image src="/care/pulse-shield.webp" alt="Glass WebPulse shield symbolising website protection" width={960} height={960}
           className={c.crystal} priority unoptimized draggable={false} />
         <svg className={c.pulse} viewBox="0 0 260 82" aria-hidden="true" fill="none"
           strokeLinejoin="round" strokeLinecap="round">
