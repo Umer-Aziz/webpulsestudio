@@ -1,0 +1,31 @@
+name: IndexNow search submission
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/bea4194eda40291d367bfd0173f63747.txt"
+      - "scripts/submit-indexnow.mjs"
+      - ".github/workflows/indexnow.yml"
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: "Space-separated changed canonical paths; leave empty for initial full sitemap submission"
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Notify participating search engines
+        env:
+          CHANGED_PATHS: ${{ inputs.paths }}
+        run: |
+          read -r -a urls <<< "$CHANGED_PATHS"
+          node scripts/submit-indexnow.mjs --wait "${urls[@]}"
