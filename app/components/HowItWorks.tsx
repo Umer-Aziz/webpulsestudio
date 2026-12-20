@@ -55,6 +55,7 @@ function RobotFace() {
 
 function JourneyGuide({ active, visible }: { active: number; visible: boolean }) {
   const robot = useRef<HTMLDivElement>(null);
+  const viewer = useRef<(HTMLElement & { loaded?: boolean }) | null>(null);
   const [ready, setReady] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -79,21 +80,39 @@ function JourneyGuide({ active, visible }: { active: number; visible: boolean })
     return () => { alive = false; script?.removeEventListener("error", fail); };
   }, [visible, ready, failed]);
 
+  // model-viewer uses a native custom load event. Check its loaded flag as
+  // well, in case the cached asset resolves before React attaches listeners.
+  useEffect(() => {
+    const el = viewer.current;
+    if (!el || !ready || failed) return;
+    let active = true;
+    const onLoaded = () => { if (active) setLoaded(true); };
+    const onFailed = () => { if (active) setFailed(true); };
+    el.addEventListener("load", onLoaded);
+    el.addEventListener("error", onFailed);
+    if (el.loaded) queueMicrotask(onLoaded);
+    return () => {
+      active = false;
+      el.removeEventListener("load", onLoaded);
+      el.removeEventListener("error", onFailed);
+    };
+  }, [ready, failed]);
+
   return (
     <div className={s.guide}>
       <div ref={robot} className={s.robot} aria-hidden="true">
         {(!loaded || failed) && <RobotFace />}
         {ready && !failed && createElement("model-viewer", {
           className: s.robotModel,
+          ref: viewer,
           src: modelAsset("/ai/ai-premium-companion.glb"),
           alt: "",
           "camera-orbit": gaze.orbit,
           "interaction-prompt": "none",
           "shadow-intensity": "0",
-          loading: "lazy",
+          loading: "eager",
+          reveal: "auto",
           style: { opacity: loaded ? 1 : 0, animationPlayState: visible ? "running" : "paused" },
-          onLoad: () => setLoaded(true),
-          onError: () => setFailed(true),
         })}
       </div>
       <div className={s.message} role="status"><span>WebPulse guide</span><p key={active}>{steps[active].tip}</p></div>
