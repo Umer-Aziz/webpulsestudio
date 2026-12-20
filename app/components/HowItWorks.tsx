@@ -55,7 +55,6 @@ function RobotFace() {
 
 function JourneyGuide({ active, visible }: { active: number; visible: boolean }) {
   const robot = useRef<HTMLDivElement>(null);
-  const viewer = useRef<(HTMLElement & { loaded?: boolean }) | null>(null);
   const [ready, setReady] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -83,7 +82,7 @@ function JourneyGuide({ active, visible }: { active: number; visible: boolean })
   // model-viewer uses a native custom load event. Check its loaded flag as
   // well, in case the cached asset resolves before React attaches listeners.
   useEffect(() => {
-    const el = viewer.current;
+    const el = robot.current?.querySelector<HTMLElement & { loaded?: boolean }>("model-viewer");
     if (!el || !ready || failed) return;
     let active = true;
     const onLoaded = () => { if (active) setLoaded(true); };
@@ -104,7 +103,6 @@ function JourneyGuide({ active, visible }: { active: number; visible: boolean })
         {(!loaded || failed) && <RobotFace />}
         {ready && !failed && createElement("model-viewer", {
           className: s.robotModel,
-          ref: viewer,
           src: modelAsset("/ai/ai-premium-companion.glb"),
           alt: "",
           "camera-orbit": gaze.orbit,
