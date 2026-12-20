@@ -44,11 +44,11 @@ function CinematicLens() {
         e.currentTarget.style.removeProperty("--pan-y");
       }}>
       <div className={lens.world} aria-hidden="true">
-        <Image className={lens.stageArt} src="/portfolio/projection-stage.webp" alt="" fill sizes="(max-width: 640px) 100vw, 720px" priority unoptimized draggable={false}/>
+        <Image className={lens.stageArt} src="/portfolio/projection-stage-airy.webp" alt="" fill sizes="(max-width: 640px) 100vw, 720px" priority unoptimized draggable={false}/>
         <svg className={lens.power} viewBox="0 0 600 300" fill="none" preserveAspectRatio="none">
-          <path d="M0 237H32l5-5 5 10 7-27 9 40 9-24 6 6H104" stroke="#45dfff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" opacity=".4"/>
-          <path d="M0 237H32l5-5 5 10 7-27 9 40 9-24 6 6H104" stroke="#d4ffff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
-          <path className={lens.signal} d="M0 237H32l5-5 5 10 7-27 9 40 9-24 6 6H104" pathLength="100" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M0 224H59l5-8 5 15 8-35 9 48 8-29 6 9H147" stroke="#2bcaff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" opacity=".42" vectorEffect="non-scaling-stroke"/>
+          <path d="M0 224H59l5-8 5 15 8-35 9 48 8-29 6 9H147" stroke="#008ed9" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
+          <path className={lens.signal} d="M0 224H59l5-8 5 15 8-35 9 48 8-29 6 9H147" pathLength="100" stroke="#d9ffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
         </svg>
         <div key={index} className={lens.beam}/>
         <div className={lens.screens}>
