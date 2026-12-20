@@ -29,10 +29,13 @@ export function sanitizeRates(value: unknown, now = Date.now()): Rates {
 export function parseProviderRates(value: unknown, now = Date.now()): Rates {
   const result: Rates = {};
   if (!Array.isArray(value)) return result;
-  for (const row of value) {
-    if (!row || row.base !== "GBP" || !isCurrency(row.quote) || row.quote === "GBP") continue;
+  for (const candidate of value as unknown[]) {
+    if (!candidate || typeof candidate !== "object") continue;
+    const row = candidate as Record<string, unknown>;
+    const quote = row.quote;
+    if (row.base !== "GBP" || !isCurrency(quote) || quote === "GBP") continue;
     const entry = {rate:row.rate,date:row.date};
-    if(validRate(entry,now)) result[row.quote] = entry;
+    if(validRate(entry,now)) result[quote] = entry;
   }
   return result;
 }
