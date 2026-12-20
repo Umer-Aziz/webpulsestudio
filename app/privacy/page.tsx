@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
+import LegalDocument, { LegalSection } from "@/app/components/LegalDocument";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Webpulse Studio",
@@ -10,47 +11,32 @@ export const metadata: Metadata = {
 
 const lastUpdated = "11 December 2026";
 
+const sections = [
+  "1. Who We Are",
+  "2. Information We Collect",
+  "3. How We Use Your Information",
+  "4. Legal Basis for Processing (UK GDPR)",
+  "5. Cookies",
+  "6. Third-Party Services",
+  "7. Data Retention",
+  "8. Your Rights (UK GDPR)",
+  "9. Data Security",
+  "10. Changes to This Policy",
+  "11. Contact Us"
+];
+
 export default function PrivacyPage() {
   return (
     <>
       <Navbar />
-
-      {/* Page hero */}
-      <section className="bg-[#0a0a0a] pt-32 pb-16 relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(59,130,246,0.1), transparent 70%)",
-          }}
-        />
-        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-block text-[#3b82f6] text-sm font-semibold tracking-widest uppercase mb-4">
-            Legal
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
-            Privacy Policy
-          </h1>
-          <p className="text-white/50 text-base">
-            Last updated: {lastUpdated}
-          </p>
-        </div>
-      </section>
-
-      {/* Content */}
-      <section className="bg-white py-16 lg:py-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          <div className="prose prose-slate max-w-none text-[#334155]"
-            style={{ lineHeight: "1.75" }}>
-
-            <p className="text-[#475569] text-base mb-8 pb-8 border-b border-[#e2e8f0]">
+      <LegalDocument kind="privacy" lastUpdated={lastUpdated} sections={sections}>
+            <p id="document-introduction" data-legal-extra="Introduction" className="text-[#475569] text-base mb-6 pb-6 border-b border-[#dbe5f1]">
               Webpulse Studio (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) is committed to protecting your personal
               information. This Privacy Policy explains how we collect, use, disclose and safeguard
               your data when you visit webpulsestudio.co.uk or engage our services.
             </p>
 
-            <PolicySection title="1. Who We Are">
+            <LegalSection title="1. Who We Are">
               <p>
                 Webpulse Studio is a trading name of Aurapulse Ltd, registered in England &amp; Wales (company number 16647513). Our registered office is 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ. For all data
                 enquiries, contact us at{" "}
@@ -58,9 +44,9 @@ export default function PrivacyPage() {
                   hello@webpulsestudio.co.uk
                 </a>.
               </p>
-            </PolicySection>
+            </LegalSection>
 
-            <PolicySection title="2. Information We Collect">
+            <LegalSection title="2. Information We Collect">
               <p>We may collect the following categories of personal data:</p>
               <ul>
                 <li>
@@ -81,9 +67,9 @@ export default function PrivacyPage() {
                   payment provider. We do not store card numbers.
                 </li>
               </ul>
-            </PolicySection>
+            </LegalSection>
 
-            <PolicySection title="3. How We Use Your Information">
+            <LegalSection title="3. How We Use Your Information">
               <p>We use your personal data to:</p>
               <ul>
                 <li>Respond to enquiries and provide project quotations.</li>
@@ -94,10 +80,10 @@ export default function PrivacyPage() {
                 <li>Comply with legal and regulatory obligations.</li>
                 <li>Improve our website and services through aggregated analytics.</li>
               </ul>
-            </PolicySection>
+            </LegalSection>
 
-            <p>When you request newsletter updates, we send your email address to Brevo to request confirmation. Marketing subscriptions require your consent and confirmation via email. You can withdraw consent using the unsubscribe link or by contacting us. We use short-lived rate-limit counters to prevent abuse.</p>
-            <PolicySection title="4. Legal Basis for Processing (UK GDPR)">
+            <p id="newsletter-processing" data-legal-extra="Newsletter updates">When you request newsletter updates, we send your email address to Brevo to request confirmation. Marketing subscriptions require your consent and confirmation via email. You can withdraw consent using the unsubscribe link or by contacting us. We use short-lived rate-limit counters to prevent abuse.</p>
+            <LegalSection title="4. Legal Basis for Processing (UK GDPR)">
               <p>We process your data under one of the following lawful bases:</p>
               <ul>
                 <li><strong>Contract:</strong> processing necessary to deliver services you have requested.</li>
@@ -105,9 +91,9 @@ export default function PrivacyPage() {
                 <li><strong>Consent:</strong> for marketing communications and non-essential cookies.</li>
                 <li><strong>Legal obligation:</strong> for tax and accounting records.</li>
               </ul>
-            </PolicySection>
+            </LegalSection>
 
-            <PolicySection title="5. Cookies">
+            <LegalSection title="5. Cookies">
               <p>
                 Our website uses cookies to improve your experience. Essential cookies are required
                 for the site to function. Analytics cookies (Google Analytics) are only set with
@@ -116,9 +102,9 @@ export default function PrivacyPage() {
               <p>
                 We do not use third-party advertising cookies or sell your data to advertisers.
               </p>
-            </PolicySection>
+            </LegalSection>
 
-            <PolicySection title="6. Third-Party Services">
+            <LegalSection title="6. Third-Party Services">
               <p>We use the following trusted third-party processors to operate our business:</p>
               <ul>
                 
@@ -132,9 +118,9 @@ export default function PrivacyPage() {
                 Each processor is contractually required to protect your data in accordance with
                 UK GDPR. We do not sell or rent your personal data to any third party.
               </p>
-            </PolicySection>
+            </LegalSection>
 
-            <PolicySection title="7. Data Retention">
+            <LegalSection title="7. Data Retention">
               <p>
                 We retain personal data only as long as necessary for the purpose it was collected:
               </p>
@@ -145,9 +131,9 @@ export default function PrivacyPage() {
                 <li>Newsletter data: while subscribed; limited consent and suppression records may be retained as necessary to demonstrate consent and respect opt-outs.</li>
                 <li>Form rate-limit counters: one hour.</li>
               </ul>
-            </PolicySection>
+            </LegalSection>
 
-            <PolicySection title="8. Your Rights (UK GDPR)">
+            <LegalSection title="8. Your Rights (UK GDPR)">
               <p>You have the right to:</p>
               <ul>
                 <li><strong>Access</strong> — request a copy of the personal data we hold about you.</li>
@@ -166,27 +152,27 @@ export default function PrivacyPage() {
                 with the{" "}
                 <strong>Information Commissioner&apos;s Office (ICO)</strong> at ico.org.uk.
               </p>
-            </PolicySection>
+            </LegalSection>
 
-            <PolicySection title="9. Data Security">
+            <LegalSection title="9. Data Security">
               <p>
                 We implement appropriate technical and organisational measures to protect your
                 data against unauthorised access, alteration, disclosure or destruction. All data
                 transmitted via our website is encrypted using TLS. Access to client data is
                 restricted to authorised personnel only.
               </p>
-            </PolicySection>
+            </LegalSection>
 
-            <PolicySection title="10. Changes to This Policy">
+            <LegalSection title="10. Changes to This Policy">
               <p>
                 We may update this Privacy Policy from time to time. When we do, we will revise
                 the &ldquo;last updated&rdquo; date at the top of this page. We encourage you to review this
                 policy periodically. Continued use of our services after changes constitutes
                 acceptance of the updated policy.
               </p>
-            </PolicySection>
+            </LegalSection>
 
-            <PolicySection title="11. Contact Us">
+            <LegalSection title="11. Contact Us">
               <p>
                 For any questions about this Privacy Policy or how we handle your data, please
                 contact our data controller at:
@@ -199,35 +185,9 @@ export default function PrivacyPage() {
                   hello@webpulsestudio.co.uk
                 </a>
               </div>
-            </PolicySection>
-          </div>
-        </div>
-      </section>
-
+            </LegalSection>
+      </LegalDocument>
       <Footer />
     </>
-  );
-}
-
-/* ─── Reusable section component ────────────────────────────── */
-function PolicySection({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="mb-10">
-      <h2
-        className="text-xl font-bold mb-4 pb-2 border-b"
-        style={{ color: "#0f172a", borderColor: "#e2e8f0" }}
-      >
-        {title}
-      </h2>
-      <div className="text-[#475569] text-sm leading-7 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-2 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2 [&_strong]:text-[#0f172a] [&_strong]:font-semibold [&_p]:mb-4 last:[&_p]:mb-0">
-        {children}
-      </div>
-    </div>
   );
 }
