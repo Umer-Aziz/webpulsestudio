@@ -19,6 +19,10 @@ const topics:{question:string;match:RegExp;answer:Answer}[]=[
 ];
 type Message={role:"user"|"assistant";text:string;href?:string;label?:string};
 const greeting:Message={role:"assistant",text:"Hi! I’m your WebPulse website guide. Ask about our services, pricing or newsletter, or choose a question below."};
+// Hide just before the shared site footer enters the viewport, not on nested card footers.
+function footerApproaching(footer: Pick<DOMRect, "top" | "bottom"> | undefined, viewportTop: number, viewportHeight: number) {
+ return !!footer && footer.bottom > viewportTop && footer.top <= viewportTop + viewportHeight + 24;
+}
 export default function WebsiteAssistant(){
 const [open,setOpen]=useState(false),[ready,setReady]=useState(false),[input,setInput]=useState("");
 const [visible,setVisible]=useState(false),[dark,setDark]=useState(false),[room,setRoom]=useState(320);
@@ -29,10 +33,13 @@ useEffect(()=>{
  let frame=0;
  const update=()=>{
  const loading=!!document.querySelector('[data-webpulse-loader]')||!!Array.from(document.querySelectorAll('[role="status"]')).find(el=>el.textContent?.includes("Preparing your experience"));
- setVisible(!loading);
  const header=document.querySelector<HTMLElement>("[data-adaptive-nav]");
  const viewport=window.visualViewport;
  const height=viewport?.height??window.innerHeight;
+ const footer=document.querySelector<HTMLElement>("footer[data-nav-theme][data-static-headings]");
+ const hideForFooter=footerApproaching(footer?.getBoundingClientRect(),viewport?.offsetTop??0,height);
+ setVisible(!loading&&!hideForFooter);
+ if(hideForFooter){setOpen(false);return}
  const side=window.innerWidth>=640;
  const bottom=side?(launcher.current?.getBoundingClientRect().bottom||height-76):(launcher.current?.getBoundingClientRect().top||height-180);
  setRoom(Math.max(0,Math.floor(Math.min(bottom,height-(side?76:180))-Math.max(12,header?.getBoundingClientRect().bottom??0)-20)));
@@ -48,9 +55,9 @@ useEffect(()=>{
  };
  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(update)};
  const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});
- const resize=new ResizeObserver(schedule);const header=document.querySelector("[data-adaptive-nav]");if(header)resize.observe(header);
- window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule);window.visualViewport?.addEventListener("resize",schedule);schedule();
- return()=>{observer.disconnect();resize.disconnect();cancelAnimationFrame(frame);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);window.visualViewport?.removeEventListener("resize",schedule)};
+ const resize=new ResizeObserver(schedule);const header=document.querySelector("[data-adaptive-nav]");if(header)resize.observe(header);resize.observe(document.body);
+ window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule);window.visualViewport?.addEventListener("resize",schedule);window.visualViewport?.addEventListener("scroll",schedule);schedule();
+ return()=>{observer.disconnect();resize.disconnect();cancelAnimationFrame(frame);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);window.visualViewport?.removeEventListener("resize",schedule);window.visualViewport?.removeEventListener("scroll",schedule)};
 },[]);
 useEffect(()=>{let alive=true;const init=()=>{if(!alive)return;if(!customElements.get("model-viewer")&&!document.getElementById("webpulse-model-viewer-script")){const s=document.createElement("script");s.id="webpulse-model-viewer-script";s.type="module";s.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js";document.head.appendChild(s)}customElements.whenDefined("model-viewer").then(()=>{if(alive)setReady(true)})};const timer=window.setTimeout(init,0);return()=>{alive=false;clearTimeout(timer)}},[]);
 useEffect(()=>{if(open){close.current?.focus()}},[open]);
