@@ -157,13 +157,11 @@ export default function Services(){
  const [selected,setSelected]=useState(0);
  const service=services[selected];
  const galleryRef=useRef<HTMLDivElement>(null);
- const galleryVisible=useInView(galleryRef,{amount:.35});
+ const galleryVisible=useInView(galleryRef,{amount:"some"});
  const [paused,setPaused]=useState(false);
- const [hovered,setHovered]=useState(false);
- const [focused,setFocused]=useState(false);
  const [pageVisible,setPageVisible]=useState(true);
  useEffect(()=>{const sync=()=>setPageVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync)},[]);
- useEffect(()=>{if(reduced||paused||hovered||focused||!galleryVisible||!pageVisible)return;const timer=window.setTimeout(()=>setSelected(v=>(v+1)%services.length),3000);return()=>window.clearTimeout(timer)},[selected,reduced,paused,hovered,focused,galleryVisible,pageVisible]);
+ useEffect(()=>{if(reduced||paused||!galleryVisible||!pageVisible)return;const timer=window.setTimeout(()=>{if(!document.hidden)setSelected(v=>(v+1)%services.length)},3000);return()=>window.clearTimeout(timer)},[selected,reduced,paused,galleryVisible,pageVisible]);
  return <section id="services" data-nav-theme="light" className="relative bg-[#e9eef5] px-3 pb-16 pt-24 text-[#101828] sm:px-6 lg:pt-28">
  <div className="relative isolate mx-auto max-w-[1440px] overflow-hidden rounded-[32px] border-[5px] border-white/90 bg-[#dce5f1] p-5 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -176,7 +174,7 @@ export default function Services(){
  <div><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Services</span><h1 className="mt-6 max-w-5xl text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Designed to attract.<span className="block text-[#0647ed]">Built to convert.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">We design each touchpoint to remove friction and increase trust, so more of the right visitors enquire, book and become long-term customers.</p></div>
  <div ref={welcomeRef} className="mx-auto w-full max-w-[190px]"><HeroWelcome visible={welcomeVisible}/></div>
  </header>
- <div ref={galleryRef} onPointerEnter={e=>{if(e.pointerType==="mouse")setHovered(true)}} onPointerLeave={()=>setHovered(false)} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocused(true)}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}} className="grid gap-3 lg:grid-cols-[.95fr_1.12fr_1fr]">
+ <div ref={galleryRef} className="grid gap-3 lg:grid-cols-[.95fr_1.12fr_1fr]">
  <div className="flex min-w-0 flex-col rounded-[22px] border border-white/80 bg-white/50 p-5 shadow-sm backdrop-blur-xl sm:p-7">
  <span className="text-[10px] font-bold uppercase tracking-[.2em] text-slate-600">01 / Explore</span><h2 className="mt-3 text-2xl font-bold tracking-tight">Our capabilities</h2><p className="mt-3 text-sm text-slate-700">Digital solutions shaped around your business.</p>
  <div className="mt-8 flex flex-col gap-1 lg:mt-auto lg:pt-10">{services.map((item,i)=><button key={item.step} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)} className={`flex items-center justify-between gap-3 border-b border-slate-500/30 py-3 text-left text-sm transition-colors ${selected===i?"font-bold text-blue-800":"text-slate-700 hover:text-blue-800"}`}><span>{item.title}</span><span aria-hidden="true">{selected===i?"↗":"↘"}</span></button>)}</div>
