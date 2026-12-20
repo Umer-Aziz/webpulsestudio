@@ -16,9 +16,7 @@ export default function Home() {
         <Hero />
         <TrustBar />
         <TourCompanion>
-          <div data-tour="Our process|I can guide you through our four-step process.">
-            <HowItWorks />
-          </div>
+          <HowItWorks />
           <ExploreWebPulse />
         </TourCompanion>
       </main>
