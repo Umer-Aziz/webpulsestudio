@@ -1,15 +1,13 @@
 "use client";
 import { MotionLink } from "./MotionLink";
 import { HeroRobot } from "./HeroWelcome";
-import dynamic from "next/dynamic";
-import { useViewer } from "./useViewer";
+import HeroLoader from "./HeroLoader";
 import Link from "next/link";
 import Image from "next/image";
 import { useRef, useState, useCallback, useLayoutEffect } from "react";
 import { motion, useMotionValue, useSpring, useReducedMotion, useInView } from "framer-motion";
 import { openCalendly } from "@/app/lib/calendly";
 
-const HeroLoader = dynamic(() => import("./HeroLoader"), { ssr: false });
 const panels = [{slug:"restaurant",name:"Ember & Oak",position:"pulse-panel-one"},{slug:"dental",name:"Aurelia Dental",position:"pulse-panel-two"},{slug:"trades",name:"Northline Plumbing",position:"pulse-panel-three"}];
 // A full reload starts a fresh intro. Returning via an internal link skips it.
 let introPlayed = false;
@@ -17,7 +15,6 @@ let introPlayed = false;
 export default function Hero(){
  const [startRobot,setStartRobot]=useState(false);
  const [showIntro, setShowIntro] = useState(false);
- const viewer=useViewer(showIntro);
  const intro=useRef<HTMLDialogElement>(null);
  const finishIntro=useCallback(()=>{
    introPlayed=true;
@@ -37,7 +34,6 @@ export default function Hero(){
    dialog.showModal();
    setShowIntro(true);
    const warmup=window.setTimeout(()=>setStartRobot(true),1200);
-   // Also dismiss if the loader bundle or WebGL never becomes ready.
    const deadline=window.setTimeout(finishIntro,2000);
    return ()=>{
      cancelAnimationFrame(frame);
@@ -60,7 +56,7 @@ export default function Hero(){
 
  return <>
  <dialog ref={intro} aria-label="Welcome to WebPulse Studio" className="pulse-intro" onCancel={finishIntro}>
-   {showIntro && <HeroLoader viewer={viewer} onDone={finishIntro}/>}
+   {showIntro && <HeroLoader onDone={finishIntro}/>}
  </dialog>
  <section ref={heroRef} id="home" className="pulse-hero" data-inview={visible}>
  <div className="pulse-hero-grid">
