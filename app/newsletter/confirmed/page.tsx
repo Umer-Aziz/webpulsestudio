@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-export const metadata: Metadata = { title: "Newsletter confirmation | WebPulse Studio", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Newsletter confirmation", alternates: { canonical: "https://www.webpulsestudio.co.uk/newsletter/confirmed" }, robots: { index: false, follow: false } };
 export default function NewsletterConfirmed(){
  return <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0b1220] px-5 py-24 text-white">
  <div aria-hidden="true" className="absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-blue-500/20 blur-[100px]"/>

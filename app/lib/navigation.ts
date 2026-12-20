@@ -12,7 +12,7 @@ export const navLinks = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-type SectionPath = (typeof navLinks)[number]["href"];
+type SectionPath = string;
 
 export function sectionMetadata(
   path: SectionPath,
@@ -25,16 +25,17 @@ export function sectionMetadata(
     description,
     alternates: { canonical: url },
     openGraph: {
-      title,
+      title: `${title} | WebPulse Studio`,
       description,
       url,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "WebPulse Studio" }],
       siteName: "WebPulse Studio",
       locale: "en_GB",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: `${title} | WebPulse Studio`,
       description,
       images: ["/opengraph-image"],
     },

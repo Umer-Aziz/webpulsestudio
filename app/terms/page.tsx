@@ -1,13 +1,8 @@
-import type { Metadata } from "next";
+import { sectionMetadata } from "../lib/navigation";
 import Footer from "@/app/components/Footer";
 import LegalDocument, { LegalSection } from "@/app/components/LegalDocument";
 
-export const metadata: Metadata = {
-  title: "Terms of Service | Webpulse Studio",
-  description:
-    "Terms of Service for Webpulse Studio — the terms governing our web design and development services.",
-  robots: { index: true, follow: true },
-};
+export const metadata = sectionMetadata("/terms", "Terms of Service", "Read the terms governing WebPulse Studio’s website design, development and maintenance services.");
 
 const lastUpdated = "1 April 2025";
 

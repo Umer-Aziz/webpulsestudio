@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+import { sectionMetadata } from "../lib/navigation";
 import Footer from "@/app/components/Footer";
 import LegalDocument, { LegalSection } from "@/app/components/LegalDocument";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Webpulse Studio",
-  description: "Privacy Policy for Webpulse Studio — how we collect, use and protect your data.",
-  robots: { index: true, follow: true },
-};
+export const metadata = sectionMetadata("/privacy", "Privacy Policy", "Learn how WebPulse Studio collects, uses and protects your data, including website enquiries and newsletters.");
 
 const lastUpdated = "11 December 2026";
 

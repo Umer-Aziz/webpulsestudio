@@ -1,16 +1,16 @@
+import { PageSchema } from "@/app/components/StructuredData";
 import ExploreWebPulse from "@/app/components/ExploreWebPulse";
 import { sectionMetadata } from "@/app/lib/navigation";
 import Contact from "@/app/components/Contact";
 
-export const metadata = sectionMetadata(
-  "/contact",
-  "Contact WebPulse Studio",
-  "Tell us about your website or automation project, request a quote or book a free strategy call with our UK-based team. We work with businesses worldwide.",
-);
+const title = "Contact Our Web Design & AI Agency";
+const description = "Get a free strategy call or request a quote for your website, chatbot, AI agent or business automation project. Contact WebPulse Studio in Leeds, UK.";
+export const metadata = sectionMetadata("/contact", title, description);
 
 export default function ContactPage() {
   return (
     <>
+      <PageSchema path="/contact" title={title} description={description} pageType="ContactPage"/>
       <div data-tour="Contact|Ready to talk? Let us know what you want to build.">
         <Contact />
       </div>
