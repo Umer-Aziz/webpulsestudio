@@ -14,7 +14,7 @@
   transition: transform .32s ease-out;
   pointer-events: none;
   /* Keep the photograph's atmosphere, but feather its edges into the page. */
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 97%, transparent),
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 98%, transparent),
     linear-gradient(to bottom, transparent, #000 7%, #000 91%, transparent);
   mask-composite: intersect;
 }
@@ -53,9 +53,9 @@
 }
 .screen {
   position: absolute;
-  left: 39%;
+  left: 37%;
   top: 14%;
-  width: 42%;
+  width: 38%;
   height: 64%;
   transform-origin: left top;
   transform-style: preserve-3d;
@@ -87,13 +87,13 @@
 .screen[data-position="1"] {
   z-index: 2;
   opacity: .64;
-  transform: translate3d(53%,4%,-8px) rotateY(-11deg) rotateZ(-4deg) scale(.84);
+  transform: translate3d(49%,5%,-8px) rotateY(-11deg) rotateZ(-4deg) scale(.80);
   filter: saturate(.67);
 }
 .screen[data-position="2"] {
   z-index: 1;
-  opacity: .40;
-  transform: translate3d(88%,10%,-16px) rotateY(-11deg) rotateZ(-4deg) scale(.66);
+  opacity: .50;
+  transform: translate3d(96%,11%,-16px) rotateY(-11deg) rotateZ(-4deg) scale(.61);
   filter: saturate(.48);
 }
 .chrome {
