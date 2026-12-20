@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Project } from "./showcase";
+import c from "./CareOrbit.module.css";
 import f from "./family.module.css";
 
 type Step = { label: string; title: string; description: string; icon: "search" | "web" | "calendar" | "check" | "pin" | "phone" | "shield" | "refresh" | "backup" | "activity" };
@@ -74,8 +75,51 @@ function JourneyScene({ step, index, project }: {step:Step;index:number;project:
 function SeoScene({index}: {index:number}) {
   return <div className={f.seoScene} aria-hidden="true"><div className={f.mapRoads}><i/><i/><i/><i/><i/></div><div className={f.mapScan}/>{[0,1,2,3].map(i=><span key={i} className={f.mapPin} data-active={index===i}><Icon name="pin"/></span>)}<div className={f.mapBusiness}><Icon name="pin"/><strong>Your business</strong><span>Illustrative local network</span></div></div>;
 }
-function CareScene({index,steps}: {index:number;steps:Step[]}) {
-  return <div className={f.careScene} aria-hidden="true">{steps.map((step,i)=><div className={f.careTile} data-active={index===i} key={step.label}><Icon name={step.icon}/><strong>{step.label}</strong><span>{i===index?"Review focus":"Monthly care"}</span><div className={f.careTrack}><i/></div></div>)}</div>;
+const careIcons = [
+  "M6 10h12a2 2 0 0 1 2 2v8H4v-8a2 2 0 0 1 2-2ZM7 10V7a5 5 0 0 1 10 0v3m-5 4v2",
+  "M6 19a5 5 0 0 1-1-9.9 7 7 0 0 1 13.6 1.4A4.25 4.25 0 0 1 18 19Z",
+  "M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5",
+  "M3 18a10 10 0 1 1 18 0M12 15l5-6M5 12l1 1m6-8v2m7 5-1 1M11 16a1 1 0 1 0 2 0 1 1 0 1 0-2 0",
+];
+const heartbeat = "M1 40H98l7-8 10 17 13-40 17 64 12-40 7 7h94";
+
+function CareScene() {
+  const steps = journeys["website-maintenance"];
+  const [active, setActive] = useState<number | null>(null);
+  const detail = active === null ? null : steps[active];
+
+  return (
+    <div className={c.scene} role="group" aria-label="Website care tips"
+      onKeyDown={e => { if (e.key === "Escape") setActive(null); }}>
+      <div className={c.stage}>
+        <Image src="/care/pulse-shield.webp" alt="" width={960} height={960}
+          className={c.crystal} priority unoptimized draggable={false} />
+        <svg className={c.pulse} viewBox="0 0 260 82" aria-hidden="true" fill="none"
+          strokeLinejoin="round" strokeLinecap="round">
+          <path d={heartbeat} stroke="#00defb" strokeWidth="6" />
+          <path d={heartbeat} stroke="white" strokeWidth="3" />
+          <path className={c.signal} d={heartbeat} stroke="white" strokeWidth="5" pathLength="100" />
+        </svg>
+        <div className={c.orbit}>
+          {steps.map((item, i) => (
+            <button type="button" key={item.label} className={c.node}
+              aria-label={item.label} aria-controls="care-tip" aria-pressed={active === i}
+              onPointerEnter={e => { if (e.pointerType === "mouse") setActive(i); }}
+              onFocus={e => { if (e.currentTarget.matches(":focus-visible")) setActive(i); }}
+              onClick={() => setActive(i)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+                <path d={careIcons[i]} />
+              </svg>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div id="care-tip" className={c.tip} aria-live="polite" aria-atomic="true">
+        {detail ? <><strong>{detail.label} · </strong>{detail.description}</> : "Select an icon for a maintenance tip."}
+      </div>
+    </div>
+  );
 }
 function InteractiveScene({slug,project}: {slug:string;project:Project}) {
   const steps=journeys[slug];
@@ -87,16 +131,17 @@ function InteractiveScene({slug,project}: {slug:string;project:Project}) {
   useEffect(()=>{if(!playing)return;const timer=window.setTimeout(()=>setIndex(i=>wrapIndex(i,1,steps.length)),ROTATION_MS);return()=>clearTimeout(timer);},[playing,index,steps.length]);
   const move=(delta:number)=>setIndex(i=>wrapIndex(i,delta,steps.length));
   const keyNav=(e:KeyboardEvent<HTMLDivElement>)=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}};
-  const isSeo=slug==="local-seo",isCare=slug==="website-maintenance";
-  return <div ref={root} className={f.interactive} data-playing={playing} role="region" aria-label={isSeo?"Local search illustration":isCare?"Website care illustration":"Illustrative customer journey"} aria-roledescription="carousel" onKeyDown={keyNav} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocus(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}}>
-    <div className={f.sceneHeader}><span>{isSeo?"Local SEO radar":isCare?"Website health dashboard":"Customer journey"}</span><span>Illustrative demo</span></div>
-    {isSeo?<SeoScene index={index}/>:isCare?<CareScene index={index} steps={steps}/>:<JourneyScene step={step} index={index} project={project}/>}
+  const isSeo=slug==="local-seo";
+  return <div ref={root} className={f.interactive} data-playing={playing} role="region" aria-label={isSeo?"Local search illustration":"Illustrative customer journey"} aria-roledescription="carousel" onKeyDown={keyNav} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocus(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}}>
+    <div className={f.sceneHeader}><span>{isSeo?"Local SEO radar":"Customer journey"}</span><span>Illustrative demo</span></div>
+    {isSeo?<SeoScene index={index}/>:<JourneyScene step={step} index={index} project={project}/>}
     <div className={f.stepCopy}><div className={f.stepTextStack}>{steps.map((item,i)=><div key={item.label} data-active={i===index} aria-hidden={i!==index} className={f.stepText}><h3>{item.title}</h3><p>{item.description}</p></div>)}</div></div>
     <div className={f.stepTabs} aria-label="Choose a step">{steps.map((item,i)=><button type="button" key={item.label} aria-pressed={index===i} onClick={()=>setIndex(i)}><span>{item.label}</span><i key={i===index?`${i}-active`:`${i}-idle`} data-running={playing&&i===index}/></button>)}</div>
     <div className={f.sceneControls}><span aria-live={playing?"off":"polite"}>{String(index+1).padStart(2,"0")} / {String(steps.length).padStart(2,"0")}</span><div><button type="button" onClick={()=>move(-1)} aria-label="Previous step"><Icon name="left"/></button><button type="button" onClick={()=>setPaused(v=>!v)} aria-label={paused?"Play steps":"Pause steps"} aria-pressed={paused}><Icon name={paused?"play":"pause"}/></button><button type="button" onClick={()=>move(1)} aria-label="Next step"><Icon name="right"/></button></div></div>
   </div>;
 }
 export default function DestinationExperience({slug,project}: {slug:string;project:Project}) {
+  if(slug==="website-maintenance") return <CareScene />;
   if(cityArt[slug])return <CityScene slug={slug} project={project}/>;
   if(journeys[slug])return <InteractiveScene slug={slug} project={project}/>;
   return null;

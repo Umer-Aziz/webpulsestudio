@@ -112,7 +112,7 @@ export default function ExploreDestination({
                   {feature.title[0]} <span>{feature.title[1]}.</span>
                 </h1>
               </div>
-              <p>{feature.intro}</p>
+              <p>{care ? "Keep your site secure, up to date and running smoothly." : feature.intro}</p>
               <div className={s.actions}>
                 {city ? (
                   <>
