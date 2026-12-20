@@ -93,7 +93,6 @@ function CareScene() {
     <div className={c.scene} role="group" aria-label="Website care tips"
       onKeyDown={e => { if (e.key === "Escape") setActive(null); }}>
       <div className={c.stage} data-paused={paused}>
-        <div className={c.rear} aria-hidden="true" />
         <Image src="/care/pulse-shield.webp" alt="" width={960} height={960}
           className={c.crystal} priority unoptimized draggable={false} />
         <svg className={c.pulse} viewBox="0 0 260 82" aria-hidden="true" fill="none"
@@ -102,19 +101,21 @@ function CareScene() {
           <path d={heartbeat} stroke="white" strokeWidth="3" />
           <path className={c.signal} d={heartbeat} stroke="white" strokeWidth="5" pathLength="100" />
         </svg>
-        <div className={c.orbit}>
-          {steps.map((item, i) => (
-            <button type="button" key={item.label} className={c.node}
-              aria-label={item.label} aria-controls="care-tip" aria-pressed={active === i}
-              onPointerEnter={e => { if (e.pointerType === "mouse") setActive(i); }}
-              onFocus={e => { if (e.currentTarget.matches(":focus-visible")) setActive(i); }}
-              onClick={() => setActive(i)}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-                strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
-                <path d={careIcons[i]} />
-              </svg>
-            </button>
-          ))}
+        <div className={c.track}>
+          <div className={c.orbit}>
+            {steps.map((item, i) => (
+              <button type="button" key={item.label} className={c.node}
+                aria-label={item.label} aria-controls="care-tip" aria-pressed={active === i}
+                onPointerEnter={e => { if (e.pointerType === "mouse") setActive(i); }}
+                onFocus={e => { if (e.currentTarget.matches(":focus-visible")) setActive(i); }}
+                onClick={() => setActive(i)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                  strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+                  <path d={careIcons[i]} />
+                </svg>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
       <button type="button" className={c.motion} onClick={() => setPaused(value => !value)}
