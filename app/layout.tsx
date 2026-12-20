@@ -4,7 +4,6 @@ import Script from "next/script";
 import WebsiteAssistant from "@/app/components/WebsiteAssistant";
 import Navbar from "@/app/components/Navbar";
 import BackToTop from "@/app/components/BackToTop";
-import StructuredData from "@/app/components/StructuredData";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { navLinks, siteUrl } from "./lib/navigation";
@@ -28,33 +27,39 @@ const legacySections = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Webpulse Studio | Web Design & AI Automation Worldwide",
-    template: "%s | Webpulse Studio",
+    default: "Web Design & AI Automation Agency UK | WebPulse Studio",
+    template: "%s | WebPulse Studio",
   },
   description:
-    "Web design, AI agents, chatbots and business automation for businesses worldwide. UK-based in Leeds, Yorkshire. Book a free strategy call.",
-  authors: [{ name: "Webpulse Studio" }],
-  creator: "Webpulse Studio",
-  publisher: "Webpulse Studio",
+    "WebPulse Studio is a Leeds-based web design and AI automation agency serving UK and worldwide businesses. Websites from £499, AI agents, chatbots and workflows.",
+  authors: [{ name: "WebPulse Studio" }],
+  creator: "WebPulse Studio",
+  publisher: "WebPulse Studio",
   alternates: {
-    canonical: siteUrl,
+    canonical: siteUrl + "/",
   },
   openGraph: {
-    title: "Webpulse Studio | Web Design & AI Automation Worldwide",
+    title: "Web Design & AI Automation Agency UK | WebPulse Studio",
     description:
-      "Custom websites, AI agents and business automation for businesses worldwide. UK-based digital agency in Leeds. Free strategy call.",
+      "WebPulse Studio is a Leeds-based web design and AI automation agency serving UK and worldwide businesses. Websites from £499, AI agents, chatbots and workflows.",
     type: "website",
-    url: siteUrl,
+    url: siteUrl + "/",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "WebPulse Studio – web design and AI automation" }],
     locale: "en_GB",
-    siteName: "Webpulse Studio",
+    siteName: "WebPulse Studio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webpulse Studio | Web Design & AI Automation Worldwide",
+    title: "Web Design & AI Automation Agency UK | WebPulse Studio",
     description:
-      "Custom websites, AI agents and business automation for businesses worldwide. UK-based studio. Free strategy call.",
+      "WebPulse Studio is a Leeds-based web design and AI automation agency serving UK and worldwide businesses. Websites from £499, AI agents, chatbots and workflows.",
     images: ["/opengraph-image"],
-    creator: "@webpulsestudio",
+    creator: "@webpulse_studio",
+  },
+  // Optional ownership tokens, supplied by the verified webmaster account.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION && { google: process.env.GOOGLE_SITE_VERIFICATION }),
+    ...(process.env.BING_SITE_VERIFICATION && { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }),
   },
   robots: {
     index: true,
@@ -69,9 +74,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/brand-mark.png", type: "image/png", sizes: "512x512" },
     ],
-    shortcut: "/favicon.svg",
+    shortcut: "/favicon.ico",
+    apple: "/brand-mark.png",
   },
 };
 
@@ -117,7 +124,6 @@ export default function RootLayout({
       <body className="antialiased overflow-x-hidden" suppressHydrationWarning>
         <Analytics />
         <SpeedInsights />
-        <StructuredData />
         <CurrencyProvider>
         <Navbar />
         {children}

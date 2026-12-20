@@ -5,11 +5,12 @@ import ExploreWebPulse from "@/app/components/ExploreWebPulse";
 import SectionMotion from "@/app/components/SectionMotion";
 import TourCompanion from "@/app/components/TourCompanion";
 import Footer from "@/app/components/Footer";
-import { HomePageSchema } from "@/app/components/StructuredData";
+import StructuredData, { HomePageSchema } from "@/app/components/StructuredData";
 
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <HomePageSchema />
       <main>
         <SectionMotion />
