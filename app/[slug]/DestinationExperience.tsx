@@ -85,13 +85,14 @@ const heartbeat = "M1 40H98l7-8 10 17 13-40 17 64 12-40 7 7h94";
 
 function CareScene() {
   const steps = journeys["website-maintenance"];
+  const [paused, setPaused] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const detail = active === null ? null : steps[active];
 
   return (
     <div className={c.scene} role="group" aria-label="Website care tips"
       onKeyDown={e => { if (e.key === "Escape") setActive(null); }}>
-      <div className={c.stage}>
+      <div className={c.stage} data-paused={paused}>
         <div className={c.rear} aria-hidden="true" />
         <Image src="/care/pulse-shield.webp" alt="" width={960} height={960}
           className={c.crystal} priority unoptimized draggable={false} />
@@ -116,6 +117,12 @@ function CareScene() {
           ))}
         </div>
       </div>
+      <button type="button" className={c.motion} onClick={() => setPaused(value => !value)}
+        aria-label={paused ? "Play orbit" : "Pause orbit"}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d={paused ? "M6 3v18l15-9Z" : "M6 4h4v16H6ZM14 4h4v16h-4Z"} />
+        </svg>
+      </button>
       <div id="care-tip" className={c.tip} aria-live="polite" aria-atomic="true">
         {detail ? <><strong>{detail.label} · </strong>{detail.description}</> : "Select an icon for a maintenance tip."}
       </div>
