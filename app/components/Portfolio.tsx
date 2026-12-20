@@ -44,26 +44,26 @@ function CinematicLens() {
         e.currentTarget.style.removeProperty("--pan-y");
       }}>
       <div className={lens.world} aria-hidden="true">
-        <div className={lens.ground}/>
+        <Image className={lens.stageArt} src="/portfolio/projection-stage.webp" alt="" fill sizes="(max-width: 640px) 100vw, 720px" priority unoptimized draggable={false}/>
         <svg className={lens.power} viewBox="0 0 600 300" fill="none" preserveAspectRatio="none">
-          <path d="M0 218H49l7-9 8 17 10-35 12 49 12-31 8 9h53" stroke="#65cfff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" opacity=".25"/>
-          <path d="M0 218H49l7-9 8 17 10-35 12 49 12-31 8 9h53" stroke="#1faefb" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round"/>
-          <path className={lens.signal} d="M0 218H49l7-9 8 17 10-35 12 49 12-31 8 9h53" pathLength="100" stroke="#eaffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M0 237H32l5-5 5 10 7-27 9 40 9-24 6 6H104" stroke="#45dfff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" opacity=".4"/>
+          <path d="M0 237H32l5-5 5 10 7-27 9 40 9-24 6 6H104" stroke="#d4ffff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
+          <path className={lens.signal} d="M0 237H32l5-5 5 10 7-27 9 40 9-24 6 6H104" pathLength="100" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
         <div key={index} className={lens.beam}/>
-        <div className={lens.optic}>
-          <Image src="/portfolio/projection-lens.webp" alt="" width={602} height={640} sizes="(max-width: 640px) 135px, 220px" priority unoptimized draggable={false}/>
-        </div>
         <div className={lens.screens}>
           {projectionProjects.map((slug, i) => {
             const position = (i - index + projectionProjects.length) % projectionProjects.length;
             return (
               <div key={slug} className={lens.screen} data-position={position}>
-                <div className={lens.chrome}><i/><i/><i/><span/></div>
-                <div className={lens.preview}>
-                  <Image src={`/portfolio/${slug}.webp`} alt="" fill sizes="(max-width: 640px) 220px, 420px" unoptimized draggable={false} className={lens.screenshot}/>
+                <div className={lens.panel}>
+                  <div className={lens.chrome}><i/><i/><i/><span/></div>
+                  <div className={lens.preview}>
+                    <Image src={`/portfolio/${slug}.webp`} alt="" fill sizes="(max-width: 640px) 175px, 350px" unoptimized draggable={false} className={lens.screenshot}/>
+                  </div>
+                  <div className={lens.glint}/>
                 </div>
-                <div className={lens.reflection}/>
+                <div className={lens.reflection} style={{backgroundImage: `url("/portfolio/${slug}.webp")`}}/>
               </div>
             );
           })}
@@ -89,7 +89,7 @@ export default function Portfolio() {
         <div className="absolute right-0 top-0 h-[340px] w-[52%] bg-[radial-gradient(ellipse_at_top_right,#92c4ff70,transparent_72%)]"/>
         <div className="absolute left-[27%] top-[40%] h-[300px] w-[85%] -rotate-12 rounded-[32px] border border-white/45 bg-gradient-to-br from-white/55 to-[#97bdec]/25 shadow-[0_30px_70px_#3469b820]"/>
       </div>
-      <div className="relative mb-7 grid items-center gap-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-2">
+      <div className="relative mb-7 grid items-center gap-3 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-1">
       <header className="relative min-w-0 max-w-4xl"><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Our work</span><h1 className="mt-6 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Selected concepts.<span className="block text-[#0647ed]">Built to perform.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">Explore how we turn distinct business identities into digital experiences built around their customers.</p></header>
       <CinematicLens/>
       </div>
