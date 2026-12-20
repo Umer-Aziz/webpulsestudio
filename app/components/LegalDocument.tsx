@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 type Kind = "terms" | "privacy";
 type SearchResult = { id: string; label: string; count: number };
@@ -22,6 +22,79 @@ function Icon({ name, className = "h-4 w-4" }: { name: "search" | "link" | "chec
     document: "M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6",
   };
   return <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>;
+}
+
+// Decorative, original illustrations. All document controls and legal text remain outside the artwork.
+function LegalHeroIllustration({ kind }: { kind: Kind }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const id = useId();
+  const glass = `${id}-glass`, blue = `${id}-blue`;
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => { if (entry) node.dataset.playing = entry.isIntersecting ? "true" : "false"; }, { rootMargin: "40px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return <div ref={ref} aria-hidden="true" className="wp-legal-art pointer-events-none relative mx-auto w-full max-w-[370px] min-w-0 select-none">
+    <svg viewBox="0 0 360 198" width="360" height="198" fill="none" className="block h-auto w-full overflow-visible">
+      <defs>
+        <linearGradient id={glass} x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#ffffff" stopOpacity=".97"/><stop offset="1" stopColor="#c1daf8" stopOpacity=".82"/></linearGradient>
+        <linearGradient id={blue} x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#6bb8ff"/><stop offset=".64" stopColor="#236be5"/><stop offset="1" stopColor="#0647ed"/></linearGradient>
+      </defs>
+      {kind === "privacy" ? <>
+        {/* Connected data nodes feeding a protected core; no real data or status is implied. */}
+        <path d="M62 49H106Q120 49 120 63V75H143M70 128H106Q120 128 120 114V100H143M222 87H252Q263 87 263 70V61H287M222 115H252Q263 115 263 133V145H287" stroke="#769ccb" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="5 6" opacity=".65"/>
+        <path className="wp-art-flow" d="M62 49H106Q120 49 120 63V75H143M70 128H106Q120 128 120 114V100H143M222 87H252Q263 87 263 70V61H287M222 115H252Q263 115 263 133V145H287" stroke="#0647ed" strokeWidth="2.8" strokeLinecap="round" strokeDasharray="9 46"/>
+        <g className="wp-art-float wp-art-offset" >
+          <rect x="15" y="24" width="66" height="49" rx="12" fill={`url(#${glass})`} stroke="white" strokeWidth="1.6"/>
+          <circle cx="32" cy="43" r="6" fill="#5f9de8"/><path d="M44 39h24M44 47h15M26 60h42" stroke="#78a1d0" strokeWidth="3" strokeLinecap="round"/>
+          <rect x="24" y="104" width="68" height="47" rx="12" fill={`url(#${glass})`} stroke="white" strokeWidth="1.6"/>
+          <path d="M36 119h43M36 128h29M36 137h20" stroke="#82a9d5" strokeWidth="3" strokeLinecap="round"/>
+          <circle className="wp-art-indicator" cx="78" cy="137" r="3.5" fill="#0647ed"/>
+        </g>
+        <g className="wp-art-float wp-art-offset-two">
+          <rect x="279" y="37" width="65" height="47" rx="12" fill={`url(#${glass})`} stroke="white" strokeWidth="1.6"/>
+          <path d="M292 51h39M292 60h28M292 69h35" stroke="#83a9d3" strokeWidth="3" strokeLinecap="round"/>
+          <rect x="281" y="123" width="61" height="45" rx="12" fill={`url(#${glass})`} stroke="white" strokeWidth="1.6"/>
+          <circle cx="298" cy="145" r="8" fill="#d1e3fc"/><path d="m294 145 3 3 5-6" stroke="#2d73d9" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/><path d="M312 139h17m-17 9h13" stroke="#83a9d3" strokeWidth="3" strokeLinecap="round"/>
+        </g>
+        <g className="wp-art-float wp-art-core">
+          <rect x="137" y="29" width="105" height="141" rx="22" fill="#93b7ea" opacity=".35" transform="rotate(9 189 99)"/>
+          <rect x="124" y="20" width="112" height="152" rx="24" fill={`url(#${glass})`} stroke="white" strokeWidth="1.8"/>
+          <rect x="134" y="31" width="92" height="130" rx="18" fill={`url(#${blue})`} stroke="#a6d2ff" strokeWidth="1.2"/>
+          <path d="M180 49 150 61v24c0 24 14 39 30 47 16-8 30-23 30-47V61l-30-12Z" fill="white" fillOpacity=".16" stroke="#eaf6ff" strokeWidth="2.8" strokeLinejoin="round"/>
+          <path className="wp-art-draw" pathLength="100" d="m164 88 11 12 21-24" stroke="white" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M144 141h72" stroke="#a8d2ff" strokeOpacity=".55" strokeWidth="1.5" strokeLinecap="round"/>
+          <rect className="wp-art-scan" x="142" y="41" width="76" height="2" rx="1" fill="#ddf3ff"/>
+          <circle className="wp-art-indicator" cx="180" cy="150" r="3" fill="#fff"/>
+        </g>
+      </> : <>
+        {/* Layered sheets with a drawn signature and a completing checkmark. */}
+        <path d="M24 67H90M18 101H78M39 137H100M264 45h59M276 95h65M257 151h68" stroke="#91b2db" strokeWidth="1.8" strokeDasharray="5 7" strokeLinecap="round"/>
+        <path className="wp-art-flow" d="M24 67H90M18 101H78M39 137H100M264 45h59M276 95h65M257 151h68" stroke="#4b8ae8" strokeWidth="2.4" strokeDasharray="8 46" strokeLinecap="round"/>
+        <g transform="rotate(-13 169 99)"><g className="wp-art-float wp-art-offset">
+          <rect x="100" y="30" width="131" height="144" rx="13" fill="#b2d0f4" stroke="white" strokeWidth="1.5"/>
+          <path d="M113 48h103M113 57h60" stroke="#e7f2ff" strokeWidth="2.5" strokeLinecap="round"/>
+        </g></g>
+        <g transform="rotate(11 202 97)"><rect x="137" y="21" width="132" height="150" rx="13" fill="#a1bfeb" fillOpacity=".7" stroke="white" strokeWidth="1.4"/></g>
+        <g className="wp-art-float wp-art-core">
+          <path d="M123 12h92l30 29v134a10 10 0 0 1-10 10H123a11 11 0 0 1-11-11V23a11 11 0 0 1 11-11Z" fill={`url(#${glass})`} stroke="white" strokeWidth="1.8"/>
+          <path d="M215 12v19a10 10 0 0 0 10 10h20" fill="#d0e3fa" stroke="#a5c5e9" strokeWidth="1.3"/>
+          <rect x="130" y="32" width="11" height="11" rx="3" fill="#427fe0"/><path d="m133 37 2 2 3-4" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M149 37h41M130 54h96" stroke="#1f61c6" strokeWidth="3" strokeLinecap="round" opacity=".7"/>
+          <path d="M130 69h94M130 80h78M130 91h94M130 102h65M130 113h84" stroke="#a1bddd" strokeWidth="3" strokeLinecap="round"/>
+          <path d="M130 135h94" stroke="#a1bddd" strokeWidth="1.2" strokeDasharray="3 5"/>
+          <path className="wp-art-draw" pathLength="100" d="M134 153c8-6 19-18 12-16-7 2-15 23-7 20 6-2 18-16 17-10-1 4-5 12 1 7 7-6 12-14 13-9 0 8 6 6 10 3 5-4 7-7 10-4 4 5 13 1 20-1" stroke="#0c55d6" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M130 164h83" stroke="#9bbce5" strokeWidth="1.4" strokeLinecap="round"/>
+          <g className="wp-art-badge">
+            <rect x="216" y="125" width="64" height="56" rx="17" fill={`url(#${blue})`} stroke="#d0e9ff" strokeWidth="1.6"/>
+            <path className="wp-art-check" pathLength="100" d="m233 153 10 10 20-23" stroke="white" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </g>
+        </g>
+      </>}
+    </svg>
+  </div>;
 }
 
 export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
@@ -167,13 +240,13 @@ export default function LegalDocument({ kind, lastUpdated, sections, children }:
     <div className="mx-auto max-w-[1180px]">
       <section className="wp-legal-hero relative isolate overflow-hidden rounded-[25px] border border-white/90 bg-white/60 p-5 shadow-[0_16px_40px_-34px_#315a90] sm:rounded-[32px] sm:p-8 lg:p-10">
         <div aria-hidden="true" className="wp-legal-ambient pointer-events-none absolute inset-0 -z-10"/>
-        <div className="relative grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="relative grid grid-cols-[minmax(0,1fr)_minmax(92px,34%)] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,36%)] sm:gap-5">
           <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-[.15em] text-[#1748a6]">WebPulse / Legal centre</p>
-            <h1 className="mt-3 text-[clamp(2.1rem,6vw,4.3rem)] font-black leading-[1.05] tracking-[-.05em] text-[#101828]">{kind === "terms" ? <>Terms of <span className="text-[#0647ed]">Service</span></> : <>Privacy <span className="text-[#0647ed]">Policy</span></>}</h1>
+            <h1 className="mt-3 text-[clamp(1.7rem,5.8vw,4.3rem)] font-black leading-[1.05] tracking-[-.05em] text-[#101828]">{kind === "terms" ? <>Terms of <span className="text-[#0647ed]">Service</span></> : <>Privacy <span className="text-[#0647ed]">Policy</span></>}</h1>
             <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600 sm:text-base">Last updated: {lastUpdated}</p>
           </div>
-          <div aria-hidden="true" className="wp-legal-symbol hidden h-24 w-24 items-center justify-center rounded-[24px] border border-white/80 bg-white/50 text-[#2362ce] shadow-[0_12px_30px_-22px_#315a90] sm:flex"><Icon name={kind === "terms" ? "document" : "shield"} className="h-12 w-12"/></div>
+          <LegalHeroIllustration kind={kind}/>
         </div>
         <div className="wp-legal-controls wp-legal-hero-rule relative mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#d4e2f2] pt-4">
           <nav aria-label="Legal documents" className="flex min-w-0 flex-wrap gap-1 rounded-xl bg-white/75 p-1">
@@ -211,7 +284,22 @@ export default function LegalDocument({ kind, lastUpdated, sections, children }:
     <style>{`
       .wp-legal-ambient{background:radial-gradient(ellipse at 87% 10%,rgba(103,162,244,.36),transparent 53%),linear-gradient(135deg,rgba(255,255,255,.8),rgba(199,220,246,.4));animation:wpLegalAmbient 10s ease-in-out 1 both}
       .wp-legal-hero-rule::before{content:"";pointer-events:none;position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 30%,#83b4fa 50%,transparent 70%);animation:wpLegalRule 2.8s ease-out 1 both}
-      .wp-legal-symbol{animation:wpLegalSymbol .75s cubic-bezier(.22,1,.36,1) both}
+      .wp-legal-art{filter:drop-shadow(0 12px 12px rgba(24,75,151,.13))}
+      .wp-legal-art .wp-art-float{transform-box:fill-box;transform-origin:center;animation:wpArtFloat 6s ease-in-out infinite}
+      .wp-legal-art .wp-art-offset{animation-delay:-1.8s}.wp-legal-art .wp-art-offset-two{animation-delay:-3.2s}
+      .wp-legal-art .wp-art-flow{animation:wpArtData 6s linear infinite}
+      .wp-legal-art .wp-art-indicator{animation:wpArtBlink 3s ease-in-out infinite}
+      .wp-legal-art .wp-art-draw,.wp-legal-art .wp-art-check{stroke-dasharray:100;stroke-dashoffset:0;animation:wpArtDraw 6s ease-in-out infinite}
+      .wp-legal-art .wp-art-check{animation-delay:1.2s}
+      .wp-legal-art .wp-art-scan{animation:wpArtScan 6s ease-in-out infinite}
+      .wp-legal-art .wp-art-badge{transform-box:fill-box;transform-origin:center;animation:wpArtConfirm 6s ease-in-out infinite}
+      .wp-legal-art[data-playing="false"] *{animation-play-state:paused!important}
+      @keyframes wpArtFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+      @keyframes wpArtData{to{stroke-dashoffset:-110}}
+      @keyframes wpArtBlink{0%,100%{opacity:.55}50%{opacity:1}}
+      @keyframes wpArtDraw{0%,8%{stroke-dashoffset:100;opacity:0}16%{opacity:1}43%,87%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+      @keyframes wpArtScan{0%,8%{transform:translateY(0);opacity:0}20%{opacity:.85}66%{transform:translateY(96px);opacity:.85}78%,100%{transform:translateY(96px);opacity:0}}
+      @keyframes wpArtConfirm{0%,25%,100%{transform:scale(1)}48%,67%{transform:scale(1.045)}}
       .wp-legal-main .wp-legal-section,.wp-legal-article [data-legal-extra]{scroll-margin-top:153px}
       .wp-legal-section-title{transition:color .25s ease}
       .wp-legal-section[data-legal-active] .wp-legal-section-title{color:#1748a6}
@@ -221,12 +309,11 @@ export default function LegalDocument({ kind, lastUpdated, sections, children }:
       ::highlight(webpulse-legal-search){background:#ffec99;color:#14233c}
       @keyframes wpLegalAmbient{0%{transform:translate3d(2%,0,0) scale(1.03)}100%{transform:translate3d(0,0,0) scale(1)}}
       @keyframes wpLegalRule{from{opacity:0;transform:translateX(-40%)}40%{opacity:.8}to{opacity:0;transform:translateX(40%)}}
-      @keyframes wpLegalSymbol{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
       @media(min-width:1024px){.wp-legal-main .wp-legal-section,.wp-legal-article [data-legal-extra]{scroll-margin-top:106px}}
       @media(hover:hover) and (pointer:fine){.wp-legal-interactive:hover{transform:translateY(-1px)}}
       .wp-legal-interactive:active{transform:scale(.98)}
-      @media(prefers-reduced-motion:reduce){.wp-legal-main *,.wp-legal-hero-rule::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.wp-legal-hero-rule::before{opacity:0}.wp-legal-interactive:active{transform:none!important}}
-      @media print{html:has(.wp-legal-main),body:has(.wp-legal-main){overflow:visible!important;background:white!important}body:has(.wp-legal-main)>:not(.wp-legal-main):not(:has(.wp-legal-main)){display:none!important}.wp-legal-main,.wp-legal-main *{animation:none!important;transition:none!important;box-shadow:none!important;color:#111!important;background:transparent!important;filter:none!important}.wp-legal-main{padding:0!important}.wp-legal-sidebar,.wp-legal-controls,.wp-legal-copy,.wp-legal-symbol,.wp-legal-ambient{display:none!important}.wp-legal-main .grid{display:block!important}.wp-legal-hero,.wp-legal-article{padding:0!important;border:0!important}.wp-legal-hero h1{font-size:25pt}.wp-legal-section{padding:12pt 0!important;break-inside:auto}.wp-legal-section h2{break-after:avoid}.wp-legal-article{font-size:11pt}.wp-legal-prose{font-size:11pt!important}.wp-legal-article [data-legal-match]{background:transparent!important}::highlight(webpulse-legal-search){background:transparent!important;color:#111!important}}
+      @media(prefers-reduced-motion:reduce){.wp-legal-main *,.wp-legal-hero-rule::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.wp-legal-hero-rule::before{opacity:0}.wp-legal-art .wp-art-draw,.wp-legal-art .wp-art-check{opacity:1;stroke-dashoffset:0}.wp-legal-art .wp-art-scan{opacity:0}.wp-legal-interactive:active{transform:none!important}}
+      @media print{html:has(.wp-legal-main),body:has(.wp-legal-main){overflow:visible!important;background:white!important}body:has(.wp-legal-main)>:not(.wp-legal-main):not(:has(.wp-legal-main)){display:none!important}.wp-legal-main,.wp-legal-main *{animation:none!important;transition:none!important;box-shadow:none!important;color:#111!important;background:transparent!important;filter:none!important}.wp-legal-main{padding:0!important}.wp-legal-sidebar,.wp-legal-controls,.wp-legal-copy,.wp-legal-art,.wp-legal-ambient{display:none!important}.wp-legal-main .grid{display:block!important}.wp-legal-hero,.wp-legal-article{padding:0!important;border:0!important}.wp-legal-hero h1{font-size:25pt}.wp-legal-section{padding:12pt 0!important;break-inside:auto}.wp-legal-section h2{break-after:avoid}.wp-legal-article{font-size:11pt}.wp-legal-prose{font-size:11pt!important}.wp-legal-article [data-legal-match]{background:transparent!important}::highlight(webpulse-legal-search){background:transparent!important;color:#111!important}}
     `}</style>
   </main>;
 }
