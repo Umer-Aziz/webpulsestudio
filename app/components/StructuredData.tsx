@@ -15,7 +15,7 @@ const organizationSchema = {
   "@type": "Organization",
   "@id": `${BASE_URL}/#organization`,
   name: "Webpulse Studio",
-  legalName: "Webpulse Studio Ltd",
+  legalName: "Aurapulse Ltd",
   url: BASE_URL,
   logo: {
     "@type": "ImageObject",
@@ -24,7 +24,7 @@ const organizationSchema = {
     contentUrl: LOGO_URL,
     width: 1200,
     height: 630,
-    caption: "Webpulse Studio — Web Design Agency Leeds",
+    caption: "Webpulse Studio — UK-based Web Design & AI Automation Agency",
   },
   image: { "@id": `${BASE_URL}/#logo` },
   email: EMAIL,
@@ -39,7 +39,7 @@ const organizationSchema = {
       "@type": "ContactPoint",
       email: EMAIL,
       contactType: "customer service",
-      areaServed: "GB",
+      areaServed: "Worldwide",
       availableLanguage: "English",
     },
   ],
@@ -60,7 +60,7 @@ const localBusinessSchema = {
   "@id": `${BASE_URL}/#business`,
   name: "Webpulse Studio",
   description:
-    "Professional web design agency based in Leeds, Yorkshire. We build fast, beautiful websites that convert visitors into customers for local businesses across Yorkshire and the UK.",
+    "UK-based web design and AI automation agency in Leeds, Yorkshire. We build high-performing websites and intelligent automation for businesses worldwide.",
   url: BASE_URL,
   email: EMAIL,
   image: LOGO_URL,
@@ -88,6 +88,7 @@ const localBusinessSchema = {
     },
   ],
   areaServed: [
+    "Worldwide",
     { "@type": "City", name: "Leeds" },
     { "@type": "City", name: "Bradford" },
     { "@type": "City", name: "Sheffield" },
@@ -125,7 +126,7 @@ const localBusinessSchema = {
         priceCurrency: "GBP",
         itemOffered: {
           "@type": "Service",
-          name: "Starter Website Design Leeds",
+          name: "Starter Website Design",
           description: "Professional 5-page website for solo founders and early-stage local businesses",
         },
       },
@@ -137,7 +138,7 @@ const localBusinessSchema = {
         priceCurrency: "GBP",
         itemOffered: {
           "@type": "Service",
-          name: "Business Website Design Leeds",
+          name: "Business Website Design",
           description: "Premium bespoke website for established businesses ready to scale enquiries",
         },
       },
@@ -149,8 +150,8 @@ const localBusinessSchema = {
         priceCurrency: "GBP",
         itemOffered: {
           "@type": "Service",
-          name: "Pro Website Design Leeds",
-          description: "Full performance website package for ambitious Yorkshire brands",
+          name: "Pro Website Design",
+          description: "Full performance website package for ambitious brands worldwide",
         },
       },
       {
@@ -161,7 +162,7 @@ const localBusinessSchema = {
         priceCurrency: "GBP",
         itemOffered: {
           "@type": "Service",
-          name: "Website Maintenance Leeds",
+          name: "Website Maintenance",
           description: "Ongoing website care plan keeping your site secure and up to date",
         },
       },
@@ -181,7 +182,7 @@ const websiteSchema = {
   url: BASE_URL,
   name: "Webpulse Studio",
   description:
-    "Web design agency Leeds & Yorkshire — custom websites that rank on Google and convert visitors into customers.",
+    "UK-based web design and AI automation agency serving businesses worldwide.",
   publisher: { "@id": `${BASE_URL}/#organization` },
   inLanguage: "en-GB",
   potentialAction: {
@@ -203,9 +204,9 @@ const webPageSchema = {
   "@type": "WebPage",
   "@id": `${BASE_URL}/#webpage`,
   url: BASE_URL,
-  name: "Webpulse Studio | Web Design Agency Leeds, Yorkshire",
+  name: "Webpulse Studio | Web Design & AI Automation Worldwide",
   description:
-    "Web design agency Leeds & Yorkshire. Custom websites from £499 that rank on Google, drive enquiries & convert visitors into customers.",
+    "UK-based digital studio serving businesses worldwide. Custom websites from £499, AI agents and business automation.",
   isPartOf: { "@id": `${BASE_URL}/#website` },
   about: { "@id": `${BASE_URL}/#business` },
   breadcrumb: {

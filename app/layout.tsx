@@ -27,11 +27,11 @@ const legacySections = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Webpulse Studio | Web Design & AI Automation Agency Leeds",
+    default: "Webpulse Studio | Web Design & AI Automation Worldwide",
     template: "%s | Webpulse Studio",
   },
   description:
-    "Web design, AI agents, chatbots and business automation for UK businesses. Based in Leeds, Yorkshire. Book a free strategy call.",
+    "Web design, AI agents, chatbots and business automation for businesses worldwide. UK-based in Leeds, Yorkshire. Book a free strategy call.",
   authors: [{ name: "Webpulse Studio" }],
   creator: "Webpulse Studio",
   publisher: "Webpulse Studio",
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     canonical: siteUrl,
   },
   openGraph: {
-    title: "Webpulse Studio | Web Design & AI Automation Agency Leeds",
+    title: "Webpulse Studio | Web Design & AI Automation Worldwide",
     description:
-      "Custom websites, AI agents and business automation for UK businesses. Leeds & Yorkshire web design agency. Free strategy call.",
+      "Custom websites, AI agents and business automation for businesses worldwide. UK-based digital agency in Leeds. Free strategy call.",
     type: "website",
     url: siteUrl,
     locale: "en_GB",
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webpulse Studio | Web Design & AI Automation Leeds",
+    title: "Webpulse Studio | Web Design & AI Automation Worldwide",
     description:
-      "Custom websites, AI agents and business automation for UK businesses. Free strategy call.",
+      "Custom websites, AI agents and business automation for businesses worldwide. UK-based studio. Free strategy call.",
     images: ["/opengraph-image"],
     creator: "@webpulsestudio",
   },

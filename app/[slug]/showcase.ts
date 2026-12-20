@@ -314,7 +314,7 @@ const features: Record<string, Feature> = {
     category: "Website care",
     title: ["Website", "maintenance"],
     intro:
-      "Keep your UK business website working after launch. Use this monthly checklist to catch broken journeys, outdated information and missed enquiries.",
+      "Keep your business website working after launch. Use this monthly checklist to catch broken journeys, outdated information and missed enquiries.",
     gallery: ["kyntr", "vellune", "lumaVale"],
     heading: "Run a monthly site check.",
     lead: "A shop can look fine while a size selector or delivery option has stopped working. Pick one complete customer journey and test it from beginning to end.",

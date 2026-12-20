@@ -34,7 +34,7 @@ export default async function Landing({ params }: Props) {
             ← Webpulse Studio
           </Link>
           <p className="mt-12 text-sm font-bold uppercase tracking-widest text-blue-700">
-            Webpulse Studio · UK
+            Webpulse Studio · UK-based · Worldwide
           </p>
           <h1 className="mt-4 text-4xl font-black text-slate-950 sm:text-6xl">
             {p.title}

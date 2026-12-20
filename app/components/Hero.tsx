@@ -41,13 +41,13 @@ export default function Hero(){
  {showIntro && <HeroLoader ready={robotReady}/>}
  <div className="pulse-hero-grid">
  <motion.div className="pulse-copy" initial={reduced?false:{opacity:0,y:22}} animate={{opacity:show?1:0,y:show?0:22}} transition={{duration:reduced?0:.55}}>
- <span className="pulse-kicker">✦ UK web design, AI & automation agency</span>
+ <span className="pulse-kicker">✦ UK-based web design, AI & automation agency</span>
  <h1 aria-label="Websites That Convert. AI That Works."><span aria-hidden="true" style={{color:"inherit",background:"none",WebkitTextFillColor:"currentColor"}}>{letters("Websites That Convert.",0)}</span>{" "}<span aria-hidden="true" style={{color:"#0647ed",background:"none",WebkitTextFillColor:"currentColor"}}>{letters("AI That Works.",22)}</span></h1>
- <p>We build high-performing websites, intelligent AI agents and business automations for ambitious UK businesses.</p>
+ <p>We build high-performing websites, intelligent AI agents and business automations for ambitious businesses worldwide.</p>
  <motion.div className="pulse-actions" initial={false} animate={{opacity:show?1:0,y:show?0:12}} transition={{duration:reduced?0:.4,delay:show&&!reduced?.65:0}}><motion.button style={reduced?{}:{x:bsx,y:bsy}} onPointerMove={e=>{if(reduced||e.pointerType!=="mouse")return;const r=e.currentTarget.getBoundingClientRect();bx.set((e.clientX-r.left-r.width/2)*.12);by.set((e.clientY-r.top-r.height/2)*.18);}} onPointerLeave={()=>{bx.set(0);by.set(0);}} onClick={openCalendly}>Get Your Free Quote ↗</motion.button><MotionLink style={reduced?{}:{x:asx,y:asy}} onPointerMove={e=>{if(reduced||e.pointerType!=="mouse")return;const r=e.currentTarget.getBoundingClientRect();ax.set((e.clientX-r.left-r.width/2)*.12);ay.set((e.clientY-r.top-r.height/2)*.18);}} onPointerLeave={()=>{ax.set(0);ay.set(0);}} href="/portfolio">▷ See Our Work</MotionLink></motion.div>
  <div className="pulse-benefits" style={{columnGap:"clamp(12px,2vw,28px)"}}>{[["01","Modern design","Built for your brand"],["02","Higher visibility","SEO-ready foundations"],["03","Smarter operations","AI and automation"]].map(([n,t,d])=><div key={n}><span style={{fontSize:"clamp(24px,2.1vw,36px)"}}>{n}</span><div><strong style={{fontSize:"clamp(14px,1.15vw,20px)"}}>{t}</strong><small style={{fontSize:"clamp(12px,1vw,17px)"}}>{d}</small></div></div>)}</div>
  
- <div className="pulse-note" style={{paddingTop:"clamp(22px,2vw,32px)",fontSize:"clamp(15px,1.2vw,21px)"}}><span>Designed in detail.</span> Built for ambitious UK businesses.</div>
+ <div className="pulse-note" style={{paddingTop:"clamp(22px,2vw,32px)",fontSize:"clamp(15px,1.2vw,21px)"}}><span>Designed in detail.</span> Built for ambitious businesses worldwide.</div>
  </motion.div>
  <motion.div className="pulse-stage" aria-label="Illustrative futuristic robot with fictional website concepts">
  <motion.div className="absolute inset-0" initial={reduced?false:{opacity:0,scale:.94,y:20}} animate={{opacity:show?1:0,scale:show?1:.94,y:show?0:20}} transition={{duration:reduced?0:.85,ease:"easeOut"}}><HeroRobot onReady={onRobotReady}/></motion.div>

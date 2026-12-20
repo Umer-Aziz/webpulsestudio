@@ -5,7 +5,7 @@ import Contact from "@/app/components/Contact";
 export const metadata = sectionMetadata(
   "/contact",
   "Contact WebPulse Studio",
-  "Tell us about your website or automation project, request a quote or book a free strategy call with our Leeds team.",
+  "Tell us about your website or automation project, request a quote or book a free strategy call with our UK-based team. We work with businesses worldwide.",
 );
 
 export default function ContactPage() {

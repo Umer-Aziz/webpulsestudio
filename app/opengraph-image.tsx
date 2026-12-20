@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Webpulse Studio — Web Design Agency Leeds, Yorkshire";
+export const alt = "Webpulse Studio — UK-based Web Design & AI Agency Serving Worldwide";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -103,7 +103,7 @@ export default function OgImage() {
               textTransform: "uppercase",
             }}
           >
-            Leeds
+            UK-based
           </div>
         </div>
 
@@ -118,7 +118,7 @@ export default function OgImage() {
             marginBottom: 16,
           }}
         >
-          Web Design Agency
+          Web Design & AI Automation
         </div>
         <div
           style={{
@@ -130,7 +130,7 @@ export default function OgImage() {
             color: "#3b82f6",
           }}
         >
-          Leeds, Yorkshire
+          Serving Businesses Worldwide
         </div>
 
         {/* Subtext */}
@@ -144,7 +144,7 @@ export default function OgImage() {
             lineHeight: 1.5,
           }}
         >
-          Fast, beautiful websites that convert visitors into paying customers.
+          High-performing websites and intelligent automation for ambitious businesses.
           No templates. No faff. Just results.
         </div>
 
@@ -162,7 +162,7 @@ export default function OgImage() {
         >
           {[
             { value: "£499", label: "Websites From" },
-            { value: "UK", label: "Business Focus" },
+            { value: "Worldwide", label: "Service Reach" },
             { value: "2–4 Weeks", label: "Typical Delivery" },
           ].map((stat, i) => (
             <div

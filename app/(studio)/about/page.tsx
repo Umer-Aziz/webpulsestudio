@@ -5,7 +5,7 @@ import About from "@/app/components/About";
 export const metadata = sectionMetadata(
   "/about",
   "About Our Leeds Studio",
-  "Meet WebPulse Studio and learn how our Leeds team designs and develops websites for growing businesses across the UK.",
+  "Meet WebPulse Studio and learn how our UK-based team designs and develops websites for growing businesses worldwide.",
 );
 
 export default function AboutPage() {

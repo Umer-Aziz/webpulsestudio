@@ -11,7 +11,7 @@ export default function ExploreWebPulse({
       id="explore"
       data-nav-theme="light"
       data-static-headings="true"
-      data-tour="Explore WebPulse|Explore our local services and practical guides."
+      data-tour="Explore WebPulse|Explore our services and practical guides."
       className="relative overflow-hidden bg-[#f5f9ff] px-4 py-10 text-slate-900 sm:px-8 lg:py-14"
     >
       <div
@@ -40,7 +40,7 @@ export default function ExploreWebPulse({
           {
             title: "Web Design",
             icon: "▣",
-            description: "Modern websites for businesses across Yorkshire.",
+            description: "Modern websites for businesses worldwide.",
             href: currentSection === "services" ? "#services" : "/services",
             slugs: [
               "web-design-leeds",

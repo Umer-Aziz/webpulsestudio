@@ -112,7 +112,7 @@ function ContactLine() {
           <span role="status" className={copyState==="idle"?"sr-only":"absolute bottom-full right-0 z-10 mb-1 w-max max-w-[180px] rounded-md bg-[#132b58] px-2 py-1 text-xs text-white shadow"}>{copyState==="copied"?"Copied":copyState==="error"?"Use the email link instead.":""}</span>
         </div>
       </div>
-      <div className="flex items-center gap-2 text-xs font-medium text-slate-600 sm:text-sm"><Icon name="pin" className="h-4 w-4 shrink-0 text-[#1748a6]"/>Leeds, Yorkshire, UK</div>
+      <div className="flex items-center gap-2 text-xs font-medium text-slate-600 sm:text-sm"><Icon name="pin" className="h-4 w-4 shrink-0 text-[#1748a6]"/>Leeds, Yorkshire, UK · Serving worldwide</div>
     </div>
     <div className="flex flex-wrap gap-1" aria-label="WebPulse social media">
       {social.map(s => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className={`wp-footer-action flex h-11 w-11 items-center justify-center rounded-full text-[#1748a6] hover:bg-white/85 hover:text-[#0647ed] ${lightFocus}`}>{s.icon}</a>)}

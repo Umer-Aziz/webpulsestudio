@@ -15,7 +15,7 @@ const badges = [
     ),
     platform: "Yorkshire Studio",
     value: "Leeds, UK",
-    sub: "Serving businesses nationwide",
+    sub: "Serving businesses worldwide",
     accent: "#4285F4",
   },
   {
@@ -87,7 +87,7 @@ export default function TrustBar(){
  const measure=()=>{const width=v.clientWidth;const length=g.offsetWidth;const pitch=length+width/3;t.style.setProperty("--ticker-pitch",pitch+"px");t.style.setProperty("--ticker-gap",width/3+"px");t.style.setProperty("--ticker-duration",pitch/65+"s");};
  measure();const observer=new ResizeObserver(measure);observer.observe(v);observer.observe(g);return ()=>observer.disconnect();
  },[]);
- const labels=["Leeds, UK","2–4 Week Delivery","UK Registered","SSL & GDPR","20% Founding Offer"];
+ const labels=["Leeds, UK · Worldwide","2–4 Week Delivery","UK Registered","SSL & GDPR","20% Founding Offer"];
  return <div className="bg-[#060c14] border-y border-white/10 px-4 py-3">
  <div className="mx-auto flex max-w-6xl items-center gap-3">
  <div ref={viewport} className="relative min-w-0 flex-1 overflow-hidden" style={{maskImage:"linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)"}}>

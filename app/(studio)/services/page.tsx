@@ -5,7 +5,7 @@ import Services from "@/app/components/Services";
 export const metadata = sectionMetadata(
   "/services",
   "Web Design and Development Services",
-  "Explore custom website design, mobile development, local SEO, booking automation and website maintenance for UK businesses.",
+  "Explore custom website design, mobile development, local SEO, booking automation and website maintenance for businesses worldwide.",
 );
 
 export default function ServicesPage() {
