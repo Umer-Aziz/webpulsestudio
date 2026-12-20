@@ -1,4 +1,5 @@
 "use client";
+import { useViewer } from "./useViewer";
 import Link from "next/link";
 import {useCurrency} from "./CurrencyProvider";
 
@@ -27,11 +28,12 @@ function footerApproaching(footer: Pick<DOMRect, "top" | "bottom"> | undefined, 
 }
 export default function WebsiteAssistant(){
 const {format,currency}=useCurrency();
-const [open,setOpen]=useState(false),[ready,setReady]=useState(false),[input,setInput]=useState("");
+const [open,setOpen]=useState(false),[input,setInput]=useState("");
 const [visible,setVisible]=useState(false),[dark,setDark]=useState(false),[room,setRoom]=useState(320);
 const [messages,setMessages]=useState<Message[]>([greeting]);
 const launcher=useRef<HTMLButtonElement>(null),close=useRef<HTMLButtonElement>(null),scroll=useRef<HTMLDivElement>(null);
-const gazeRef=useRef<HTMLDivElement>(null);const gaze=useCursorGaze(gazeRef,visible);const reduced=useReducedMotion();
+const ready=useViewer(visible);
+const gazeRef=useRef<HTMLDivElement>(null);const gaze=useCursorGaze(gazeRef,visible && ready);const reduced=useReducedMotion();
 useEffect(()=>{
  let frame=0;
  const update=()=>{
@@ -62,7 +64,6 @@ useEffect(()=>{
  window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule);window.visualViewport?.addEventListener("resize",schedule);window.visualViewport?.addEventListener("scroll",schedule);schedule();
  return()=>{observer.disconnect();resize.disconnect();cancelAnimationFrame(frame);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);window.visualViewport?.removeEventListener("resize",schedule);window.visualViewport?.removeEventListener("scroll",schedule)};
 },[]);
-useEffect(()=>{let alive=true;const init=()=>{if(!alive)return;if(!customElements.get("model-viewer")&&!document.getElementById("webpulse-model-viewer-script")){const s=document.createElement("script");s.id="webpulse-model-viewer-script";s.type="module";s.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js";document.head.appendChild(s)}customElements.whenDefined("model-viewer").then(()=>{if(alive)setReady(true)})};const timer=window.setTimeout(init,0);return()=>{alive=false;clearTimeout(timer)}},[]);
 useEffect(()=>{if(open){close.current?.focus()}},[open]);
 useEffect(()=>{if(open&&scroll.current)scroll.current.scrollTop=messages.length===1?0:scroll.current.scrollHeight},[messages,open]);
 function dismiss(){setOpen(false);launcher.current?.focus()}

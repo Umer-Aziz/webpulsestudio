@@ -1,10 +1,11 @@
 "use client";
+import { useViewer } from "./useViewer";
 
 import { modelAsset } from "../lib/modelAsset";
 import { createElement, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useCursorGaze } from "./useCursorGaze";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 type GuideTarget = { anchor: HTMLElement; boundary: HTMLElement; tip: string; side: number };
 type GuidePosition = { left: number; top: number; width: number; compact: boolean; visible: boolean };
@@ -47,7 +48,8 @@ export default function TourCompanion({ children }: { children: ReactNode }) {
   const gazeRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const [ready, setReady] = useState(false);
+  const near = useInView(root, { once: true, margin: "240px" });
+  const ready = useViewer(near);
   const [current, setCurrent] = useState<ActiveGuide | null>(null);
   const [show, setShow] = useState(false);
   const [finePointer, setFinePointer] = useState(false);
@@ -61,18 +63,6 @@ export default function TourCompanion({ children }: { children: ReactNode }) {
     return () => media.removeEventListener("change", update);
   }, []);
 
-  useEffect(() => {
-    let alive = true;
-    if (!customElements.get("model-viewer") && !document.getElementById("webpulse-model-viewer-script")) {
-      const script = document.createElement("script");
-      script.id = "webpulse-model-viewer-script";
-      script.type = "module";
-      script.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js";
-      document.head.appendChild(script);
-    }
-    customElements.whenDefined("model-viewer").then(() => { if (alive) setReady(true); });
-    return () => { alive = false; };
-  }, []);
 
   useEffect(() => {
     if (!ready || !root.current || !("IntersectionObserver" in window)) return;

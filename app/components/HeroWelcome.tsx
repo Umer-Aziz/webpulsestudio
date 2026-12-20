@@ -1,23 +1,21 @@
 "use client";
+import { useViewer } from "./useViewer";
 
 import { modelAsset } from "../lib/modelAsset";
 import {createElement,useEffect,useRef,useState} from "react";
-import {motion,useReducedMotion} from "framer-motion";
+import {motion,useReducedMotion,useInView} from "framer-motion";
 import {useCursorGaze} from "./useCursorGaze";
-function useViewer(){
- const [ready,setReady]=useState(false);
- useEffect(()=>{let alive=true;if(!customElements.get("model-viewer")&&!document.getElementById("webpulse-model-viewer-script")){const script=document.createElement("script");script.id="webpulse-model-viewer-script";script.type="module";script.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js";document.head.appendChild(script)}customElements.whenDefined("model-viewer").then(()=>{if(alive)setReady(true)});return()=>{alive=false}},[]);
- return ready;
-}
 export function HeroRobot({onReady}:{onReady?:()=>void}){
- const ref=useRef<HTMLDivElement>(null);const ready=useViewer();
+ const ref=useRef<HTMLDivElement>(null);const visible=useInView(ref);
+ const near=useInView(ref,{once:true,margin:"160px"});
+ const ready=useViewer(near);
  const [loaded,setLoaded]=useState(false);
  const reduced=useReducedMotion();
  useEffect(()=>{if(loaded)onReady?.()},[loaded,onReady]);
  const viewer=useRef<HTMLElement|null>(null);
  useEffect(()=>{if(!ready)return;const el=viewer.current;if(!el)return;const done=()=>setLoaded(true);el.addEventListener("load",done);if((el as HTMLElement & {loaded?:boolean}).loaded)done();return()=>el.removeEventListener("load",done)},[ready]);
  useEffect(()=>{
- if(!loaded||reduced)return;
+ if(!loaded||reduced||!visible)return;
  const el=viewer.current;if(!el)return;
  // model-viewer 4.4 exposes its Three.js scene through a private symbol.
  type Joint={rotation:{x:number;y:number;z:number}};
@@ -43,7 +41,7 @@ export function HeroRobot({onReady}:{onReady?:()=>void}){
  const reset=()=>{tx=0;ty=0;schedule()};
  window.addEventListener("pointermove",move,{passive:true});document.documentElement.addEventListener("pointerleave",reset);window.addEventListener("blur",reset);
  return()=>{cancelAnimationFrame(frame);window.removeEventListener("pointermove",move);document.documentElement.removeEventListener("pointerleave",reset);window.removeEventListener("blur",reset);head.rotation.x=rest.x;head.rotation.y=rest.y;scene?.queueRender?.()};
- },[loaded,reduced]);
+ },[loaded,reduced,visible]);
  return <div ref={ref} className="absolute inset-0 pointer-events-none" style={{overflow:"visible"}}>
  <div className="pulse-main-robot absolute inset-0">
  {ready&&createElement("model-viewer",{ref:viewer,src:modelAsset("/webpulse-hero-stream.glb"),"camera-target":"-0.10m 0.092m -0.070m","min-camera-orbit":"auto auto 0.5m",alt:"WebPulse silver and blue 3D robot","camera-orbit":"-73deg 92deg 2.45m","field-of-view":"18deg","min-field-of-view":"10deg","interpolation-decay":"180","environment-image":"/hero-studio.hdr",exposure:"1.12",loading:"eager",reveal:"auto","interaction-prompt":"none","shadow-intensity":"0",style:{width:"100%",height:"100%",opacity:loaded?1:0,transition:"opacity .6s",pointerEvents:"none"}})}
