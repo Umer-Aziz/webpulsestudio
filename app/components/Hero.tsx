@@ -2,9 +2,10 @@
 import { MotionLink } from "./MotionLink";
 import { HeroRobot } from "./HeroWelcome";
 import dynamic from "next/dynamic";
+import { useViewer } from "./useViewer";
 import Link from "next/link";
 import Image from "next/image";
-import { useRef, useState, useCallback, useEffect } from "react";
+import { useRef, useState, useCallback, useLayoutEffect } from "react";
 import { motion, useMotionValue, useSpring, useReducedMotion, useInView } from "framer-motion";
 import { openCalendly } from "@/app/lib/calendly";
 
@@ -16,29 +17,35 @@ let introPlayed = false;
 export default function Hero(){
  const [startRobot,setStartRobot]=useState(false);
  const [showIntro, setShowIntro] = useState(false);
- useEffect(() => {
-   if (introPlayed) {
-     const frame = requestAnimationFrame(() => setStartRobot(true));
-     return () => cancelAnimationFrame(frame);
+ const viewer=useViewer(showIntro);
+ const intro=useRef<HTMLDialogElement>(null);
+ const finishIntro=useCallback(()=>{
+   introPlayed=true;
+   intro.current?.close();
+   setShowIntro(false);
+   setStartRobot(true);
+ },[]);
+ useLayoutEffect(()=>{
+   const dialog=intro.current;
+   const entry=performance.getEntriesByType("navigation")[0];
+   if(introPlayed || !dialog?.showModal || !entry || new URL(entry.name).pathname!=="/" || location.hash){
+     setStartRobot(true);
+     return;
    }
-   // Next updates the fragment at navigation commit, after the first render.
-   const frame = requestAnimationFrame(() => {
-     introPlayed = true;
-     // The loader belongs to an initial homepage document, not internal navigation.
-     const initialNavigation = performance.getEntriesByType("navigation")[0];
-     if (initialNavigation && new URL(initialNavigation.name).pathname === "/" && !window.location.hash) setShowIntro(true);
-     else setStartRobot(true);
-   });
-   return () => cancelAnimationFrame(frame);
- }, []);
- const stageRef=useRef<HTMLDivElement>(null);
- const near=useInView(stageRef,{once:true,margin:"160px"});
- const finishIntro=useCallback(()=>{setShowIntro(false);setStartRobot(true)},[]);
- useEffect(()=>{
-   if(!showIntro||!near)return;
-   const timer=window.setTimeout(()=>setStartRobot(true),1200);
-   return ()=>window.clearTimeout(timer);
- },[showIntro,near]);
+   // Mark playback after commit so a Strict Mode effect replay is harmless.
+   const frame=requestAnimationFrame(()=>{introPlayed=true});
+   dialog.showModal();
+   setShowIntro(true);
+   const warmup=window.setTimeout(()=>setStartRobot(true),1200);
+   // Also dismiss if the loader bundle or WebGL never becomes ready.
+   const deadline=window.setTimeout(finishIntro,2000);
+   return ()=>{
+     cancelAnimationFrame(frame);
+     window.clearTimeout(warmup);
+     window.clearTimeout(deadline);
+     dialog.close();
+   };
+ },[finishIntro]);
  const reduced=useReducedMotion();
  const [robotReady,setRobotReady]=useState(false);
  const onRobotReady=useCallback(()=>setRobotReady(true),[]);
@@ -51,7 +58,11 @@ export default function Hero(){
  const bx=useMotionValue(0),by=useMotionValue(0),ax=useMotionValue(0),ay=useMotionValue(0);
  const bsx=useSpring(bx,{stiffness:180,damping:18}),bsy=useSpring(by,{stiffness:180,damping:18}),asx=useSpring(ax,{stiffness:180,damping:18}),asy=useSpring(ay,{stiffness:180,damping:18});
 
- return <section ref={heroRef} id="home" className="pulse-hero" data-inview={visible}>
+ return <>
+ <dialog ref={intro} aria-label="Welcome to WebPulse Studio" className="pulse-intro" onCancel={finishIntro}>
+   {showIntro && <HeroLoader viewer={viewer} onDone={finishIntro}/>}
+ </dialog>
+ <section ref={heroRef} id="home" className="pulse-hero" data-inview={visible}>
  <div className="pulse-hero-grid">
  <div className="pulse-copy">
  <span className="pulse-kicker">✦ UK-based web design, AI & automation agency</span>
@@ -62,13 +73,12 @@ export default function Hero(){
  
  <div className="pulse-note" style={{paddingTop:"clamp(22px,2vw,32px)",fontSize:"clamp(15px,1.2vw,21px)"}}><span>Designed in detail.</span> Built for ambitious businesses worldwide.</div>
  </div>
- <motion.div ref={stageRef} className="pulse-stage" aria-label="Illustrative futuristic robot with fictional website concepts">
- {near && showIntro && <HeroLoader ready={robotReady} onDone={finishIntro}/>}
+ <motion.div className="pulse-stage" aria-label="Illustrative futuristic robot with fictional website concepts">
  <motion.div className="absolute inset-0" initial={reduced?false:{opacity:0,scale:.94,y:20}} animate={{opacity:show&&!showIntro?1:0,scale:show?1:.94,y:show?0:20}} transition={{duration:reduced?0:.85,ease:"easeOut"}}>{startRobot && <HeroRobot onReady={onRobotReady}/>}</motion.div>
  <motion.div className="pulse-orbit" aria-hidden="true" initial={{opacity:0}} animate={{opacity:artworkReady?1:0}} transition={{delay:reduced?0:.45,duration:reduced?0:.5}} style={{visibility:artworkReady?"visible":"hidden"}}/>
  {panels.map((p,i)=><motion.div key={p.slug} className={`pulse-panel ${p.position}`} initial={{opacity:0,scale:.96}} animate={{opacity:artworkReady?1:0,scale:artworkReady?1:.96}} transition={{delay:artworkReady&&!reduced?.65+i*.22:0,duration:reduced?0:.65}}><div className="pulse-panel-float"><Image src={`/portfolio/${p.slug}.webp`} alt={`${p.name} fictional design concept`} width={768} height={512} sizes="(max-width: 900px) 36vw, (max-width: 1600px) 22vw, 352px"/><span>CONCEPT / {p.name}</span></div></motion.div>)}
  <motion.div className="pulse-stage-label" initial={{opacity:0}} animate={{opacity:artworkReady?1:0}} transition={{delay:artworkReady&&!reduced?1.2:0}}>WEBPULSE / DIGITAL EXPERIENCES</motion.div>
  </motion.div></div>
  <Link className="pulse-scroll" href="/portfolio">Explore our work <span aria-hidden="true">→</span></Link>
- </section>;
+ </section></>;
 }
