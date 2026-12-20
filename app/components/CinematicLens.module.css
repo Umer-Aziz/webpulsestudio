@@ -26,7 +26,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 2px #69deff) drop-shadow(0 0 5px #64d7ff);
+  filter: drop-shadow(0 0 2px #45d9ff9c) drop-shadow(0 0 5px #64dfff55);
   z-index: 1;
 }
 .signal {
@@ -162,7 +162,7 @@
 }
 @media (max-width: 640px) {
   .scene { margin: 0 auto; }
-  .power { filter: drop-shadow(0 0 2px #75d9ff); }
+  .power { filter: drop-shadow(0 0 2px #54dfff9c); }
   .panel { padding: 1px; }
   .motion { width: 30px; height: 30px; right: 1%; }
 }
