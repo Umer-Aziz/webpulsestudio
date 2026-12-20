@@ -64,7 +64,8 @@ function Related({ feature }: { feature: Feature }) {
                     width={1122}
                     height={1402}
                     sizes="(max-width: 680px) 92vw, (max-width: 1220px) 32vw, 395px"
-                    alt=""
+                    alt={image.alt}
+                    aria-hidden="true"
                   />
                 </div>
                 <div>

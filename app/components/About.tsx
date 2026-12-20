@@ -114,12 +114,12 @@ function Blueprint() {
       <motion.div initial={false} animate={layer(1,4,-18)} transition={{duration,ease}} className="absolute left-[16%] top-[25%] h-[49%] w-[73%]">
         <div className="h-full overflow-hidden rounded-xl border-[3px] border-white bg-white shadow-[0_22px_40px_-7px_#1a396c80] -rotate-[9deg] skew-y-[5deg]">
           <div className="flex h-[13%] items-center gap-1.5 bg-white px-2"><i className="h-1.5 w-1.5 rounded-full bg-blue-300"/><i className="h-1.5 w-1.5 rounded-full bg-slate-300"/><i className="h-1.5 w-1.5 rounded-full bg-slate-300"/><span className="mx-auto h-1.5 w-1/3 rounded bg-slate-200"/></div>
-          <div className="relative h-[87%] overflow-hidden"><Image src="/portfolio/advisory.webp" alt="" fill unoptimized sizes="(max-width: 640px) 270px, 510px" className="object-cover object-top"/></div>
+          <div className="relative h-[87%] overflow-hidden"><Image src="/portfolio/advisory.webp" alt="Sterling Advisory fictional consultancy website concept on desktop" fill unoptimized sizes="(max-width: 640px) 270px, 510px" className="object-cover object-top"/></div>
         </div>
       </motion.div>
       <motion.div initial={false} animate={layer(2,8,5)} transition={{duration,ease}} className="absolute bottom-[12%] right-[7%] h-[46%] w-[23%]">
         <div className="h-full rotate-6 overflow-hidden rounded-[13px] border-[4px] border-[#14233b] bg-white shadow-[0_10px_24px_#172d5550] sm:rounded-[20px]">
-          <div className="mx-auto my-1 h-1 w-1/3 rounded-full bg-slate-300"/><div className="relative h-[72%] overflow-hidden rounded-sm"><Image src="/portfolio/advisory.webp" alt="" fill unoptimized sizes="120px" className="object-cover object-left"/></div><div className="mx-1 mt-2 h-1 w-3/4 rounded bg-blue-300"/><div className="mx-1 mt-1 h-1 w-1/2 rounded bg-slate-200"/>
+          <div className="mx-auto my-1 h-1 w-1/3 rounded-full bg-slate-300"/><div className="relative h-[72%] overflow-hidden rounded-sm"><Image src="/portfolio/advisory.webp" alt="Sterling Advisory website concept on a mobile device" fill unoptimized sizes="120px" className="object-cover object-left"/></div><div className="mx-1 mt-2 h-1 w-3/4 rounded bg-blue-300"/><div className="mx-1 mt-1 h-1 w-1/2 rounded bg-slate-200"/>
         </div>
       </motion.div>
       <motion.div initial={false} animate={layer(3,-7,-7)} transition={{duration,ease}} className="absolute left-[5%] top-[9%] w-[43%] rounded-xl border border-white/90 bg-[#f7fbff]/95 p-2 shadow-[0_12px_30px_#315a9750] sm:p-3">

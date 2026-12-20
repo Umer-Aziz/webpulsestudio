@@ -13,6 +13,12 @@ type Group = {
   links: { slug: string; title: string }[];
 };
 
+const artDescriptions: Record<string, string> = {
+  design: "Glass WebPulse W connected to website design and interface illustrations",
+  automation: "Glass WebPulse W connected to workflow automation and application icons",
+  guides: "Glass WebPulse W connected to documents and resource illustrations",
+};
+
 export default function ServiceIndex({ groups, initial }: { groups: Group[]; initial: number }) {
   const [active, setActive] = useState(initial);
   const selected = groups[active];
@@ -51,7 +57,7 @@ export default function ServiceIndex({ groups, initial }: { groups: Group[]; ini
         <div className={s.visual} id="service-visual">
           <div className={s.art} aria-hidden="true">
             {groups.map((group, i) => (
-              <Image key={group.art} src={"/explore/" + group.art + ".webp"} alt=""
+              <Image key={group.art} src={"/explore/" + group.art + ".webp"} alt={artDescriptions[group.art] ?? group.title + " illustration"}
                 width={1200} height={800} unoptimized data-current={active === i} />
             ))}
             <svg viewBox="0 0 1536 1024" fill="none" stroke="white" strokeWidth="7" strokeLinecap="round">
