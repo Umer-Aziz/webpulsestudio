@@ -1,0 +1,103 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import type { Project } from "./showcase";
+import f from "./family.module.css";
+
+type Step = { label: string; title: string; description: string; icon: "search" | "web" | "calendar" | "check" | "pin" | "phone" | "shield" | "refresh" | "backup" | "activity" };
+const ROTATION_MS = 3000;
+const wrapIndex = (index: number, delta: number, count: number) => (index + delta + count) % count;
+const cityArt: Record<string, {name: string; theme: string; focus: string}> = {
+  "web-design-leeds": {name:"Leeds",theme:"leeds",focus:"Architecture & professional services"},
+  "web-design-sheffield": {name:"Sheffield",theme:"sheffield",focus:"Makers & specialist businesses"},
+  "web-design-bradford": {name:"Bradford",theme:"bradford",focus:"Retail & e-commerce"},
+  "web-design-york": {name:"York",theme:"york",focus:"Hospitality & independent businesses"},
+};
+const journeys: Record<string, Step[]> = {
+  "websites-for-plumbers": [
+    {label:"Discover",title:"Find a local plumber",description:"A clear service area and contact route help customers find the right business.",icon:"search"},
+    {label:"Explore",title:"Check services & availability",description:"Show working hours, emergency availability and the work you actually offer.",icon:"web"},
+    {label:"Enquire",title:"Request a quote or call",description:"Give urgent calls and planned jobs their own straightforward route.",icon:"phone"},
+    {label:"Confirm",title:"Make the next step clear",description:"Explain when the customer can expect a response and what happens next.",icon:"check"},
+  ],
+  "websites-for-restaurants": [
+    {label:"Discover",title:"Find tonight’s menu",description:"Make dishes, prices and opening hours easy to read on a phone.",icon:"search"},
+    {label:"Explore",title:"Choose a dinner time",description:"Show the available times and make another date easy to find.",icon:"calendar"},
+    {label:"Reserve",title:"Request a table",description:"Connect the reservation journey to the venue’s booking system.",icon:"web"},
+    {label:"Confirm",title:"Know the booking details",description:"Show the time, party size, address and how to change a reservation.",icon:"check"},
+  ],
+  "websites-for-dentists": [
+    {label:"Discover",title:"Find a suitable practice",description:"Explain appointment types and whether the practice accepts new patients.",icon:"search"},
+    {label:"Explore",title:"Meet the team & understand fees",description:"Provide clear practice information, fee guidance and accessibility details.",icon:"web"},
+    {label:"Enquire",title:"Request an appointment",description:"Keep the general enquiry simple, with contact details and preferred times.",icon:"calendar"},
+    {label:"Confirm",title:"Understand the next step",description:"Explain when reception will respond and where clinical questions should go.",icon:"check"},
+  ],
+  "local-seo": [
+    {label:"Discover",title:"Local search discovery",description:"Understand which searches and questions bring people to your business.",icon:"search"},
+    {label:"Listings",title:"Consistent business information",description:"Compare your name, address, phone and opening hours across your website and listings.",icon:"pin"},
+    {label:"Content",title:"Useful location and service pages",description:"Describe the area you serve and answer the questions nearby customers ask.",icon:"web"},
+    {label:"Measure",title:"Track useful customer actions",description:"Review calls, directions and completed enquiries instead of promising rankings.",icon:"activity"},
+  ],
+  "website-maintenance": [
+    {label:"Security",title:"Review the security of your site",description:"Check access, updates and the customer journeys that matter to your business.",icon:"shield"},
+    {label:"Backups",title:"Review the recovery plan",description:"Confirm who owns backups and when recovery was last tested.",icon:"backup"},
+    {label:"Updates",title:"Test changes before release",description:"Check a preview and verify the mobile menu, checkout and enquiry form after updates.",icon:"refresh"},
+    {label:"Performance",title:"Keep content and journeys current",description:"Review important pages, time-sensitive offers and links as part of regular care.",icon:"activity"},
+  ],
+};
+
+function Icon({name,className}:{name:Step["icon"]|"left"|"right"|"pause"|"play";className?:string}) {
+  const paths = {search:"M21 21l-5-5m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z",web:"M3 4h18v16H3zM3 8h18M6 6h1m2 0h1M6 12h12M6 16h8",calendar:"M3 6h18v15H3zM7 3v6m10-6v6M3 11h18",check:"m5 12 4 4L19 6",pin:"M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",phone:"M7 3H4v4c0 8 5 13 13 13h3v-4l-5-2-2 2c-3-1-4-2-5-5l2-2-3-6Z",shield:"M12 3 4 6v6c0 4 3 7 8 9 5-2 8-5 8-9V6l-8-3Zm-4 9 3 3 5-6",refresh:"M20 7a9 9 0 0 0-15-2L3 8m0-5v5h5m-4 9a9 9 0 0 0 15 2l2-3m0 5v-5h-5",backup:"M4 5c0-3 16-3 16 0v14c0 3-16 3-16 0Zm0 0c0 3 16 3 16 0M4 12c0 3 16 3 16 0",activity:"M3 12h5l3-7 4 14 3-7h3",left:"M20 12H4m7-7-7 7 7 7",right:"M4 12h16m-7-7 7 7-7 7",pause:"M9 5v14M15 5v14",play:"m8 5 12 7-12 7Z"};
+  return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true"><path d={paths[name]}/></svg>;
+}
+
+// The original concept artwork is shown as an illustration, never as a client case study.
+function CityScene({ slug, project }: { slug:string; project:Project }) {
+  const city=cityArt[slug];
+  const root=useRef<HTMLDivElement>(null);
+  useEffect(()=>{const node=root.current;if(!node||!("IntersectionObserver" in window))return;const observer=new IntersectionObserver(([entry])=>{if(entry)node.dataset.playing=entry.isIntersecting?"true":"false";},{rootMargin:"40px"});observer.observe(node);return()=>observer.disconnect();},[]);
+  return <div ref={root} className={f.cityScene} data-theme={city.theme}>
+    <div className={f.sceneHeader}><span><Icon name="pin"/>{city.name}, Yorkshire</span><span>Concept preview</span></div>
+    <div className={f.cityArt} aria-hidden="true">
+      <div className={f.cityGrid}/><div className={f.cityConnection}/><i className={f.cityPacket}/><i className={f.cityPacket}/>
+      <div className={f.cityForms}>{[0,1,2,3,4].map(i=><i key={i}><b/><b/><b/></i>)}</div>
+      <div className={f.cityBrowser}><div className={f.browserBar}><i/><i/><i/><span/></div><div className={f.cityImage}><Image src={project.src} alt="" fill sizes="(max-width: 700px) 55vw, 28vw" className={f.sceneImage}/></div></div>
+      <div className={f.cityMobile}><div className={f.mobileNotch}/><div className={f.cityMobileImage}><Image src={project.src} alt="" fill sizes="100px" className={f.sceneImage}/></div></div>
+    </div><div className={f.cityCaption}><strong>{city.focus}</strong><span>{project.name} · Fictional design concept</span></div>
+  </div>;
+}
+
+function JourneyScene({ step, index, project }: {step:Step;index:number;project:Project}) {
+  return <div className={f.journeyScene} aria-hidden="true"><div className={f.devicePreview}><div className={f.browserBar}><i/><i/><i/><span/></div><div className={f.deviceImage}><Image src={project.src} alt="" fill sizes="(max-width: 700px) 65vw, 30vw" className={f.sceneImage}/></div></div><div className={f.journeyRoute}/><div key={index} className={f.journeyCard}><div className={f.sceneIcon}><Icon name={step.icon}/></div><div><span>Illustrative journey</span><strong>{step.label}</strong><div className={f.miniLines}><i/><i/></div></div></div><div className={f.journeyMobile}><div className={f.journeyMobileImage}><Image src={project.src} alt="" fill sizes="100px" className={f.sceneImage}/></div><span><Icon name={step.icon}/></span></div></div>;
+}
+function SeoScene({index}: {index:number}) {
+  return <div className={f.seoScene} aria-hidden="true"><div className={f.mapRoads}><i/><i/><i/><i/><i/></div><div className={f.mapScan}/>{[0,1,2,3].map(i=><span key={i} className={f.mapPin} data-active={index===i}><Icon name="pin"/></span>)}<div className={f.mapBusiness}><Icon name="pin"/><strong>Your business</strong><span>Illustrative local network</span></div></div>;
+}
+function CareScene({index,steps}: {index:number;steps:Step[]}) {
+  return <div className={f.careScene} aria-hidden="true">{steps.map((step,i)=><div className={f.careTile} data-active={index===i} key={step.label}><Icon name={step.icon}/><strong>{step.label}</strong><span>{i===index?"Review focus":"Monthly care"}</span><div className={f.careTrack}><i/></div></div>)}</div>;
+}
+function InteractiveScene({slug,project}: {slug:string;project:Project}) {
+  const steps=journeys[slug];
+  const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),[visible,setVisible]=useState(false),[allowed,setAllowed]=useState(false),[focus,setFocus]=useState(false);
+  const root=useRef<HTMLDivElement>(null);
+  const playing=allowed&&visible&&!paused&&!focus;
+  const step=steps[index];
+  useEffect(()=>{const motion=window.matchMedia("(prefers-reduced-motion: no-preference)");const sync=()=>setAllowed(motion.matches&&!document.hidden);sync();motion.addEventListener("change",sync);document.addEventListener("visibilitychange",sync);const observer="IntersectionObserver" in window?new IntersectionObserver(([entry])=>setVisible(!!entry?.isIntersecting),{threshold:.12}):null;if(root.current&&observer)observer.observe(root.current);else setVisible(true);return()=>{observer?.disconnect();motion.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync);};},[]);
+  useEffect(()=>{if(!playing)return;const timer=window.setTimeout(()=>setIndex(i=>wrapIndex(i,1,steps.length)),ROTATION_MS);return()=>clearTimeout(timer);},[playing,index,steps.length]);
+  const move=(delta:number)=>setIndex(i=>wrapIndex(i,delta,steps.length));
+  const keyNav=(e:KeyboardEvent<HTMLDivElement>)=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}};
+  const isSeo=slug==="local-seo",isCare=slug==="website-maintenance";
+  return <div ref={root} className={f.interactive} data-playing={playing} role="region" aria-label={isSeo?"Local search illustration":isCare?"Website care illustration":"Illustrative customer journey"} aria-roledescription="carousel" onKeyDown={keyNav} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocus(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}}>
+    <div className={f.sceneHeader}><span>{isSeo?"Local SEO radar":isCare?"Website health dashboard":"Customer journey"}</span><span>Illustrative demo</span></div>
+    {isSeo?<SeoScene index={index}/>:isCare?<CareScene index={index} steps={steps}/>:<JourneyScene step={step} index={index} project={project}/>}
+    <div className={f.stepCopy}><div className={f.stepTextStack}>{steps.map((item,i)=><div key={item.label} data-active={i===index} aria-hidden={i!==index} className={f.stepText}><h3>{item.title}</h3><p>{item.description}</p></div>)}</div></div>
+    <div className={f.stepTabs} aria-label="Choose a step">{steps.map((item,i)=><button type="button" key={item.label} aria-pressed={index===i} onClick={()=>setIndex(i)}><span>{item.label}</span><i key={i===index?`${i}-active`:`${i}-idle`} data-running={playing&&i===index}/></button>)}</div>
+    <div className={f.sceneControls}><span aria-live={playing?"off":"polite"}>{String(index+1).padStart(2,"0")} / {String(steps.length).padStart(2,"0")}</span><div><button type="button" onClick={()=>move(-1)} aria-label="Previous step"><Icon name="left"/></button><button type="button" onClick={()=>setPaused(v=>!v)} aria-label={paused?"Play steps":"Pause steps"} aria-pressed={paused}><Icon name={paused?"play":"pause"}/></button><button type="button" onClick={()=>move(1)} aria-label="Next step"><Icon name="right"/></button></div></div>
+  </div>;
+}
+export default function DestinationExperience({slug,project}: {slug:string;project:Project}) {
+  if(cityArt[slug])return <CityScene slug={slug} project={project}/>;
+  if(journeys[slug])return <InteractiveScene slug={slug} project={project}/>;
+  return null;
+}

@@ -33,7 +33,7 @@ function Arrow({ back = false }: { back?: boolean }) {
   );
 }
 
-export default function ProjectGallery({ projects }: { projects: Project[] }) {
+export default function ProjectGallery({ projects, intervalMs = 5000, pauseOnHover = true }: { projects: Project[]; intervalMs?: number; pauseOnHover?: boolean }) {
   const [{ index, direction }, setSlide] = useState({ index: 0, direction: 0 });
   const [paused, setPaused] = useState(false);
   const [touching, setTouching] = useState(false);
@@ -88,12 +88,12 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
     };
   }, []);
 
-  const playing = autoplayAllowed && visible && !paused && !expanded && !touching && !hovering && !focused;
+  const playing = autoplayAllowed && visible && !paused && !expanded && !touching && (!pauseOnHover || !hovering) && !focused;
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setTimeout(() => step(1), 5000);
+    const timer = window.setTimeout(() => step(1), intervalMs);
     return () => window.clearTimeout(timer);
-  }, [playing, index, step]);
+  }, [playing, index, step, intervalMs]);
 
   function endTouch() {
     touch.current = null;

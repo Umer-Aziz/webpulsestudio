@@ -9,6 +9,9 @@ import Link from "next/link";
 import { MotionLink } from "./MotionLink";
 import { navLinks } from "@/app/lib/navigation";
 
+// Header-only: the shared footer navigation remains unchanged.
+const headerLinks = navLinks.flatMap<{ href: string; label: string }>(link => link.href === "/portfolio" ? [link, { href: "/blog", label: "Insights" }] : [link]);
+
 /* ─── Logo ──────────────────────────────────────────────────────── */
 function PulseLogo({
   onClick,
@@ -202,23 +205,23 @@ export default function Navbar() {
           : "bg-white/90 backdrop-blur-xl border border-blue-100"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-5">
         <div className="flex items-center justify-between h-14 lg:h-16">
           <PulseLogo onClick={(e) => followLink(e, "/")} />
 
           {/* Desktop nav */}
           <nav
-            className="hidden xl:flex items-center gap-4"
+            className="hidden xl:flex items-center gap-3 2xl:gap-4"
             aria-label="Main navigation"
           >
-            {navLinks.map((link) => (
+            {headerLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 prefetch={false}
                 aria-current={pathname === link.href ? "page" : undefined}
                 onClick={(e) => followLink(e, link.href)}
-                className="text-slate-700 hover:text-blue-700 text-sm font-medium transition-colors duration-200 relative group cursor-pointer"
+                className="text-slate-700 hover:text-blue-700 text-sm font-medium transition-colors duration-200 relative group cursor-pointer whitespace-nowrap"
               >
                 {link.label}
                 <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-[#3b82f6] transition-all duration-200 group-hover:w-full" />
@@ -284,7 +287,7 @@ export default function Navbar() {
             className="xl:hidden bg-white backdrop-blur-xl border-t border-blue-100 overflow-hidden"
           >
             <div className="max-h-[calc(100dvh-84px)] overflow-y-auto overscroll-contain px-5 py-5 flex flex-col gap-1">
-              {navLinks.map((link, i) => (
+              {headerLinks.map((link, i) => (
                 <MotionLink
                   key={link.href}
                   href={link.href}

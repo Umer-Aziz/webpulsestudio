@@ -1,4 +1,3 @@
-import SectionMotion from "../components/SectionMotion";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/Footer";
@@ -8,6 +7,8 @@ import { featureFor, projectFor, type Feature } from "./showcase";
 import ProjectGallery from "./ProjectGallery";
 import GuideChecklist from "./GuideChecklist";
 import s from "./destination.module.css";
+import f from "./family.module.css";
+import DestinationExperience from "./DestinationExperience";
 
 function Arrow({ down = false }: { down?: boolean }) {
   return (
@@ -31,7 +32,7 @@ function Related({ feature }: { feature: Feature }) {
   const city = feature.kind === "city";
   return (
     <section
-      className={s.related}
+      className={`${s.related} ${f.related}`} 
       data-nav-theme="light"
       aria-labelledby="related-title"
     >
@@ -94,14 +95,13 @@ export default function ExploreDestination({
   return (
     <>
       <Navbar />
-      <main className={s.page}>
-        <SectionMotion key={slug} />
+      <main className={`${s.page} ${f.page}`} data-static-headings="true" data-nav-theme="light">
         <section
           data-nav-theme="light"
-          className={s.hero}
+          className={f.hero}
         >
-          <div className={s.wrap + " " + s.heroGrid}>
-            <div className={s.copy}>
+          <div className={f.heroGrid}>
+            <div className={f.heroCopy}>
               <div>
                 <div className={s.eyebrow}>
                   <Link href="/#explore">Explore WebPulse</Link>
@@ -135,19 +135,26 @@ export default function ExploreDestination({
                 )}
               </div>
             </div>
-            <ProjectGallery
-              key={slug}
-              projects={feature.gallery.map(projectFor)}
-            />
+            <DestinationExperience key={slug} slug={slug} project={projectFor(feature.gallery[0])}/>
           </div>
+        </section>
+
+        <section className={f.galleryPanel} data-nav-theme="light" aria-labelledby="concepts-heading">
+          <div className={f.galleryIntro}>
+            <div className={s.kicker}>Design concepts</div>
+            <h2 id="concepts-heading">See the possibilities<span>.</span></h2>
+            <p>Explore independent website concepts and their visual identities. Select a design to open the full preview.</p>
+            <Link href="/portfolio" className={s.textLink}>Explore our portfolio <Arrow/></Link>
+          </div>
+          <div className={f.galleryWrap}><ProjectGallery key={slug} projects={feature.gallery.map(projectFor)} intervalMs={3000} pauseOnHover={false}/></div>
         </section>
 
         <section
           id={city ? "approach" : "checklist"}
-          className={s.article}
+          className={`${s.article} ${f.article}`} 
           data-nav-theme="light"
         >
-          <div className={s.wrap + " " + s.split}>
+          <div className={`${s.split} ${f.articleGrid}`} >
             <div className={s.lead}>
               <div className={s.kicker}>
                 {city ? "Our approach" : "Practical checklist"}
@@ -203,12 +210,13 @@ export default function ExploreDestination({
           </div>
         </section>
 
-        <aside className={s.invite} data-nav-theme="dark">
+        <aside className={`${s.invite} ${f.invite}`}  data-nav-theme="dark">
           <div className={s.wrap}>
             <div>
               <h2>
                 {care ? "Need a hand after launch?" : "What are you planning?"}
               </h2>
+              {care && <p className={f.carePrice}>£149 <span>/ month</span></p>}
               <p>
                 {care
                   ? "Monthly care plans can be cancelled with 30 days’ written notice."
