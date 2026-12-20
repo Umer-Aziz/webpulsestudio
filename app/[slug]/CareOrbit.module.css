@@ -1,11 +1,13 @@
 .scene {
-  width: min(100%, 650px);
+  width: min(94%, 610px);
+  margin-right: 6%;
   justify-self: center;
   min-width: 0;
   container-type: inline-size;
 }
 .stage {
   position: relative;
+  isolation: isolate;
   aspect-ratio: 1.24;
   background: radial-gradient(ellipse closest-side, #ffffffd9, transparent);
 }
@@ -16,6 +18,7 @@
   left: 12.5%;
   top: 4%;
   mix-blend-mode: multiply;
+  mask-image: linear-gradient(black 92%, transparent 100%);
 }
 .pulse {
   position: absolute;
@@ -25,20 +28,37 @@
   filter: drop-shadow(0 0 3px #00eaff) drop-shadow(0 0 7px #009dff);
 }
 .signal { stroke-dasharray: 8 92; filter: drop-shadow(0 0 4px white); }
-.orbit {
+/* The shield uses multiply, so mask its silhouette out of the back arc. */
+.rear {
   position: absolute;
-  inset: 24% 3%;
-  border: 2px solid #f5ffff;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 79% 100%, 81% 38%, 80% 18%, 50% 6%, 20% 18%, 19% 38%, 21% 100%, 0 100%);
+}
+.orbit, .rear::before {
+  position: absolute;
+  inset: 25% 3%;
+  transform: rotate(-14deg);
+}
+.orbit::before, .rear::before {
+  content: "";
+  border: 2px solid #efffff;
   border-radius: 50%;
-  transform: rotate(-12deg);
-  box-shadow: 0 1px 2px #357ddd9c, 0 0 10px #59efff, inset 0 1px 3px #84cbff;
+  box-shadow: 0 1px 2px #3479de, 0 0 8px #19dfff, inset 0 0 4px #4dcfff;
+  pointer-events: none;
+}
+.rear::before { clip-path: inset(-15% -10% 50%); }
+.orbit::before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(50% -10% -15%);
 }
 .node {
   position: absolute;
   width: clamp(44px, 14cqw, 82px);
   aspect-ratio: 1;
   translate: -50% -50%;
-  rotate: 12deg;
+  rotate: 14deg;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -47,7 +67,8 @@
   cursor: pointer;
   touch-action: manipulation;
   background:
-    radial-gradient(ellipse at 26% 13%, white, transparent 27%),
+    radial-gradient(ellipse at 26% 13%, white, transparent 29%),
+    radial-gradient(ellipse at 72% 88%, #fff9, transparent 28%),
     linear-gradient(135deg,#a5cdff,#f6fcff 40%,#d6ecff 75%,#fff);
   box-shadow: inset 1px 2px 4px #3e83d891, inset -3px -4px 5px #ffffff,
     inset 0 -7px 9px #5e95da88, 0 2px 2px #235eac88, 0 10px 22px #005cdb25;
@@ -73,15 +94,15 @@
 }
 .tip strong { color: #073fb8; }
 @media (max-width: 900px) {
-  .scene { max-width: 410px; }
+  .scene { width: 100%; max-width: 410px; margin: 0; }
   .tip { min-height: 4.5em; font-size: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .orbit { animation: drift 9s ease-in-out infinite alternate; }
-  .stage:hover .orbit, .orbit:focus-within { animation-play-state: paused; }
+  .orbit, .rear::before { animation: drift 9s ease-in-out infinite alternate; }
+  .stage:is(:hover,:focus-within) .orbit, .stage:is(:hover,:focus-within) .rear::before { animation-play-state: paused; }
   .signal { animation: beat 3s linear infinite; }
   .crystal, .pulse { animation: hoverShield 5s ease-in-out infinite; }
 }
-@keyframes drift { from { transform: rotate(-8deg); } to { transform: rotate(-17deg); } }
+@keyframes drift { from { transform: rotate(-11deg); } to { transform: rotate(-16deg); } }
 @keyframes beat { to { stroke-dashoffset: -100; } }
 @keyframes hoverShield { 50% { translate: 0 -1cqw; } }
