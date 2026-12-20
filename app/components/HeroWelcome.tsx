@@ -29,10 +29,19 @@ export function HeroRobot({onReady}:{onReady?:()=>void}){
  const rest={x:head.rotation.x,y:head.rotation.y,z:head.rotation.z};
  let tx=0,ty=0,frame=0,last=0;
  const clamp=(n:number)=>Math.max(-1,Math.min(1,n));
- const move=(e:PointerEvent)=>{if(e.pointerType!=="mouse")return;tx=clamp((e.clientX/window.innerWidth-.5)*2)*.20;ty=clamp((e.clientY/window.innerHeight-.5)*2)*.12;};
- const reset=()=>{tx=0;ty=0};
- const tick=(now:number)=>{const dt=last?Math.min(.05,(now-last)/1000):.016;last=now;const a=1-Math.exp(-7*dt);head.rotation.y+=(rest.y+tx-head.rotation.y)*a;head.rotation.x+=(rest.x+ty-head.rotation.x)*a;scene?.queueRender?.();frame=requestAnimationFrame(tick)};
- window.addEventListener("pointermove",move,{passive:true});document.documentElement.addEventListener("pointerleave",reset);window.addEventListener("blur",reset);frame=requestAnimationFrame(tick);
+ // Render only while the head is moving; touch devices need no gaze loop.
+ const tick=(now:number)=>{
+   frame=0;
+   const dt=last?Math.min(.05,(now-last)/1000):.016;last=now;
+   const dx=rest.x+ty-head.rotation.x,dy=rest.y+tx-head.rotation.y;
+   if(Math.abs(dx)+Math.abs(dy)<.001){head.rotation.x=rest.x+ty;head.rotation.y=rest.y+tx;scene?.queueRender?.();last=0;return;}
+   const a=1-Math.exp(-7*dt);head.rotation.y+=dy*a;head.rotation.x+=dx*a;
+   scene?.queueRender?.();frame=requestAnimationFrame(tick);
+ };
+ const schedule=()=>{if(!frame){last=0;frame=requestAnimationFrame(tick)}};
+ const move=(e:PointerEvent)=>{if(e.pointerType!=="mouse")return;tx=clamp((e.clientX/window.innerWidth-.5)*2)*.20;ty=clamp((e.clientY/window.innerHeight-.5)*2)*.12;schedule()};
+ const reset=()=>{tx=0;ty=0;schedule()};
+ window.addEventListener("pointermove",move,{passive:true});document.documentElement.addEventListener("pointerleave",reset);window.addEventListener("blur",reset);
  return()=>{cancelAnimationFrame(frame);window.removeEventListener("pointermove",move);document.documentElement.removeEventListener("pointerleave",reset);window.removeEventListener("blur",reset);head.rotation.x=rest.x;head.rotation.y=rest.y;scene?.queueRender?.()};
  },[loaded,reduced]);
  return <div ref={ref} className="absolute inset-0 pointer-events-none" style={{overflow:"visible"}}>
