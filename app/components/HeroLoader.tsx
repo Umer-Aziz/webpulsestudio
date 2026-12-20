@@ -29,11 +29,27 @@ async function waveAsset(signal:AbortSignal){
  return URL.createObjectURL(new Blob([header,enc,bh,...chunks.map(x=>new Uint8Array(x))],{type:"model/gltf-binary"}));
 }
 export default function HeroLoader({viewer,onDone}:{viewer:boolean;onDone:()=>void}){
+ const [rendered,setRendered]=useState(false);
  const [src,setSrc]=useState("");
  const container=useRef<HTMLDivElement>(null);
  const visible=useInView(container);
  const reduced=useReducedMotion();
  const modelRef=useRef<HTMLElement|null>(null);
+ // Keep the lightweight wave visible until the viewer presents its first frame.
+ useEffect(()=>{
+   const model=modelRef.current as (HTMLElement & {loaded?:boolean;currentTime?:number})|null;
+   if(!model)return;
+   let frame=0;
+   const check=()=>{
+     if(reduced || !src.startsWith("blob:") || (model.currentTime??0)>0) setRendered(true);
+     else frame=requestAnimationFrame(check);
+   };
+   const start=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(check)};
+   model.addEventListener("load",start);
+   model.addEventListener("poster-dismissed",start);
+   if(model.loaded)start();
+   return ()=>{cancelAnimationFrame(frame);model.removeEventListener("load",start);model.removeEventListener("poster-dismissed",start)};
+ },[viewer,src,reduced]);
  useEffect(()=>{let active=true;const controller=new AbortController();let url="";waveAsset(controller.signal).then(v=>{if(!active){URL.revokeObjectURL(v);return}url=v;setSrc(v)}).catch(()=>{if(active)setSrc(modelAsset("/webpulse-loader-optimized.glb"))});return()=>{active=false;controller.abort();if(url)URL.revokeObjectURL(url)}},[]);
  useEffect(()=>{
  if(!visible||!viewer||!src||reduced)return;
@@ -67,8 +83,31 @@ export default function HeroLoader({viewer,onDone}:{viewer:boolean;onDone:()=>vo
  return <div ref={container} data-webpulse-loader="" role="status" aria-live="polite" style={{position:"absolute",inset:0,zIndex:5,display:"grid",placeItems:"center",color:"#081329"}}>
  <div style={{textAlign:"center",width:"min(96%,340px)"}}>
  <div style={{fontWeight:800,letterSpacing:".08em",color:"#1748a6"}}>WebPulse STUDIO</div>
- <motion.div animate={reduced?{y:0}:{y:[0,-6,0]}} transition={{duration:3,repeat:reduced||!visible?0:Infinity,ease:"easeInOut"}} style={{width:"min(270px,70vw,48svh)",height:"min(260px,66vw,45svh)",margin:"0 auto"}}>
- {viewer&&src&&createElement("model-viewer",{ref:modelRef,src,alt:"Smiling WebPulse robot waving",autoplay:visible&&!reduced&&src.startsWith("blob:"),"animation-name":src.startsWith("blob:")?"LoaderWave":undefined,"camera-orbit":"0deg 90deg auto","interaction-prompt":"none","shadow-intensity":"0",style:{width:"var(--scene-size,100%)",height:"var(--scene-size,100%)",transform:"scale(var(--scene-scale,1))",transformOrigin:"top left",pointerEvents:"none"}})}
+ <motion.div animate={reduced?{y:0}:{y:[0,-6,0]}} transition={{duration:3,repeat:reduced||!visible?0:Infinity,ease:"easeInOut"}} style={{position:"relative",width:"min(270px,70vw,48svh)",height:"min(260px,66vw,45svh)",margin:"0 auto"}}>
+ <svg aria-hidden="true" viewBox="0 0 270 260" style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:rendered?0:1,transition:reduced?"none":"opacity 140ms"}}>
+   <defs>
+     <radialGradient id="wave-shell" cx=".38" cy=".23" r=".78">
+       <stop stopColor="white"/><stop offset=".55" stopColor="#e8edf3"/><stop offset=".84" stopColor="#acb8c7"/><stop offset="1" stopColor="#677384"/>
+     </radialGradient>
+     <linearGradient id="wave-mask" x2=".25" y2="1"><stop stopColor="#203449"/><stop offset=".5" stopColor="#050e17"/><stop offset="1" stopColor="#0c2232"/></linearGradient>
+   </defs>
+   <g fill="url(#wave-shell)">
+     <path d="M108 158 Q135 141 162 158 C178 174 159 227 135 227 S94 175 108 158"/>
+     <ellipse cx="135" cy="220" rx="13" ry="5" fill="#27394a"/>
+     <ellipse cx="182" cy="179" rx="10" ry="26" transform="rotate(-29 182 179)"/>
+     <motion.g initial={false} animate={{rotate:reduced||!visible?0:[-15,14,-15]}} transition={{duration:.68,repeat:reduced||!visible?0:Infinity,ease:"easeInOut"}} style={{transformOrigin:"92px 166px"}}>
+       <ellipse cx="75" cy="148" rx="13" ry="27" transform="rotate(-39 75 148)"/>
+     </motion.g>
+     <g transform="rotate(8 135 92)">
+       <path d="M74 93V44M196 93V44" stroke="#aab7c7" strokeWidth="3" strokeLinecap="round"/>
+       <ellipse cx="76" cy="98" rx="10" ry="17"/><ellipse cx="194" cy="98" rx="10" ry="17"/>
+       <rect x="78" y="38" width="114" height="109" rx="51"/>
+       <rect x="85" y="68" width="100" height="69" rx="33" fill="url(#wave-mask)"/>
+       <path d="M100 105q12-23 25 0m20 0q12-23 25 0" fill="none" stroke="#00e5f7" strokeWidth="7" strokeLinecap="round"/>
+     </g>
+   </g>
+ </svg>
+ {viewer&&src&&createElement("model-viewer",{ref:modelRef,src,alt:"Smiling WebPulse robot waving",autoplay:visible&&!reduced&&src.startsWith("blob:"),"animation-name":src.startsWith("blob:")?"LoaderWave":undefined,"camera-orbit":"0deg 90deg auto","interaction-prompt":"none","shadow-intensity":"0",style:{opacity:rendered?1:0,transition:reduced?"none":"opacity 140ms",width:"var(--scene-size,100%)",height:"var(--scene-size,100%)",transform:"scale(var(--scene-scale,1))",transformOrigin:"top left",pointerEvents:"none"}})}
  </motion.div>
  <div style={{fontSize:"clamp(15px,4vw,20px)",fontWeight:700}}>Preparing your experience...</div>
  <div style={{height:5,margin:"8px auto",width:"80%",borderRadius:20,background:"#c4d6f3",overflow:"hidden"}}><motion.div style={{height:"100%",width:"40%",background:"#0647ed",borderRadius:20}} animate={reduced?{x:0}:{x:["-100%","250%"]}} transition={{duration:1.4,repeat:reduced||!visible?0:Infinity,ease:"easeInOut"}}/></div>
