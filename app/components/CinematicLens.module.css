@@ -25,8 +25,9 @@
 }
 .power {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  left: -13%;
+  width: 113%;
   height: 100%;
   filter: drop-shadow(0 0 3px #5aeaff) drop-shadow(0 0 6px #59c4ff);
   z-index: 1;
