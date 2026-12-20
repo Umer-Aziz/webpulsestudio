@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/prepare-hero-pose.mjs",
+    "predev": "node scripts/prepare-hero-pose.mjs && node scripts/optimize-hero-transport.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/prepare-hero-pose.mjs",
+    "prebuild": "node scripts/prepare-hero-pose.mjs && node scripts/optimize-hero-transport.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
