@@ -98,7 +98,7 @@ export default function ExploreDestination({
       <main className={`${s.page} ${f.page}`} data-static-headings="true" data-nav-theme="light">
         <section
           data-nav-theme="light"
-          className={f.hero} data-care={care || undefined}
+          className={f.hero} data-care={care || undefined} data-local={slug === "local-seo" || undefined}
         >
           <div className={f.heroGrid}>
             <div className={f.heroCopy}>
@@ -112,7 +112,7 @@ export default function ExploreDestination({
                   {feature.title[0]} <span>{feature.title[1]}.</span>
                 </h1>
               </div>
-              <p>{care ? "Keep your site secure, up to date and running smoothly." : feature.intro}</p>
+              <p>{care ? "Keep your site secure, up to date and running smoothly." : slug === "local-seo" ? "Help nearby customers find you, call you and get directions." : feature.intro}</p>
               <div className={s.actions}>
                 {city ? (
                   <>

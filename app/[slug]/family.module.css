@@ -24,3 +24,14 @@
   .hero[data-care] .heroCopy h1 span { display: block; }
   .hero[data-care] .heroCopy h1 { font-size: clamp(28px,9.3vw,60px); line-height: 1; }
 }
+
+.page .hero[data-local] { background: linear-gradient(115deg,#fcfdff,#eaf4ff 52%,#c8e0f9); padding: 0; }
+.hero[data-local] .heroGrid { grid-template-columns: 40% 60%; gap: 0; }
+.hero[data-local] .heroCopy { padding: clamp(24px,3vw,46px) 0 clamp(24px,3vw,46px) clamp(24px,3vw,46px); position:relative; z-index:1; }
+.hero[data-local] h1 { line-height: .98; }
+.hero[data-local] p { max-width: 35ch; line-height: 1.45; }
+@media(max-width:900px) {
+  .hero[data-local] .heroGrid {grid-template-columns: 100%;}
+  .hero[data-local] .heroCopy {padding: 22px 18px 0;}
+  .hero[data-local] h1 {font-size:clamp(32px,9vw,56px);}
+}

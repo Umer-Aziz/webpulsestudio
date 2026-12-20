@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Project } from "./showcase";
+import m from "./LocalSearch.module.css";
 import c from "./CareOrbit.module.css";
 import f from "./family.module.css";
 
@@ -33,12 +34,6 @@ const journeys: Record<string, Step[]> = {
     {label:"Explore",title:"Meet the team & understand fees",description:"Provide clear practice information, fee guidance and accessibility details.",icon:"web"},
     {label:"Enquire",title:"Request an appointment",description:"Keep the general enquiry simple, with contact details and preferred times.",icon:"calendar"},
     {label:"Confirm",title:"Understand the next step",description:"Explain when reception will respond and where clinical questions should go.",icon:"check"},
-  ],
-  "local-seo": [
-    {label:"Discover",title:"Local search discovery",description:"Understand which searches and questions bring people to your business.",icon:"search"},
-    {label:"Listings",title:"Consistent business information",description:"Compare your name, address, phone and opening hours across your website and listings.",icon:"pin"},
-    {label:"Content",title:"Useful location and service pages",description:"Describe the area you serve and answer the questions nearby customers ask.",icon:"web"},
-    {label:"Measure",title:"Track useful customer actions",description:"Review calls, directions and completed enquiries instead of promising rankings.",icon:"activity"},
   ],
   "website-maintenance": [
     {label:"Security",title:"Review the security of your site",description:"Check access, updates and the customer journeys that matter to your business.",icon:"shield"},
@@ -72,8 +67,42 @@ function CityScene({ slug, project }: { slug:string; project:Project }) {
 function JourneyScene({ step, index, project }: {step:Step;index:number;project:Project}) {
   return <div className={f.journeyScene} aria-hidden="true"><div className={f.devicePreview}><div className={f.browserBar}><i/><i/><i/><span/></div><div className={f.deviceImage}><Image src={project.src} alt="" fill sizes="(max-width: 700px) 65vw, 30vw" className={f.sceneImage}/></div></div><div className={f.journeyRoute}/><div key={index} className={f.journeyCard}><div className={f.sceneIcon}><Icon name={step.icon}/></div><div><span>Illustrative journey</span><strong>{step.label}</strong><div className={f.miniLines}><i/><i/></div></div></div><div className={f.journeyMobile}><div className={f.journeyMobileImage}><Image src={project.src} alt="" fill sizes="100px" className={f.sceneImage}/></div><span><Icon name={step.icon}/></span></div></div>;
 }
-function SeoScene({index}: {index:number}) {
-  return <div className={f.seoScene} aria-hidden="true"><div className={f.mapRoads}><i/><i/><i/><i/><i/></div><div className={f.mapScan}/>{[0,1,2,3].map(i=><span key={i} className={f.mapPin} data-active={index===i}><Icon name="pin"/></span>)}<div className={f.mapBusiness}><Icon name="pin"/><strong>Your business</strong><span>Illustrative local network</span></div></div>;
+function SeoScene() {
+  const [run, replay] = useState(0);
+  return (
+    <div className={m.scene}
+      onPointerMove={e => {
+        if (e.pointerType !== "mouse") return;
+        const box = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty("--pan", ((e.clientX-box.left)/box.width-.5)*12+"px");
+      }}
+      onPointerLeave={e => e.currentTarget.style.removeProperty("--pan")}>
+      <div className={m.world} aria-hidden="true">
+        <Image src="/local/town.webp" alt="" fill priority unoptimized className={m.town}/>
+        <div key={run} className={m.sequence}>
+          <svg className={m.route} viewBox="0 0 800 500" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M70 402L212 365L232 342L255 377L285 266L316 390L337 334L360 331L448 315"
+              pathLength="1" stroke="white" strokeWidth="13"/>
+            <path d="M70 402L212 365L232 342L255 377L285 266L316 390L337 334L360 331L448 315"
+              pathLength="1" stroke="#0756ff" strokeWidth="8"/>
+            <circle cx="70" cy="402" r="10" fill="#0af" stroke="white" strokeWidth="4"/>
+          </svg>
+          <div className={m.radar}><i/><i/><i/></div>
+          <Image className={m.pin} src="/local/pin.webp" alt="" width={422} height={606} priority unoptimized/>
+          <Image className={m.shop} src="/local/cafe.webp" alt="" width={626} height={605} priority unoptimized/>
+          <span className={m.query}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0647ed" strokeWidth="2.5">
+              <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+            </svg>
+            Coffee near me
+          </span>
+        </div>
+      </div>
+      <button className={m.replay} type="button" onClick={() => replay(n => n+1)} aria-label="Replay local search animation">
+        <Icon name="refresh"/>
+      </button>
+    </div>
+  );
 }
 const careIcons = [
   "M6 10h12a2 2 0 0 1 2 2v8H4v-8a2 2 0 0 1 2-2ZM7 10V7a5 5 0 0 1 10 0v3m-5 4v2",
@@ -140,16 +169,17 @@ function InteractiveScene({slug,project}: {slug:string;project:Project}) {
   useEffect(()=>{if(!playing)return;const timer=window.setTimeout(()=>setIndex(i=>wrapIndex(i,1,steps.length)),ROTATION_MS);return()=>clearTimeout(timer);},[playing,index,steps.length]);
   const move=(delta:number)=>setIndex(i=>wrapIndex(i,delta,steps.length));
   const keyNav=(e:KeyboardEvent<HTMLDivElement>)=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}};
-  const isSeo=slug==="local-seo";
-  return <div ref={root} className={f.interactive} data-playing={playing} role="region" aria-label={isSeo?"Local search illustration":"Illustrative customer journey"} aria-roledescription="carousel" onKeyDown={keyNav} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocus(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}}>
-    <div className={f.sceneHeader}><span>{isSeo?"Local SEO radar":"Customer journey"}</span><span>Illustrative demo</span></div>
-    {isSeo?<SeoScene index={index}/>:<JourneyScene step={step} index={index} project={project}/>}
+
+  return <div ref={root} className={f.interactive} data-playing={playing} role="region" aria-label="Illustrative customer journey" aria-roledescription="carousel" onKeyDown={keyNav} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocus(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}}>
+    <div className={f.sceneHeader}><span>Customer journey</span><span>Illustrative demo</span></div>
+    <JourneyScene step={step} index={index} project={project}/>
     <div className={f.stepCopy}><div className={f.stepTextStack}>{steps.map((item,i)=><div key={item.label} data-active={i===index} aria-hidden={i!==index} className={f.stepText}><h3>{item.title}</h3><p>{item.description}</p></div>)}</div></div>
     <div className={f.stepTabs} aria-label="Choose a step">{steps.map((item,i)=><button type="button" key={item.label} aria-pressed={index===i} onClick={()=>setIndex(i)}><span>{item.label}</span><i key={i===index?`${i}-active`:`${i}-idle`} data-running={playing&&i===index}/></button>)}</div>
     <div className={f.sceneControls}><span aria-live={playing?"off":"polite"}>{String(index+1).padStart(2,"0")} / {String(steps.length).padStart(2,"0")}</span><div><button type="button" onClick={()=>move(-1)} aria-label="Previous step"><Icon name="left"/></button><button type="button" onClick={()=>setPaused(v=>!v)} aria-label={paused?"Play steps":"Pause steps"} aria-pressed={paused}><Icon name={paused?"play":"pause"}/></button><button type="button" onClick={()=>move(1)} aria-label="Next step"><Icon name="right"/></button></div></div>
   </div>;
 }
 export default function DestinationExperience({slug,project}: {slug:string;project:Project}) {
+  if(slug==="local-seo") return <SeoScene />;
   if(slug==="website-maintenance") return <CareScene />;
   if(cityArt[slug])return <CityScene slug={slug} project={project}/>;
   if(journeys[slug])return <InteractiveScene slug={slug} project={project}/>;
