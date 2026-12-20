@@ -7,28 +7,38 @@ import { useCursorGaze } from "./useCursorGaze";
 import { motion, useReducedMotion } from "framer-motion";
 
 type GuideTarget = { anchor: HTMLElement; boundary: HTMLElement; tip: string; side: number };
-type GuidePosition = { left: number; top: number; visible: boolean };
+type GuidePosition = { left: number; top: number; width: number; compact: boolean; visible: boolean };
 type ActiveGuide = GuideTarget & { position: GuidePosition };
 
 const GUIDE_WIDTH = 300;
 const GUIDE_HEIGHT = 112;
+const COMPACT_WIDTH = 264;
+const COMPACT_HEIGHT = 96;
 
-function guidePosition(target: GuideTarget): GuidePosition {
+function guidePosition(target: GuideTarget, measuredHeight?: number): GuidePosition {
   const rect = target.anchor.getBoundingClientRect();
   const boundary = target.boundary.getBoundingClientRect();
   const viewportWidth = window.innerWidth;
-  const viewportHeight = window.innerHeight;
+  const viewportHeight = Math.min(window.innerHeight, window.visualViewport?.height ?? window.innerHeight);
+  const compact = viewportWidth < 640;
+  const margin = compact ? 12 : 16;
+  const width = Math.min(compact ? COMPACT_WIDTH : GUIDE_WIDTH, Math.max(0, viewportWidth - margin * 2));
+  const height = Math.max(compact ? COMPACT_HEIGHT : GUIDE_HEIGHT, measuredHeight ?? 0);
   const nav = document.querySelector<HTMLElement>("[data-adaptive-nav]");
   const safeTop = Math.max(84, (nav?.getBoundingClientRect().bottom ?? 0) + 8);
-  const left = target.side > 0 ? rect.right - GUIDE_WIDTH : rect.left;
-  // Prefer the space above the text, without entering a previous section.
-  const top = Math.max(safeTop, boundary.top + 8, rect.top - GUIDE_HEIGHT - 8);
+  const safeBottom = viewportHeight - 12;
+  const menuOpen = !!nav?.querySelector('button[aria-expanded="true"][aria-label="Close menu"]');
+  const left = target.side > 0 ? rect.right - width : rect.left;
+  // Keep the guide above its heading where possible; overlap is intentional if space is tight.
+  const top = Math.max(safeTop, Math.min(Math.max(boundary.top + 8, rect.top - height - 8), safeBottom - height));
   return {
-    left: Math.max(16, Math.min(left, viewportWidth - GUIDE_WIDTH - 16)),
-    top: Math.min(top, Math.max(safeTop, viewportHeight - GUIDE_HEIGHT - 12)),
-    visible: target.anchor.isConnected && viewportWidth >= 1100 &&
-      rect.bottom > safeTop && rect.top < viewportHeight &&
-      boundary.bottom > safeTop && boundary.top < viewportHeight,
+    left: Math.max(margin, Math.min(left, viewportWidth - width - margin)),
+    top,
+    width,
+    compact,
+    visible: target.anchor.isConnected && !menuOpen && width > 0 && safeBottom - safeTop >= height &&
+      rect.bottom > safeTop && rect.top < safeBottom &&
+      boundary.bottom > safeTop && boundary.top < safeBottom,
   };
 }
 
@@ -40,7 +50,16 @@ export default function TourCompanion({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [current, setCurrent] = useState<ActiveGuide | null>(null);
   const [show, setShow] = useState(false);
-  const gaze = useCursorGaze(gazeRef, !!current && show);
+  const [finePointer, setFinePointer] = useState(false);
+  const gaze = useCursorGaze(gazeRef, !!current && show && finePointer);
+
+  useEffect(() => {
+    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setFinePointer(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -80,7 +99,7 @@ export default function TourCompanion({ children }: { children: ReactNode }) {
 
     const observer = new IntersectionObserver(changes => {
       for (const entry of changes) {
-        if (!entry.isIntersecting || window.innerWidth < 1100) continue;
+        if (!entry.isIntersecting) continue;
         const anchor = entry.target as HTMLElement;
         if (seen.has(anchor) || Math.abs(window.scrollY - lastScroll) < 200 || Date.now() - lastTime < 7000) continue;
         const target = targets.get(anchor);
@@ -116,7 +135,8 @@ export default function TourCompanion({ children }: { children: ReactNode }) {
       frame = 0;
       const overlay = overlayRef.current;
       if (!overlay) return;
-      const position = guidePosition(current);
+      const position = guidePosition(current, overlay.offsetHeight);
+      overlay.style.width = `${position.width}px`;
       overlay.style.left = `${position.left}px`;
       overlay.style.top = `${position.top}px`;
       overlay.style.visibility = position.visible ? "visible" : "hidden";
@@ -125,13 +145,18 @@ export default function TourCompanion({ children }: { children: ReactNode }) {
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.visualViewport?.addEventListener("resize", schedule);
     const resize = "ResizeObserver" in window ? new ResizeObserver(schedule) : null;
     resize?.observe(current.anchor);
     resize?.observe(current.boundary);
+    if (overlayRef.current) resize?.observe(overlayRef.current);
+    const nav = document.querySelector<HTMLElement>("[data-adaptive-nav]");
+    if (nav) resize?.observe(nav);
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("resize", schedule);
       resize?.disconnect();
     };
   }, [current]);
@@ -139,16 +164,16 @@ export default function TourCompanion({ children }: { children: ReactNode }) {
   return <div ref={root}>
     {children}
     {current && createPortal(
-      <div ref={overlayRef} className="pointer-events-none fixed z-[45] hidden w-[300px] min-[1100px]:block"
-        style={{ left: current.position.left, top: current.position.top, visibility: current.position.visible ? "visible" : "hidden" }}>
-        <motion.div key={current.tip} initial={reduced ? false : { opacity: 0, x: current.side * 18, y: 10, scale: .94 }}
+      <div ref={overlayRef} className="pointer-events-none fixed z-[45]"
+        style={{ left: current.position.left, top: current.position.top, width: current.position.width, visibility: current.position.visible ? "visible" : "hidden" }}>
+        <motion.div key={current.tip} initial={reduced ? false : { opacity: 0, x: current.position.compact ? 0 : current.side * 12, y: 8, scale: .94 }}
           animate={show ? { opacity: 1, x: 0, y: 0, scale: 1 } : { opacity: 0, y: -10 }}
-          transition={{ duration: reduced ? 0 : .6 }}
+          transition={{ duration: reduced ? 0 : .45, ease: "easeOut" }}
           className={"flex items-center gap-2 " + (current.side > 0 ? "flex-row-reverse justify-start" : "justify-start")}>
-          <motion.div animate={reduced ? {} : { y: [0, -5, 0] }} transition={{ duration: 3, repeat: reduced ? 0 : Infinity }} ref={gazeRef} className="h-24 w-20 shrink-0">
+          <motion.div animate={reduced ? {} : { y: [0, -5, 0] }} transition={{ duration: 3, repeat: reduced ? 0 : Infinity }} ref={gazeRef} className="h-[72px] w-14 shrink-0 sm:h-24 sm:w-20">
             {createElement("model-viewer", { src: modelAsset("/ai/ai-premium-companion.glb"), alt: "WebPulse guide", "camera-orbit": gaze.orbit, "interaction-prompt": "none", "shadow-intensity": "0", style: { width: "100%", height: "100%", pointerEvents: "none" } })}
           </motion.div>
-          <div role="status" className="max-w-48 rounded-xl border border-cyan-300/30 bg-slate-900 p-3 text-xs text-white shadow-xl">{current.tip}</div>
+          <div role="status" className="min-w-0 max-w-48 break-words rounded-xl border border-cyan-300/30 bg-slate-900 p-2.5 text-xs leading-relaxed text-white shadow-xl sm:p-3">{current.tip}</div>
         </motion.div>
       </div>,
       document.body
