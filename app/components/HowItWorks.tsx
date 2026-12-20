@@ -51,7 +51,7 @@ export default function HowItWorks() {
     if (!playing || !visible) return;
     const interval = window.setInterval(() => {
       if (!document.hidden) setSelected(i => (i + 1) % stages.length);
-    }, 6000);
+    }, 4000);
     return () => window.clearInterval(interval);
   }, [playing, visible]);
 
