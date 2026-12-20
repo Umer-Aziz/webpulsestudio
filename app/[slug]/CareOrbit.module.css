@@ -7,7 +7,7 @@
 }
 .stage {
   position: relative;
-  isolation: isolate;
+  /* Let the crystal multiply against the hero gradient. */
   aspect-ratio: 1.24;
   background: radial-gradient(ellipse closest-side, #ffffffd9, transparent);
 }
