@@ -3,8 +3,8 @@ import ExploreWebPulse from "@/app/components/ExploreWebPulse";
 import { sectionMetadata } from "@/app/lib/navigation";
 import Services from "@/app/components/Services";
 
-const title = "Web Design & Development Services UK";
-const description = "Bespoke web design, mobile-responsive development, SEO and ongoing website support for UK and international businesses.";
+const title = "Bespoke Web Design & Development Services";
+const description = "Custom website design, responsive development, technical SEO, booking integrations and website care for UK and worldwide businesses.";
 export const metadata = sectionMetadata("/services", title, description);
 
 export default function ServicesPage() {

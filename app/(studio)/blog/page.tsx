@@ -11,5 +11,5 @@ export default function BlogPage() {
   const page = seoPages.find(item => item.slug === "blog");
   const feature = featureFor("blog");
   if (!page || !feature) notFound();
-  return <><PageSchema path="/blog" title="Website Planning Guide & Digital Marketing Insights" description={feature.intro} pageType="CollectionPage"/><BlogDestination feature={feature} title={page.title}/></>;
+  return <><PageSchema path="/blog" title="Website Planning Guide for Small Businesses" description={feature.intro} pageType="CollectionPage"/><BlogDestination feature={feature} title={page.title}/></>;
 }

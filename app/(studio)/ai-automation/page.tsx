@@ -3,8 +3,8 @@ import ExploreWebPulse from "@/app/components/ExploreWebPulse";
 import { sectionMetadata } from "@/app/lib/navigation";
 import AIServices from "@/app/components/AIServices";
 
-const title = "AI Automation Agency UK | AI Agents & Chatbots";
-const description = "Build AI agents, customer support chatbots, RAG knowledge assistants and workflow automation with WebPulse Studio. Custom solutions for businesses worldwide.";
+const title = "AI Automation Services | Agents & Workflows";
+const description = "Explore custom AI agents, chatbots, RAG development, workflow automation, business process automation and AI integrations for businesses worldwide.";
 export const metadata = sectionMetadata("/ai-automation", title, description);
 
 export default function AIServicesPage() {

@@ -8,9 +8,9 @@ export function destinationMetadata(slug: string): Metadata {
   if (!page) return {};
   const feature = featureFor(slug);
   const url = siteUrl + "/" + page.slug;
-  const description = feature?.intro ?? page.intro;
+  const description = page.metaDescription;
   const images = feature ? [projectFor(feature.gallery[0]).src] : undefined;
-  const title = slug === "blog" ? "Website Planning Guide & Digital Marketing Insights" : page.title;
+  const title = page.metaTitle;
   return {
     ...sectionMetadata("/" + page.slug, title, description),
     openGraph: {

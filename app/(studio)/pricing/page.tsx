@@ -2,7 +2,7 @@ import { PageSchema } from "@/app/components/StructuredData";
 import { sectionMetadata } from "@/app/lib/navigation";
 import Pricing from "@/app/components/Pricing";
 
-const title = "Website Design Prices & AI Automation Packages";
+const title = "Website Design Pricing & AI Automation Costs";
 const description = "Compare UK website packages from £499, £999 and £1,999, monthly website care from £149 and tailored AI automation quotes. See what each package includes.";
 export const metadata = sectionMetadata("/pricing", title, description);
 

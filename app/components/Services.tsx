@@ -24,7 +24,7 @@ const services: Service[] = [
     category: "Design",
     title: "Custom Website Design",
     description:
-      "Bespoke visual systems shaped around your brand voice, built to turn first-time visitors into qualified leads.",
+      "Custom website design for small businesses and growing brands, with clear pages and enquiry journeys shaped around your goals.",
     outcomes: [
       "Premium first impression in under 3 seconds",
       "Clear call paths that increase enquiries",
@@ -45,7 +45,7 @@ const services: Service[] = [
     category: "Experience",
     title: "Mobile Responsive Build",
     description:
-      "Every screen gets a tailored layout so your business looks polished on phones, tablets and desktop displays.",
+      "Responsive web development gives your business a fast, accessible experience on phones, tablets and desktop displays.",
     outcomes: [
       "Flawless UX from 320px to ultrawide",
       "Fast touch-first interactions",
@@ -66,7 +66,7 @@ const services: Service[] = [
     category: "SEO",
     title: "SEO Optimisation",
     description:
-      "Technical SEO baked in from day one with clean structure, fast pages and local search visibility foundations.",
+      "Technical SEO from day one: clear website structure, fast pages, descriptive metadata and local search foundations.",
     outcomes: [
       "Core Web Vitals friendly performance",
       "Location-targeted local visibility",
@@ -87,7 +87,7 @@ const services: Service[] = [
     category: "Automation",
     title: "Booking and Lead Automation",
     description:
-      "Smart forms and booking flows that route leads instantly to your inbox, calendar and CRM pipelines.",
+      "Online booking and lead automation connect enquiry forms to your inbox, calendar and CRM workflows.",
     outcomes: [
       "Instant enquiry alerts",
       "Calendar and CRM integration",
@@ -108,7 +108,7 @@ const services: Service[] = [
     category: "Care",
     title: "Security and Maintenance",
     description:
-      "Continuous updates, backups and hardening so your website stays secure, stable and reliable month after month.",
+      "Monthly website maintenance and care brings together updates, backups, security checks and monitoring.",
     outcomes: [
       "24/7 uptime and issue monitoring",
       "Scheduled updates and backups",
@@ -129,7 +129,7 @@ const services: Service[] = [
     category: "Local",
     title: "Local Search Setup",
     description:
-      "Google Business profile tuning and citation consistency to help nearby customers discover and trust you faster.",
+      "Local SEO and Google Business Profile optimisation help customers find accurate business details and useful local service pages.",
     outcomes: [
       "Google profile optimised",
       "Accurate local citation footprint",
@@ -171,7 +171,7 @@ export default function Services(){
  <div className="absolute -bottom-28 -left-20 h-72 w-[70%] -rotate-12 rounded-[90px] bg-gradient-to-br from-white to-[#a4b9d4] shadow-2xl"/>
  </div>
  <header className="relative mb-8 grid items-center gap-3 lg:grid-cols-[1fr_190px]">
- <div><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Services</span><h1 className="mt-6 max-w-5xl text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Designed to attract.<span className="block text-[#0647ed]">Built to convert.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">We design each touchpoint to remove friction and increase trust, so more of the right visitors enquire, book and become long-term customers.</p></div>
+ <div><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Services</span><h1 className="mt-6 max-w-5xl text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Designed to attract.<span className="block text-[#0647ed]">Built to convert.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">Bespoke website design and development, built for businesses that need mobile-friendly pages, search visibility and easier bookings and enquiries.</p></div>
  <div ref={welcomeRef} className="mx-auto w-full max-w-[190px]"><HeroWelcome visible={welcomeVisible}/></div>
  </header>
  <div ref={galleryRef} className="grid gap-3 lg:grid-cols-[.95fr_1.12fr_1fr]">
