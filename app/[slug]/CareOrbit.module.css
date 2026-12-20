@@ -29,30 +29,29 @@
   filter: drop-shadow(0 0 3px #00eaff) drop-shadow(0 0 7px #009dff);
 }
 .signal { stroke-dasharray: 8 92; filter: drop-shadow(0 0 4px white); }
-/* The shield uses multiply, so mask its silhouette out of the back arc. */
-.rear {
+/* Cut the upper shield silhouette out of the entire moving layer. The cut
+   ends along the tilted centre line so the lower arc stays in front. */
+.track {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 79% 100%, 81% 38%, 80% 18%, 50% 6%, 20% 18%, 19% 38%, 21% 100%, 0 100%);
+  clip-path: polygon(evenodd,
+    -25% -25%, 125% -25%, 125% 125%, -25% 125%, -25% -25%,
+    50% 5%, 61% 11%, 71% 15%, 80% 17%, 81% 30%, 80.5% 40.6%,
+    22% 58.7%, 20% 48%, 19% 31%, 20% 17%, 29% 15%, 39% 11%, 50% 5%);
 }
-.orbit, .rear::before {
+.orbit {
   position: absolute;
   inset: 25% 3%;
   transform: rotate(-14deg);
 }
-.orbit::before, .rear::before {
+.orbit::before {
+  position: absolute;
+  inset: 0;
   content: "";
   border: 2px solid #efffff;
   border-radius: 50%;
   box-shadow: 0 1px 2px #3479de, 0 0 8px #19dfff, inset 0 0 4px #4dcfff;
   pointer-events: none;
-}
-.rear::before { clip-path: inset(-15% -10% 50%); }
-.orbit::before {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(50% -10% -15%);
 }
 .node {
   position: absolute;
@@ -147,21 +146,26 @@
       box-shadow: 0 0 5px 2px cyan, 0 0 14px 4px #009dff;
       pointer-events: none;
       z-index: -1;
-      animation: circuit 6s linear infinite, passBehind 6s linear infinite;
+      animation: circuit 6s linear infinite;
     }
     .stage:focus-within .node, .stage:focus-within .orbit::after,
     .stage:active .node, .stage:active .orbit::after,
     .stage[data-paused="true"] :is(.node, .signal, .crystal, .pulse),
     .stage[data-paused="true"] .orbit::after { animation-play-state: paused; }
+    /* Park all four controls outside the shield for keyboard navigation. */
+    .stage:has(.node:focus-visible) .node {
+      animation: none;
+      offset-distance: var(--park);
+    }
+    .node:nth-child(1) { --park: 55%; }
+    .node:nth-child(2) { --park: 95%; }
+    .node:nth-child(3) { --park: 45%; }
+    .node:nth-child(4) { --park: 5%; }
     @media (hover: hover) {
-      .stage:hover .node, .stage:hover .orbit::after { animation-play-state: paused; }
+      .stage:has(.node:hover) .node, .stage:has(.node:hover) .orbit::after { animation-play-state: paused; }
     }
   }
 }
 @keyframes circuit { to { offset-distance: 100%; } }
-@keyframes passBehind {
-  0%, 55%, 95%, 100% { opacity: 1; }
-  59%, 91% { opacity: 0; }
-}
 @keyframes beat { to { stroke-dashoffset: -100; } }
 @keyframes hoverShield { 50% { translate: 0 -1cqw; } }
