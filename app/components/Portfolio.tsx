@@ -3,50 +3,96 @@
 import Image from "next/image";
 import { MotionLink } from "./MotionLink";
 import ConceptCarousel from "./ConceptCarousel";
+import lens from "./CinematicLens.module.css";
 import { motion, useReducedMotion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
-const ribbonProjects = ["fitness","property","fashion","saas","dental","trades","restaurant","advisory"];
+// The projection uses the existing concept artwork, not invented client work.
+const projectionProjects = ["property","fashion","saas","dental","trades","restaurant","advisory","fitness"];
 
-function FilmRibbon() {
+function CinematicLens() {
   const stage = useRef<HTMLDivElement>(null);
-  const visible = useInView(stage, {amount:"some"});
+  const visible = useInView(stage, { amount: 0.15 });
   const reduced = useReducedMotion();
-  const [pageVisible,setPageVisible] = useState(true);
-  useEffect(()=>{const sync=()=>setPageVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync);},[]);
-  const running=visible&&pageVisible&&!reduced;
-  return <div ref={stage} aria-hidden="true" className="wp-film-stage absolute -right-[8%] top-1 aspect-[1.7] w-[46%] opacity-35 sm:-right-[4%] sm:top-4 sm:w-[43%] sm:opacity-70 lg:top-7 lg:w-[40%] lg:opacity-100" style={{perspective:1000,maskImage:"linear-gradient(to right, transparent 0%, black 16%, black 100%)"}}>
-    <div className="absolute inset-x-[8%] bottom-[8%] h-[12%] rounded-full bg-blue-900/25 blur-xl"/>
-    {[false,true].map(front=><div key={String(front)} className={`wp-film-band absolute left-[-8%] w-[132%] overflow-hidden rounded-xl border border-white/80 shadow-[0_20px_35px_-14px_#123e886e] ${front?"wp-film-near top-[43%]":"wp-film-far top-[8%]"}`} style={{transform:front?"rotate(-17deg) rotateY(-10deg)":"rotate(17deg) rotateY(-19deg)"}}>
-      <div className="wp-film-perforations"/>
-      <div className="wp-film-track flex w-max" style={{animationPlayState:running?"running":"paused",animationDirection:front?"normal":"reverse"}}>{[0,1].map(copy=><div key={copy} className="flex shrink-0 gap-1.5 pr-1.5">{ribbonProjects.map(slug=><div key={slug} className="wp-film-frame relative aspect-[16/10] shrink-0 overflow-hidden rounded-[4px] border border-white/40 bg-[#101114]"><Image src={`/portfolio/${slug}.webp`} alt="" fill sizes="(max-width: 640px) 84px, 160px" unoptimized className="object-cover object-top"/></div>)}</div>)}</div>
-      <div className="wp-film-perforations"/>
-    </div>)}
-    <style>{`
-      .wp-film-band{background:linear-gradient(180deg,#f5fbff 0%,#9bbbe0 13%,#3a6195 25%,#14263f 45%,#163c73 75%,#b7d8f7 100%);padding:3px 0;}
-      .wp-film-near{box-shadow:0 16px 26px -10px #173e7a80,inset 0 1px 2px #fff;}
-      .wp-film-far{opacity:.64;filter:saturate(.75);}
-      .wp-film-frame{width:clamp(76px,10.5vw,156px)}
-      .wp-film-perforations{height:clamp(5px,0.75vw,10px);background:repeating-linear-gradient(90deg,transparent 0 6px,#e6f2ffb0 6px 13px,transparent 13px 19px);border-top:1px solid #ffffff55;border-bottom:1px solid #ffffff35;margin:2px 0;}
-      .wp-film-track{animation:wpFilmFlow 30s linear infinite;will-change:transform;}
-      .wp-film-far .wp-film-track{animation-duration:38s;}
-      @keyframes wpFilmFlow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-      @media(prefers-reduced-motion:reduce){.wp-film-track{animation:none!important;will-change:auto}}
-    `}</style>
-  </div>;
+  const [pageVisible, setPageVisible] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const sync = () => setPageVisible(!document.hidden);
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
+  const playing = visible && pageVisible && !reduced && !paused;
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => setIndex(i => (i + 1) % projectionProjects.length), 4000);
+    return () => window.clearInterval(timer);
+  }, [playing]);
+
+  return (
+    <div ref={stage} className={lens.scene} data-playing={playing}
+      onPointerMove={e => {
+        if (e.pointerType !== "mouse" || reduced) return;
+        const box = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty("--pan-x", ((e.clientX - box.left) / box.width - .5) * 10 + "px");
+        e.currentTarget.style.setProperty("--pan-y", ((e.clientY - box.top) / box.height - .5) * 7 + "px");
+      }}
+      onPointerLeave={e => {
+        e.currentTarget.style.removeProperty("--pan-x");
+        e.currentTarget.style.removeProperty("--pan-y");
+      }}>
+      <div className={lens.world} aria-hidden="true">
+        <div className={lens.ground}/>
+        <svg className={lens.power} viewBox="0 0 600 300" fill="none" preserveAspectRatio="none">
+          <path d="M0 218H49l7-9 8 17 10-35 12 49 12-31 8 9h53" stroke="#65cfff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" opacity=".25"/>
+          <path d="M0 218H49l7-9 8 17 10-35 12 49 12-31 8 9h53" stroke="#1faefb" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round"/>
+          <path className={lens.signal} d="M0 218H49l7-9 8 17 10-35 12 49 12-31 8 9h53" pathLength="100" stroke="#eaffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+        <div key={index} className={lens.beam}/>
+        <div className={lens.optic}>
+          <Image src="/portfolio/projection-lens.webp" alt="" width={602} height={640} sizes="(max-width: 640px) 135px, 220px" priority unoptimized draggable={false}/>
+        </div>
+        <div className={lens.screens}>
+          {projectionProjects.map((slug, i) => {
+            const position = (i - index + projectionProjects.length) % projectionProjects.length;
+            return (
+              <div key={slug} className={lens.screen} data-position={position}>
+                <div className={lens.chrome}><i/><i/><i/><span/></div>
+                <div className={lens.preview}>
+                  <Image src={`/portfolio/${slug}.webp`} alt="" fill sizes="(max-width: 640px) 220px, 420px" unoptimized draggable={false} className={lens.screenshot}/>
+                </div>
+                <div className={lens.reflection}/>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <button type="button" className={lens.motion} onClick={() => setPaused(p => !p)}
+        aria-label={paused ? "Resume portfolio projection" : "Pause portfolio projection"}
+        title={paused ? "Resume projection" : "Pause projection"}>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d={paused ? "M7 4v16l13-8Z" : "M6 4h4v16H6ZM14 4h4v16h-4Z"}/>
+        </svg>
+      </button>
+    </div>
+  );
 }
 
 export default function Portfolio() {
   const reduced = useReducedMotion();
   return <section id="portfolio" data-nav-theme="light" className="relative overflow-clip bg-[#e9eef5] px-3 pb-16 pt-24 text-[#101828] sm:px-6 lg:pt-28">
     <div className="relative isolate mx-auto max-w-[1440px] rounded-[32px] border-[5px] border-white/90 bg-[#dce5f1] p-4 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
-      {/* Actual project artwork travels through two folded passes of a cinematic film ribbon. */}
+      {/* Preserve the existing portfolio backdrop and feature gallery. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-gradient-to-br from-[#f6f7f9] via-[#dce5f1] to-[#b9cde8]">
         <div className="absolute right-0 top-0 h-[340px] w-[52%] bg-[radial-gradient(ellipse_at_top_right,#92c4ff70,transparent_72%)]"/>
-        <FilmRibbon/>
         <div className="absolute left-[27%] top-[40%] h-[300px] w-[85%] -rotate-12 rounded-[32px] border border-white/45 bg-gradient-to-br from-white/55 to-[#97bdec]/25 shadow-[0_30px_70px_#3469b820]"/>
       </div>
-      <header className="relative mb-7 max-w-4xl"><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Our work</span><h1 className="mt-6 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Selected concepts.<span className="block text-[#0647ed]">Built to perform.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">Explore how we turn distinct business identities into digital experiences built around their customers.</p></header>
+      <div className="relative mb-7 grid items-center gap-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-2">
+      <header className="relative min-w-0 max-w-4xl"><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Our work</span><h1 className="mt-6 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Selected concepts.<span className="block text-[#0647ed]">Built to perform.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">Explore how we turn distinct business identities into digital experiences built around their customers.</p></header>
+      <CinematicLens/>
+      </div>
       <ConceptCarousel/>
       <section data-nav-theme="light" className="mt-5 flex flex-col items-start justify-between gap-4 rounded-[24px] border border-white/90 bg-gradient-to-br from-white/85 to-[#c9dff6]/80 p-5 sm:flex-row sm:items-center sm:p-7">
         <div className="flex min-w-0 items-start gap-3"><div aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/80 text-[#1748a6]"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg></div><div><h2 className="text-xl font-black tracking-tight sm:text-2xl">Turn inspiration into a plan.</h2><p className="mt-1 text-sm leading-relaxed text-slate-600">Explore practical guides and build your website brief.</p></div></div>
