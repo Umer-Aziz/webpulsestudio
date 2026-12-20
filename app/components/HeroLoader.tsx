@@ -30,13 +30,13 @@ async function waveAsset(signal:AbortSignal){
  return URL.createObjectURL(new Blob([header,enc,bh,...chunks.map(x=>new Uint8Array(x))],{type:"model/gltf-binary"}));
 }
 export default function HeroLoader({ready,onDone}:{ready:boolean;onDone:()=>void}){
- const [mounted,setMounted]=useState(false),[expired,setExpired]=useState(false),[minimumElapsed,setMinimumElapsed]=useState(false),[src,setSrc]=useState("");
+ const [expired,setExpired]=useState(false),[minimumElapsed,setMinimumElapsed]=useState(false),[src,setSrc]=useState("");
  const viewer=useViewer();
  const container=useRef<HTMLDivElement>(null);
  const visible=useInView(container);
  const reduced=useReducedMotion();
  const modelRef=useRef<HTMLElement|null>(null);
- useEffect(()=>{setMounted(true);const minimum=setTimeout(()=>setMinimumElapsed(true),3000);const timer=setTimeout(()=>setExpired(true),6500);return()=>{clearTimeout(minimum);clearTimeout(timer)}},[]);
+ useEffect(()=>{const minimum=setTimeout(()=>setMinimumElapsed(true),3000);const timer=setTimeout(()=>setExpired(true),6500);return()=>{clearTimeout(minimum);clearTimeout(timer)}},[]);
  useEffect(()=>{let active=true;const controller=new AbortController();let url="";waveAsset(controller.signal).then(v=>{if(!active){URL.revokeObjectURL(v);return}url=v;setSrc(v)}).catch(()=>{if(active)setSrc(modelAsset("/webpulse-loader-optimized.glb"))});return()=>{active=false;controller.abort();if(url)URL.revokeObjectURL(url)}},[]);
  const open=!expired&&(!minimumElapsed||!ready);
  useEffect(()=>{
@@ -67,8 +67,7 @@ export default function HeroLoader({ready,onDone}:{ready:boolean;onDone:()=>void
  };
  el.addEventListener("load",start);if((el as HTMLElement & {loaded?:boolean}).loaded)start();
  return()=>{el.removeEventListener("load",start);cleanup()};
- },[open,viewer,src,reduced,mounted,visible]);
- if(!mounted)return null;
+ },[open,viewer,src,reduced,visible]);
  return <AnimatePresence onExitComplete={onDone}>{open&&<motion.div key="loader" ref={container} data-webpulse-loader="" role="status" aria-live="polite" initial={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?0:.3}} style={{position:"absolute",inset:0,zIndex:5,display:"grid",placeItems:"center",color:"#081329"}}>
  <div style={{textAlign:"center",width:"min(96%,340px)"}}>
  <div style={{fontWeight:800,letterSpacing:".08em",color:"#1748a6"}}>WebPulse STUDIO</div>
