@@ -1,117 +1,270 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useScroll, useSpring, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
-import type { ReactNode } from "react";
+import { createElement, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import Image from "next/image";
+import { useInView, useReducedMotion } from "framer-motion";
 import { openCalendly } from "@/app/lib/calendly";
+import { modelAsset } from "@/app/lib/modelAsset";
+import { useCursorGaze } from "./useCursorGaze";
+import s from "./HowItWorks.module.css";
 
-interface ProcessStep {
-  number: string;
-  label: string;
-  title: string;
-  description: string;
-  outcome: string;
-  accent: string;
-  bgTint: string;
-  icon: ReactNode;
+const steps = [
+  {
+    label: "Discovery",
+    title: "Free discovery call",
+    description: "A focused strategy session to understand your goals, audience and offer. Together, we agree what your website needs to achieve.",
+    outcome: "A clear action plan, scope and timeline.",
+    tip: "Let’s map out your goals before we start designing.",
+  },
+  {
+    label: "Design & build",
+    title: "See your ideas take shape",
+    description: "We bring your brand to life with thoughtful layouts, conversion-focused content and a fast, responsive website.",
+    outcome: "A working preview, ready for your feedback.",
+    tip: "You can explore the working preview and shape the details.",
+  },
+  {
+    label: "Refinement",
+    title: "Polished down to the details",
+    description: "We review your feedback, refine the experience and check responsive layouts, performance, accessibility and the initial SEO setup.",
+    outcome: "Reviewed and launch-ready pages.",
+    tip: "We test the experience across screen sizes before launch.",
+  },
+  {
+    label: "Launch & support",
+    title: "Ready for the world",
+    description: "We publish your website and prepare the initial indexing setup. Optional ongoing care keeps your website secure, updated and supported.",
+    outcome: "A live website and a clear path to ongoing care.",
+    tip: "Your site goes live. We can support you as your business grows.",
+  },
+] as const;
+
+const spatialQuery = "(min-width: 1050px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)";
+
+function Check({ className }: { className?: string }) {
+  return <svg className={className} aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6" /></svg>;
 }
 
-const steps: ProcessStep[] = [
-  {
-    number: "01",
-    label: "Discovery",
-    accent: "#2563eb",
-    bgTint: "rgba(37,99,235,0.08)",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-      </svg>
-    ),
-    title: "Free Discovery Call",
-    description:
-      "A focused strategy session to map your goals, audience and offer so we build the right site from day one.",
-    outcome: "You get: a clear action plan, scope and timeline.",
-  },
-  {
-    number: "02",
-    label: "Design + Build",
-    accent: "#7c3aed",
-    bgTint: "rgba(124,58,237,0.08)",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-          d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-      </svg>
-    ),
-    title: "Design & Build",
-    description:
-      "We design your pages, write conversion-focused structure and build a polished, fast website for your brand.",
-    outcome: "You get: a fully working preview ready for feedback.",
-  },
-  {
-    number: "03",
-    label: "Refine + Launch",
-    accent: "#0891b2",
-    bgTint: "rgba(8,145,178,0.08)",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-          d="M5 3l14 9-14 9V3z" />
-      </svg>
-    ),
-    title: "Review & Launch",
-    description:
-      "You review, we refine, then launch with clean SEO setup so your site goes live and starts getting discovered quickly.",
-    outcome: "You get: launch-ready pages and initial indexing setup.",
-  },
-  {
-    number: "04",
-    label: "Growth Support",
-    accent: "#059669",
-    bgTint: "rgba(5,150,105,0.08)",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-          d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
-      </svg>
-    ),
-    title: "Ongoing Support",
-    description:
-      "Post-launch care keeps everything secure, optimized and updated so your website keeps performing over time.",
-    outcome: "You get: peace of mind with proactive site management.",
-  },
-];
+function Arrow({ back = false }: { back?: boolean }) {
+  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={back ? "M19 12H5m7 7-7-7 7-7" : "M5 12h14m-7-7 7 7-7 7"} /></svg>;
+}
+
+function RobotFace() {
+  return <span className={s.face} aria-hidden="true"><span><i /><i /></span></span>;
+}
+
+function JourneyGuide({ active, visible }: { active: number; visible: boolean }) {
+  const robot = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const reduced = useReducedMotion();
+  const gaze = useCursorGaze(robot, visible && !reduced);
+  useEffect(() => {
+    if (!visible || ready || failed) return;
+    let alive = true;
+    const done = () => { if (alive) setReady(true); };
+    if (customElements.get("model-viewer")) { done(); return; }
+    let script = document.getElementById("webpulse-model-viewer-script");
+    if (!script) {
+      script = document.createElement("script");
+      script.id = "webpulse-model-viewer-script";
+      script.setAttribute("type", "module");
+      script.setAttribute("src", "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js");
+      document.head.appendChild(script);
+    }
+    const fail = () => { if (alive) setFailed(true); };
+    script.addEventListener("error", fail);
+    customElements.whenDefined("model-viewer").then(done);
+    return () => { alive = false; script?.removeEventListener("error", fail); };
+  }, [visible, ready, failed]);
+
+  return (
+    <div className={s.guide}>
+      <div ref={robot} className={s.robot} aria-hidden="true">
+        {(!loaded || failed) && <RobotFace />}
+        {ready && !failed && createElement("model-viewer", {
+          className: s.robotModel,
+          src: modelAsset("/ai/ai-premium-companion.glb"),
+          alt: "",
+          "camera-orbit": gaze.orbit,
+          "interaction-prompt": "none",
+          "shadow-intensity": "0",
+          loading: "lazy",
+          style: { opacity: loaded ? 1 : 0, animationPlayState: visible ? "running" : "paused" },
+          onLoad: () => setLoaded(true),
+          onError: () => setFailed(true),
+        })}
+      </div>
+      <div className={s.message} role="status"><span>WebPulse guide</span><p key={active}>{steps[active].tip}</p></div>
+    </div>
+  );
+}
+
+/* Small illustrative interfaces, built from real HTML so they stay crisp at any size. */
+function DiscoveryVisual() {
+  return <div className={s.demo + " " + s.discovery} aria-hidden="true">
+    <div className={s.orbital} />
+    <div className={s.meeting}>
+      <div className={s.demoTop}><span className={s.callIcon}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg></span><div><b>Strategy session</b><small>Discovery meeting</small></div></div>
+      <div className={s.calendar}><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span>{[12,13,14,15,16].map(day => <i key={day} data-chosen={day === 14}>{day}</i>)}</div>
+      <div className={s.confirm}><Check /> Meeting confirmed</div>
+    </div>
+    <div className={s.brief}><span className={s.fileMark}>↗</span><strong>Project brief</strong>{["Business goals", "Target audience", "Scope & timeline"].map(text => <div key={text}><Check />{text}</div>)}</div>
+  </div>;
+}
+
+function DesignVisual() {
+  return <div className={s.demo + " " + s.design} aria-hidden="true">
+    <div className={s.orbital} />
+    <div className={s.editor}>
+      <div className={s.windowBar}><span /><span /><span /><b>Website preview</b></div>
+      <div className={s.editorBody}><div className={s.editorSide}><i /><i /><i /><i /></div><div className={s.wireframe}><div><b>Make it<br />your own.</b><i /><i /><em>Explore →</em></div><div className={s.wireArt}><span/><span/><span/></div><div className={s.wireFooter}><i/><i/><i/></div></div></div>
+    </div>
+    <div className={s.swatches}><span>Brand system</span><div><i/><i/><i/><i/></div><b>Aa<span>Typography</span></b></div>
+  </div>;
+}
+
+function RefineVisual() {
+  return <div className={s.demo + " " + s.refine} aria-hidden="true">
+    <div className={s.orbital} />
+    <div className={s.audit}>
+      <div className={s.auditHeading}><div><b>Launch checklist</b><small>Preview quality review</small></div><span><Check /></span></div>
+      {["Responsive layout", "Performance", "Accessibility", "Security & SEO"].map((text,i) => <div key={text} className={s.auditRow}><span><Check /></span><b>{text}</b><i style={{ "--fill": (64 + i * 10) + "%" } as CSSProperties}/></div>)}
+    </div>
+    <div className={s.phone}><div className={s.phoneTop}/><div className={s.phoneHero}><i/><b>Preview</b><span/></div><i/><i/><div className={s.phoneGrid}><span/><span/><span/><span/></div><small>Mobile view</small></div>
+  </div>;
+}
+
+function LaunchVisual() {
+  return <div className={s.demo + " " + s.launch} aria-hidden="true">
+    <div className={s.orbital} />
+    <div className={s.liveWindow}><div className={s.windowBar}><span/><span/><span/><b>Website published</b><i /></div><Image src="/portfolio/advisory.webp" alt="" width={800} height={450} sizes="400px" /></div>
+    <div className={s.liveBadge}><span><Check /></span><div><b>Ready for launch</b><small>SSL · SEO · Hosting</small></div></div>
+    <div className={s.growth}><b>Growth tracking</b><svg viewBox="0 0 112 35" fill="none"><path d="M2 28 20 22 35 24 52 13 67 17 85 9 108 3V35H2Z" fill="#dbeafe"/><path d="M2 28 20 22 35 24 52 13 67 17 85 9 108 3" stroke="#2563eb" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg><span>Analytics ready</span></div>
+  </div>;
+}
+
+const visuals = [DiscoveryVisual, DesignVisual, RefineVisual, LaunchVisual];
+
+function EnergyRibbon() {
+  const path = "M8 530 C63 550 90 508 135 516 S230 565 300 526 S405 454 456 455 C498 455 511 484 541 444 L553 421 566 468 580 404 592 432 C630 413 646 359 626 317 S601 247 630 209 S656 115 620 32";
+  return <svg className={s.ribbon} viewBox="0 0 700 590" fill="none" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="journey-energy" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#a6d9fa"/><stop offset=".42" stopColor="#2f72ff"/><stop offset=".76" stopColor="#7055ef"/><stop offset="1" stopColor="#91caff"/></linearGradient></defs><path d={path} stroke="url(#journey-energy)" strokeWidth="18" opacity=".17" className={s.ribbonGlow}/><path d={path} stroke="url(#journey-energy)" strokeWidth="8" opacity=".25" strokeLinecap="round"/><path d={path} stroke="url(#journey-energy)" strokeWidth="2.5" strokeLinecap="round"/><path d={path} pathLength="100" stroke="#fff" strokeWidth="4" strokeLinecap="round" className={s.signal}/></svg>;
+}
 
 export default function HowItWorks() {
- const rail=useRef<HTMLDivElement>(null);
- const reduced=useReducedMotion();
- const {scrollYProgress}=useScroll({target:rail,offset:["start 65%","end 65%"]});
- const progress=useSpring(scrollYProgress,{stiffness:100,damping:28});
- const drift=useTransform(progress,[0,1],[0,-24]);
- const [active,setActive]=useState(0);
- useMotionValueEvent(scrollYProgress,"change",v=>setActive(Math.min(3,Math.floor(v*4))));
- return <section id="process" className="relative bg-[#f8fbff] py-16 lg:py-20">
- <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{background:"radial-gradient(ellipse at 15% 15%, #dbeafe80, transparent 55%)"}}/>
- <div className="relative mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
- <div className="self-start lg:sticky lg:top-32">
- <span className="inline-flex rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-700">Our process</span>
- <h2 className="mt-5 text-4xl font-black leading-tight tracking-tight text-slate-950 sm:text-5xl">A Clear 4-Step Process <span className="block text-blue-700">From Idea to Launch</span></h2>
- <p className="mt-5 max-w-md text-base leading-relaxed text-slate-600">No confusing handoffs, no agency fog. You always know the next milestone, what we are building and what you receive at each stage.</p>
- <motion.div style={reduced?{}:{y:drift}} className="mt-8 hidden rounded-2xl border border-blue-100 bg-white/80 p-5 shadow-sm lg:block">
- <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-slate-500"><span>Explore the journey</span><span className="text-blue-700">0{active+1} / 04</span></div>
- <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-blue-100"><motion.div className="h-full origin-left rounded-full bg-blue-600" style={{scaleX:reduced?1:progress}}/></div>
- <div className="mt-5 grid grid-cols-4 gap-2">{steps.map((step,i)=><div key={step.number} className="text-center"><div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl transition-colors" style={{background:i===active?step.accent:step.bgTint,color:i===active?"white":step.accent}}>{step.icon}</div><span className="mt-2 block text-[10px] font-semibold text-slate-600">{step.label}</span></div>)}</div>
- </motion.div>
- <button onClick={openCalendly} className="mt-7 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-blue-700">Book Strategy Call →</button>
- </div>
- <div ref={rail} className="relative space-y-5 pl-12 sm:pl-16">
- <div aria-hidden="true" className="absolute bottom-10 left-4 top-10 w-[2px] rounded-full bg-blue-100 sm:left-6"><motion.div className="h-full origin-top rounded-full bg-gradient-to-b from-blue-600 via-violet-500 to-emerald-500 shadow-[0_0_12px_#60a5fa]" style={{scaleY:reduced?1:progress}}/></div>
- {steps.map((step,i)=><motion.article key={step.number} initial={false} whileInView={reduced?{}:{y:[12,0],opacity:[.65,1]}} viewport={{once:false,amount:.35}} transition={{duration:.55}} className="relative rounded-2xl border bg-white p-5 shadow-sm transition-[border-color,box-shadow] duration-500 sm:p-7" style={{borderColor:i===active?step.accent+"80":"#e2e8f0",boxShadow:i===active?"0 12px 40px -18px "+step.accent+"55":undefined}}>
- <div aria-hidden="true" className="absolute -left-12 top-8 flex h-8 w-8 items-center justify-center rounded-full border-2 bg-white text-xs font-bold sm:-left-14" style={{borderColor:step.accent,color:i<=active?"white":step.accent,background:i<=active?step.accent:"white"}}>{step.number}</div>
- <div className="flex items-center justify-between gap-3"><motion.div animate={reduced?{}:{scale:i===active?1.08:1}} className="flex h-12 w-12 items-center justify-center rounded-xl" style={{background:step.bgTint,color:step.accent}}>{step.icon}</motion.div><span className="text-xs font-bold uppercase tracking-widest" style={{color:step.accent}}>{step.label}</span></div>
- <h3 className="mt-4 text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">{step.description}</p>
- <div className="mt-4 rounded-lg px-4 py-3 text-sm font-semibold" style={{background:step.bgTint,color:step.accent}}>{step.outcome}</div>
- </motion.article>)}
- </div></div></section>;
+  const journey = useRef<HTMLDivElement>(null);
+  const sticky = useRef<HTMLDivElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  const articles = useRef<(HTMLElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+  const [spatial, setSpatial] = useState(false);
+  const visible = useInView(journey, { amount: "some", margin: "-80px 0px -40px 0px" });
+
+  useEffect(() => {
+    const media = window.matchMedia(spatialQuery);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const root = journey.current;
+      const panel = sticky.current;
+      if (!root || !panel) return;
+      if (media.matches) {
+        const top = parseFloat(getComputedStyle(panel).top) || 0;
+        const range = Math.max(1, root.offsetHeight - panel.offsetHeight);
+        const v = Math.max(0, Math.min(1, (top - root.getBoundingClientRect().top) / range));
+        setActive(Math.round(v * (steps.length - 1)));
+      } else {
+        const target = window.innerHeight * 0.44;
+        let best = 0;
+        let distance = Infinity;
+        articles.current.forEach((article, i) => {
+          if (!article) return;
+          const box = article.getBoundingClientRect();
+          const d = Math.abs(box.top + Math.min(box.height * 0.4, 180) - target);
+          if (d < distance) { distance = d; best = i; }
+        });
+        setActive(best);
+      }
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const change = () => { setSpatial(media.matches); queue(); };
+    change();
+    media.addEventListener("change", change);
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue, { passive: true });
+    const observer = new ResizeObserver(queue);
+    if (journey.current) observer.observe(journey.current);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      media.removeEventListener("change", change);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, []);
+
+  function select(i: number) {
+    const root = journey.current;
+    const panel = sticky.current;
+    if (spatial && root && panel) {
+      const top = parseFloat(getComputedStyle(panel).top) || 0;
+      const start = root.getBoundingClientRect().top + window.scrollY - top;
+      window.scrollTo({ top: start + (root.offsetHeight - panel.offsetHeight) * i / 3, behavior: "smooth" });
+    } else {
+      articles.current[i]?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    }
+  }
+
+  function parallax(event: PointerEvent<HTMLDivElement>) {
+    if (!spatial || event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--mx", ((event.clientX - rect.left) / rect.width - .5) * 12 + "px");
+    event.currentTarget.style.setProperty("--my", ((event.clientY - rect.top) / rect.height - .5) * 8 + "px");
+  }
+
+  return (
+    <section id="process" className={s.section} data-nav-theme="light" aria-labelledby="process-heading">
+      <div ref={journey} className={s.journey} data-journey-active={active + 1} data-visible={visible}>
+        <div ref={sticky} className={s.sticky}>
+          <div className={s.intro}>
+            <span className={s.kicker}><i /> Our process</span>
+            <h2 id="process-heading">From idea <span>to launch.</span></h2>
+            <p className={s.lead}>Four clear steps, one connected journey. Know what we’re building, what happens next and what you receive at each stage.</p>
+            <nav aria-label="Explore our four-step process" className={s.stages}>
+              {steps.map((step, i) => <button key={step.label} onClick={() => select(i)} type="button" aria-controls={"journey-step-" + (i + 1)} aria-current={i === active ? "step" : undefined} className={s.stage}><span>{String(i + 1).padStart(2, "0")}</span>{step.label}<Arrow /></button>)}
+            </nav>
+            <JourneyGuide active={active} visible={visible} />
+            <button type="button" onClick={openCalendly} className={s.cta}>Book strategy call <Arrow /></button>
+          </div>
+          <div ref={scene} className={s.scene} onPointerMove={parallax} onPointerLeave={() => { scene.current?.style.removeProperty("--mx"); scene.current?.style.removeProperty("--my"); }}>
+            <div className={s.sceneBackground} aria-hidden="true" />
+            <EnergyRibbon />
+            <div className={s.deck}>
+              {steps.map((step, i) => {
+                const depth = (i - active + steps.length) % steps.length;
+                const Visual = visuals[i];
+                return <article ref={el => { articles.current[i] = el; }} id={"journey-step-" + (i + 1)} key={step.label} data-depth={depth} data-active={i === active} aria-hidden={spatial && i !== active ? true : undefined} className={s.panel} style={{ "--layer": depth, "--stack-order": 10 - depth, "--panel-index": i } as CSSProperties}>
+                  <header className={s.panelTop}><span className={s.stepNumber}>{String(i + 1).padStart(2, "0")}</span><span>{step.label}</span><span className={s.panelDots}><i/><i/><i/></span></header>
+                  <div className={s.panelBody}>
+                    <Visual />
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                    <div className={s.outcome}><span><Check /></span><div><small>You get</small><strong>{step.outcome}</strong></div></div>
+                  </div>
+                  <div className={s.mobileTip}><RobotFace /><p>{step.tip}</p></div>
+                </article>;
+              })}
+            </div>
+            <div className={s.sceneControls}>
+              <span className={s.count}>0{active + 1} <span>/ 04</span></span>
+              <span className={s.progress} aria-hidden="true"><i style={{ width: ((active + 1) / 4 * 100) + "%" }}/></span>
+              <button type="button" onClick={() => select(active - 1)} disabled={active === 0} aria-label="Previous stage"><Arrow back /></button>
+              <button type="button" onClick={() => select(active + 1)} disabled={active === 3} aria-label="Next stage"><Arrow /></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
