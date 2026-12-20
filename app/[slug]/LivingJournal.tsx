@@ -84,10 +84,9 @@ export default function LivingJournal({ guides }: { guides: Resource[] }) {
   },[playing,begin,clock]);
   useEffect(()=>{
     if(!turn)return;
-    let timeout:ReturnType<typeof setTimeout>;
     const complete=()=>{indexRef.current=turn.to;setIndex(turn.to);setTurn(null);turning.current=false;};
-    timeout=window.setTimeout(complete,motion?TURN_DURATION:0);
-    return()=>clearTimeout(timeout);
+    const timeout=window.setTimeout(complete,motion?TURN_DURATION:0);
+    return()=>window.clearTimeout(timeout);
   },[turn,motion]);
   const manual=(direction:1|-1)=>{if(turning.current)return;begin(direction);setClock(n=>n+1);};
   const keys=(event:KeyboardEvent<HTMLDivElement>)=>{if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();manual(event.key==="ArrowLeft"?-1:1);}};
