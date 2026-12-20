@@ -5,6 +5,7 @@ import { siteUrl } from "../lib/navigation";
 import { seoPages } from "../lib/seoPages";
 import Footer from "../components/Footer";
 import ExploreDestination from "./ExploreDestination";
+import BlogDestination from "./BlogDestination";
 import { featureFor, projectFor } from "./showcase";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -47,6 +48,8 @@ export default async function Landing({ params }: Props) {
   const p = seoPages.find((x) => x.slug === slug);
   if (!p) notFound();
   const feature = featureFor(slug);
+  if (slug === "blog" && feature)
+    return <BlogDestination feature={feature} title={p.title} />;
   if (feature)
     return <ExploreDestination feature={feature} title={p.title} slug={slug} />;
 
