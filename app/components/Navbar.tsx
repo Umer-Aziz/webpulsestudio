@@ -43,11 +43,17 @@ function PulseLogo({
           aria-hidden="true"
         >
           <path
-            className="pulse-path"
-            style={{ strokeDasharray: "none", animation: "none" }}
             d="M2,14 L10,14 L13,4 L16.5,24 L19,10 L22,19 L25,14 L44,14"
             stroke="#3b82f6"
             strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            className="wp-navbar-heartbeat-signal"
+            pathLength="100"
+            d="M2,14 L10,14 L13,4 L16.5,24 L19,10 L22,19 L25,14 L44,14"
+            strokeWidth="3.2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />

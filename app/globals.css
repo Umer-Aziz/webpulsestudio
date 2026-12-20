@@ -46,6 +46,28 @@ body {
   animation: heartbeat-draw 2.4s ease-in-out infinite;
 }
 
+/* Navbar heartbeat: a travelling highlight over the always-visible original mark. */
+.wp-navbar-heartbeat-signal {
+  stroke: #0850ed;
+  stroke-dasharray: 28 100;
+  stroke-dashoffset: 28;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px #60a5fa);
+  animation: wpNavbarHeartbeat 3s linear infinite;
+}
+.pulse-adaptive-nav[data-theme="dark"] .wp-navbar-heartbeat-signal {
+  stroke: #93c5fd;
+}
+@keyframes wpNavbarHeartbeat {
+  0% { stroke-dashoffset: 28; opacity: 0; }
+  8% { opacity: 1; }
+  55% { stroke-dashoffset: -100; opacity: 1; }
+  62%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wp-navbar-heartbeat-signal { animation: none; opacity: 0; }
+}
+
 /* ─── Gradient text utility ─────────────────────────────────── */
 .gradient-text {
   background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
