@@ -3,7 +3,6 @@
 import { modelAsset } from "../lib/modelAsset";
 import {createElement,useEffect,useRef,useState} from "react";
 import {useInView,useReducedMotion} from "framer-motion";
-import {openCalendly} from "@/app/lib/calendly";
 export default function FooterGuardian(){
  const ref=useRef<HTMLDivElement>(null);
  const visible=useInView(ref,{amount:.2});
@@ -20,8 +19,7 @@ export default function FooterGuardian(){
  const viewer=useRef<(HTMLElement & {loaded?:boolean;play?:()=>void;pause?:()=>void;currentTime?:number})|null>(null);
  useEffect(()=>{let alive=true;if(!customElements.get("model-viewer")&&!document.getElementById("webpulse-model-viewer-script")){const script=document.createElement("script");script.id="webpulse-model-viewer-script";script.type="module";script.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js";document.head.appendChild(script)}customElements.whenDefined("model-viewer").then(()=>{if(alive)setReady(true)});return()=>{alive=false}},[]);
  useEffect(()=>{const el=viewer.current;if(!el)return;const sync=()=>{if(visible&&!reduced)el.play?.();else {el.pause?.();if(reduced)el.currentTime=2.2}};el.addEventListener("load",sync);if(el.loaded)sync();return()=>{el.removeEventListener("load",sync);el.pause?.()}},[ready,visible,reduced]);
- return <div ref={ref} data-nav-theme="dark" className="relative mx-auto mt-10 grid max-w-5xl items-end gap-8 py-4 md:grid-cols-[1fr_1fr] md:gap-12">
- <div className="text-left md:pb-0"><p className="text-xs font-bold uppercase tracking-widest text-cyan-300">Your next move</p><h3 className="mt-3 text-2xl font-bold leading-tight text-white sm:text-3xl">Let's build something amazing together.</h3><p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">Thanks for exploring WebPulse. From websites to intelligent automation, we're ready to help.</p><button type="button" onClick={openCalendly} className="mt-5 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-500">Book Strategy Call →</button></div>
+ return <div ref={ref}>
  <div id="newsletter" className="relative mx-auto w-full max-w-[390px] pt-[112px] text-center">
  <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-36 w-60 -translate-x-1/2 rounded-full bg-blue-500/20 blur-2xl"/>
  <div className="pointer-events-none absolute left-1/2 top-0 z-20 h-[124px] w-[220px] -translate-x-1/2 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_90.32%,85%_90.32%,85%_94%,76%_94%,76%_90.32%,24%_90.32%,24%_94%,15%_94%,15%_90.32%,0_90.32%)]">
