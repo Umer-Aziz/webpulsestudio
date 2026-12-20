@@ -1,4 +1,5 @@
 .scene {
+  position: relative;
   width: min(94%, 610px);
   margin-right: 6%;
   justify-self: center;
@@ -94,15 +95,68 @@
 }
 .tip strong { color: #073fb8; }
 @media (max-width: 900px) {
-  .scene { width: 100%; max-width: 410px; margin: 0; }
+  .scene { width: 94%; max-width: 410px; margin: 0; }
   .tip { min-height: 4.5em; font-size: 13px; }
 }
+.motion { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .orbit, .rear::before { animation: drift 9s ease-in-out infinite alternate; }
-  .stage:is(:hover,:focus-within) .orbit, .stage:is(:hover,:focus-within) .rear::before { animation-play-state: paused; }
   .signal { animation: beat 3s linear infinite; }
   .crystal, .pulse { animation: hoverShield 5s ease-in-out infinite; }
+
+  @supports (offset-path: ellipse(50% 50% at 50% 50%)) {
+    .motion {
+      position: absolute;
+      left: 0;
+      top: calc(80cqw - 44px);
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffffad;
+      color: #0647ed;
+      border: 1px solid #ffffff;
+      cursor: pointer;
+    }
+    /* Both the light and buttons follow the tilted ring in its local coordinates. */
+    .orbit .node, .orbit::after {
+      position: absolute;
+      left: 0;
+      top: 0;
+      translate: none;
+      offset-path: ellipse(50% 50% at 50% 50%);
+      offset-rotate: 0deg;
+      offset-anchor: center;
+      animation: circuit 24s linear infinite;
+    }
+    .node:nth-child(1) { animation-delay: -15s; }
+    .node:nth-child(2) { animation-delay: -21s; }
+    .node:nth-child(3) { animation-delay: -9s; }
+    .node:nth-child(4) { animation-delay: -3s; }
+    .orbit::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 5px 2px cyan, 0 0 14px 4px #009dff;
+      pointer-events: none;
+      z-index: -1;
+      animation: circuit 6s linear infinite, passBehind 6s linear infinite;
+    }
+    .stage:focus-within .node, .stage:focus-within .orbit::after,
+    .stage:active .node, .stage:active .orbit::after,
+    .stage[data-paused="true"] :is(.node, .signal, .crystal, .pulse),
+    .stage[data-paused="true"] .orbit::after { animation-play-state: paused; }
+    @media (hover: hover) {
+      .stage:hover .node, .stage:hover .orbit::after { animation-play-state: paused; }
+    }
+  }
 }
-@keyframes drift { from { transform: rotate(-11deg); } to { transform: rotate(-16deg); } }
+@keyframes circuit { to { offset-distance: 100%; } }
+@keyframes passBehind {
+  0%, 55%, 95%, 100% { opacity: 1; }
+  59%, 91% { opacity: 0; }
+}
 @keyframes beat { to { stroke-dashoffset: -100; } }
 @keyframes hoverShield { 50% { translate: 0 -1cqw; } }
