@@ -145,26 +145,26 @@ export default function Footer() {
   const visible = useInView(bentoRef, { once: true, amount: "some" });
 
   return <footer data-nav-theme="light" data-static-headings="true" className="relative overflow-hidden bg-[#e9eef5]">
-    <div data-nav-theme="light" className="relative isolate px-3 pb-5 pt-5 sm:px-6 sm:pb-7 sm:pt-7" style={{background:`linear-gradient(180deg,${transitionColor(pathname)} 0%,#e9eef5 32%,#d6e4f5 100%)`}}>
+    <div data-nav-theme="light" className="relative isolate px-2 pb-5 pt-5 sm:px-6 sm:pb-7 sm:pt-7" style={{background:`linear-gradient(180deg,${transitionColor(pathname)} 0%,#e9eef5 32%,#d6e4f5 100%)`}}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"><div className="absolute -right-[8%] -top-[22%] h-[180%] w-[53%] -rotate-12 rounded-[40px] border border-white/65 bg-gradient-to-br from-white/40 to-[#a9c9ee]/25"/></div>
-      <div ref={bentoRef} className={`mx-auto grid max-w-[1440px] grid-cols-1 gap-2.5 rounded-[28px] border-[4px] border-white/85 bg-[#dfe9f5]/70 p-3 shadow-[0_20px_52px_-38px_#64748b] md:grid-cols-2 sm:rounded-[34px] sm:p-4 lg:grid-cols-12 lg:gap-3 lg:p-5 ${visible&&!reduced?"wp-f3-revealed":""}`}>
-        <BrandPanel reduced={reduced}/>
-        <DirectoryPanel title="Explore." links={quickLinks} pathname={pathname} reduced={reduced}/>
-        <DirectoryPanel title="Solutions." links={services} pathname={pathname} blue reduced={reduced}/>
-        <ContactDock reduced={reduced}/>
-      </div>
-    </div>
-    <div data-nav-theme="dark" className="relative overflow-hidden bg-[#091426]">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-9" style={{background:"linear-gradient(180deg,#d6e4f5 0%,#91b5dc 24%,#2e496a 58%,#091426 100%)"}}/>
-      <div aria-hidden="true" data-nav-theme="light" className="pointer-events-none absolute inset-x-0 top-0 h-3"/>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-9" style={{backgroundImage:"radial-gradient(ellipse 68% 46% at 10% -12%, rgba(59,130,246,0.16), transparent 62%), radial-gradient(ellipse 52% 42% at 100% 10%, rgba(6,182,212,0.12), transparent 60%)"}}/>
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 pb-7 pt-1 sm:px-6 lg:px-8 lg:pb-8">
-        {/* The original newsletter and its peeking 3D robot remain completely unchanged. */}
-        <FooterGuardian/>
-        <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-4 sm:flex-row">
-          <p className="text-center text-xs leading-relaxed text-slate-400 sm:text-left">© {year} Webpulse Studio. Trading name of Aurapulse Ltd. Registered in England &amp; Wales.</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            {[{label:"Privacy Policy",href:"/privacy"},{label:"Terms of Service",href:"/terms"}].map(item=><Link key={item.href} href={item.href} className={`inline-flex min-h-10 items-center rounded text-xs text-slate-300 transition-colors hover:text-white ${darkFocus}`}>{item.label}</Link>)}
+      <div className="mx-auto max-w-[1440px] rounded-[28px] border-[4px] border-white/85 bg-[#dfe9f5]/70 p-2 shadow-[0_20px_52px_-38px_#64748b] sm:rounded-[34px] sm:p-4 lg:p-5">
+        <div ref={bentoRef} className={`grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-12 lg:gap-3 ${visible&&!reduced?"wp-f3-revealed":""}`}>
+          <BrandPanel reduced={reduced}/>
+          <DirectoryPanel title="Explore." links={quickLinks} pathname={pathname} reduced={reduced}/>
+          <DirectoryPanel title="Solutions." links={services} pathname={pathname} blue reduced={reduced}/>
+          <ContactDock reduced={reduced}/>
+        </div>
+        {/* One continuous bento: the original CTA and newsletter share its dark lower card. */}
+        <div data-nav-theme="dark" className="relative mt-3 overflow-hidden rounded-[22px] border border-[#24436a]/40 bg-[#091426] sm:rounded-[26px]">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"radial-gradient(ellipse 68% 46% at 10% -12%, rgba(59,130,246,0.16), transparent 62%), radial-gradient(ellipse 52% 42% at 100% 10%, rgba(6,182,212,0.12), transparent 60%)"}}/>
+          <div className="relative z-10 mx-auto max-w-[1440px] px-2 pb-3 pt-1 sm:px-6 lg:px-8 lg:pb-4">
+            <FooterGuardian/>
+            <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-3 sm:flex-row">
+              <p className="text-center text-xs leading-relaxed text-slate-400 sm:text-left">© {year} Webpulse Studio. Trading name of Aurapulse Ltd. Registered in England &amp; Wales.</p>
+              <div className="flex flex-wrap justify-center gap-4">
+                {[{label:"Privacy Policy",href:"/privacy"},{label:"Terms of Service",href:"/terms"}].map(item=><Link key={item.href} href={item.href} className={`inline-flex min-h-10 items-center rounded text-xs text-slate-300 transition-colors hover:text-white ${darkFocus}`}>{item.label}</Link>)}
+              </div>
+            </div>
           </div>
         </div>
       </div>
