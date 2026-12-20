@@ -3,7 +3,7 @@
   width: 100%;
   max-width: 720px;
   min-width: 0;
-  aspect-ratio: 1672 / 941;
+  aspect-ratio: 2022 / 778;
   justify-self: center;
   isolation: isolate;
 }
@@ -13,20 +13,20 @@
   transform: translate3d(var(--pan-x,0px),var(--pan-y,0px),0);
   transition: transform .32s ease-out;
   pointer-events: none;
-  /* Keep the photograph's atmosphere, but feather its edges into the page. */
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 98%, transparent),
-    linear-gradient(to bottom, transparent, #000 7%, #000 91%, transparent);
-  mask-composite: intersect;
 }
+/* Blend just the photographic plate; preserve the contrast of the live elements. */
 .stageArt {
   object-fit: contain;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 89%, transparent),
+    linear-gradient(to bottom, transparent, #000 13%, #000 87%, transparent);
+  mask-composite: intersect;
 }
 .power {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 3px #5aeaff) drop-shadow(0 0 6px #59c4ff);
+  filter: drop-shadow(0 0 2px #69deff) drop-shadow(0 0 5px #64d7ff);
   z-index: 1;
 }
 .signal {
@@ -35,12 +35,12 @@
 }
 .beam {
   position: absolute;
-  left: 28%;
-  top: 20%;
-  width: 38%;
-  height: 55%;
+  left: 32%;
+  top: 24%;
+  width: 24%;
+  height: 48%;
   z-index: 1;
-  background: radial-gradient(ellipse at 0 50%, #daffffb0, #59cfff55 27%, transparent 75%);
+  background: radial-gradient(ellipse at 0 50%, #daffff90, #59cfff26 27%, transparent 75%);
   mix-blend-mode: screen;
   animation: project 4s ease-in-out both;
 }
@@ -53,14 +53,14 @@
 }
 .screen {
   position: absolute;
-  left: 37%;
-  top: 14%;
-  width: 38%;
-  height: 64%;
+  left: 47.5%;
+  top: 20%;
+  width: 31%;
+  height: 53%;
   transform-origin: left top;
   transform-style: preserve-3d;
   transition: transform .85s cubic-bezier(.22,.72,.26,1), opacity .75s ease, filter .75s ease;
-  transform: translate3d(-7%,6%,0) rotateY(-9deg) rotateZ(-4deg) scale(.95);
+  transform: translate3d(-3%,6%,0) rotateY(-9deg) rotateZ(-4deg) scale(.95);
   opacity: 0;
   pointer-events: none;
 }
@@ -87,13 +87,13 @@
 .screen[data-position="1"] {
   z-index: 2;
   opacity: .64;
-  transform: translate3d(49%,5%,-8px) rotateY(-11deg) rotateZ(-4deg) scale(.80);
+  transform: translate3d(52%,5%,-8px) rotateY(-11deg) rotateZ(-4deg) scale(.78);
   filter: saturate(.67);
 }
 .screen[data-position="2"] {
   z-index: 1;
   opacity: .50;
-  transform: translate3d(96%,11%,-16px) rotateY(-11deg) rotateZ(-4deg) scale(.61);
+  transform: translate3d(104%,12%,-16px) rotateY(-11deg) rotateZ(-4deg) scale(.58);
   filter: saturate(.48);
 }
 .chrome {
@@ -128,14 +128,14 @@
   background-repeat: no-repeat;
   transform: scaleY(-1) skewX(-6deg);
   filter: blur(2px) saturate(.6);
-  opacity: .28;
+  opacity: .16;
   mask-image: linear-gradient(to top,#000 0%,transparent 87%);
 }
 .motion {
   position: absolute;
   z-index: 5;
   right: 1%;
-  bottom: 0;
+  bottom: -2%;
   width: 32px;
   height: 32px;
   display: grid;
@@ -162,6 +162,7 @@
 }
 @media (max-width: 640px) {
   .scene { margin: 0 auto; }
+  .power { filter: drop-shadow(0 0 2px #75d9ff); }
   .panel { padding: 1px; }
   .motion { width: 30px; height: 30px; right: 1%; }
 }
