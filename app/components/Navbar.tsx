@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { openCalendly } from "@/app/lib/calendly";
@@ -142,7 +142,7 @@ export default function Navbar() {
   const isHome = pathname === "/";
 
   /* ── Scroll-based blur ── */
-  useEffect(() => {
+  useLayoutEffect(() => {
     let frame = 0;
     const readColor = createBackgroundReader();
     const update = () => {
@@ -157,13 +157,14 @@ export default function Navbar() {
           "main section, main > div, footer, [data-nav-theme]",
         ),
       );
-      setDark(resolveNavTheme(sections, x, y, readColor, !isHome));
+      setDark(resolveNavTheme(sections, x, y, readColor, !isHome && pathname !== "/portfolio" && pathname !== "/blog"));
     };
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(update);
     };
     update();
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {

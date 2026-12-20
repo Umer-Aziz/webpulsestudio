@@ -1,46 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { siteUrl } from "../lib/navigation";
 import { seoPages } from "../lib/seoPages";
 import Footer from "../components/Footer";
 import ExploreDestination from "./ExploreDestination";
-import BlogDestination from "./BlogDestination";
-import { featureFor, projectFor } from "./showcase";
+import { destinationMetadata } from "./destinationMetadata";
+import { featureFor } from "./showcase";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return seoPages.map(({ slug }) => ({ slug }));
+  return seoPages.filter(({ slug }) => slug !== "blog").map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const page = seoPages.find((x) => x.slug === slug);
-  if (!page) return {};
-  const feature = featureFor(slug);
-  const url = siteUrl + "/" + page.slug;
-  const description = feature?.intro ?? page.intro;
-  const images = feature ? [projectFor(feature.gallery[0]).src] : undefined;
-  return {
-    title: page.title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: page.title,
-      description,
-      url,
-      ...(images && { images }),
-    },
-    ...(images && {
-      twitter: {
-        card: "summary_large_image",
-        title: page.title,
-        description,
-        images,
-      },
-    }),
-  };
+  return destinationMetadata((await params).slug);
 }
 
 export default async function Landing({ params }: Props) {
@@ -48,8 +22,6 @@ export default async function Landing({ params }: Props) {
   const p = seoPages.find((x) => x.slug === slug);
   if (!p) notFound();
   const feature = featureFor(slug);
-  if (slug === "blog" && feature)
-    return <BlogDestination feature={feature} title={p.title} />;
   if (feature)
     return <ExploreDestination feature={feature} title={p.title} slug={slug} />;
 
