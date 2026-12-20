@@ -1,11 +1,10 @@
 "use client";
-import { useViewer } from "./useViewer";
 import { useInView } from "framer-motion";
 
 import { modelAsset } from "../lib/modelAsset";
 import {createElement,useEffect,useState,useRef} from "react";
 
-import {motion,AnimatePresence,useReducedMotion} from "framer-motion";
+import {motion,useReducedMotion} from "framer-motion";
 async function waveAsset(signal:AbortSignal){
  const res=await fetch(modelAsset("/webpulse-loader-optimized.glb"),{signal});if(!res.ok)throw Error("Loader asset unavailable");
  const raw=await res.arrayBuffer(),d=new DataView(raw),n=d.getUint32(12,true);
@@ -29,18 +28,15 @@ async function waveAsset(signal:AbortSignal){
  let json=JSON.stringify(j);while(new TextEncoder().encode(json).length%4)json+=" ";const enc=new TextEncoder().encode(json),header=new Uint8Array(20),h=new DataView(header.buffer);[0x46546c67,2,28+enc.length+offset,enc.length,0x4e4f534a].forEach((v,i)=>h.setUint32(i*4,v,true));const bh=new Uint8Array(8),b=new DataView(bh.buffer);b.setUint32(0,offset,true);b.setUint32(4,0x004e4942,true);
  return URL.createObjectURL(new Blob([header,enc,bh,...chunks.map(x=>new Uint8Array(x))],{type:"model/gltf-binary"}));
 }
-export default function HeroLoader({ready,onDone}:{ready:boolean;onDone:()=>void}){
- const [expired,setExpired]=useState(false),[minimumElapsed,setMinimumElapsed]=useState(false),[src,setSrc]=useState("");
- const viewer=useViewer();
+export default function HeroLoader({viewer,onDone}:{viewer:boolean;onDone:()=>void}){
+ const [src,setSrc]=useState("");
  const container=useRef<HTMLDivElement>(null);
  const visible=useInView(container);
  const reduced=useReducedMotion();
  const modelRef=useRef<HTMLElement|null>(null);
- useEffect(()=>{const minimum=setTimeout(()=>setMinimumElapsed(true),3000);const timer=setTimeout(()=>setExpired(true),6500);return()=>{clearTimeout(minimum);clearTimeout(timer)}},[]);
  useEffect(()=>{let active=true;const controller=new AbortController();let url="";waveAsset(controller.signal).then(v=>{if(!active){URL.revokeObjectURL(v);return}url=v;setSrc(v)}).catch(()=>{if(active)setSrc(modelAsset("/webpulse-loader-optimized.glb"))});return()=>{active=false;controller.abort();if(url)URL.revokeObjectURL(url)}},[]);
- const open=!expired&&(!minimumElapsed||!ready);
  useEffect(()=>{
- if(!visible||!open||!viewer||!src||reduced)return;
+ if(!visible||!viewer||!src||reduced)return;
  const el=modelRef.current;if(!el)return;
  type Attr={count:number;array:ArrayLike<number>;getX:(i:number)=>number;getY:(i:number)=>number;getZ:(i:number)=>number;setXYZ:(i:number,x:number,y:number,z:number)=>void;needsUpdate:boolean};
  type Mesh={geometry?:{attributes:{position:Attr;normal?:Attr}}};
@@ -67,16 +63,16 @@ export default function HeroLoader({ready,onDone}:{ready:boolean;onDone:()=>void
  };
  el.addEventListener("load",start);if((el as HTMLElement & {loaded?:boolean}).loaded)start();
  return()=>{el.removeEventListener("load",start);cleanup()};
- },[open,viewer,src,reduced,visible]);
- return <AnimatePresence onExitComplete={onDone}>{open&&<motion.div key="loader" ref={container} data-webpulse-loader="" role="status" aria-live="polite" initial={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?0:.3}} style={{position:"absolute",inset:0,zIndex:5,display:"grid",placeItems:"center",color:"#081329"}}>
+ },[viewer,src,reduced,visible]);
+ return <div ref={container} data-webpulse-loader="" role="status" aria-live="polite" style={{position:"absolute",inset:0,zIndex:5,display:"grid",placeItems:"center",color:"#081329"}}>
  <div style={{textAlign:"center",width:"min(96%,340px)"}}>
  <div style={{fontWeight:800,letterSpacing:".08em",color:"#1748a6"}}>WebPulse STUDIO</div>
- <motion.div animate={reduced?{y:0}:{y:[0,-6,0]}} transition={{duration:3,repeat:reduced||!visible?0:Infinity,ease:"easeInOut"}} style={{width:"min(270px,52vw,38vh)",height:"min(240px,45vw,33vh)",margin:"0 auto"}}>
+ <motion.div animate={reduced?{y:0}:{y:[0,-6,0]}} transition={{duration:3,repeat:reduced||!visible?0:Infinity,ease:"easeInOut"}} style={{width:"min(270px,70vw,48svh)",height:"min(260px,66vw,45svh)",margin:"0 auto"}}>
  {viewer&&src&&createElement("model-viewer",{ref:modelRef,src,alt:"Smiling WebPulse robot waving",autoplay:visible&&!reduced&&src.startsWith("blob:"),"animation-name":src.startsWith("blob:")?"LoaderWave":undefined,"camera-orbit":"0deg 90deg auto","interaction-prompt":"none","shadow-intensity":"0",style:{width:"var(--scene-size,100%)",height:"var(--scene-size,100%)",transform:"scale(var(--scene-scale,1))",transformOrigin:"top left",pointerEvents:"none"}})}
  </motion.div>
  <div style={{fontSize:"clamp(15px,4vw,20px)",fontWeight:700}}>Preparing your experience...</div>
  <div style={{height:5,margin:"8px auto",width:"80%",borderRadius:20,background:"#c4d6f3",overflow:"hidden"}}><motion.div style={{height:"100%",width:"40%",background:"#0647ed",borderRadius:20}} animate={reduced?{x:0}:{x:["-100%","250%"]}} transition={{duration:1.4,repeat:reduced||!visible?0:Infinity,ease:"easeInOut"}}/></div>
  <div style={{fontSize:13,color:"#475569"}}>Good things are loading.</div>
- <button type="button" onClick={()=>setExpired(true)} style={{marginTop:4,fontSize:12,color:"#1748a6",textDecoration:"underline"}}>Skip intro</button>
- </div></motion.div>}</AnimatePresence>;
+ <button type="button" onClick={onDone} style={{marginTop:4,minHeight:44,paddingInline:16,fontSize:14,color:"#1748a6",textDecoration:"underline"}}>Skip intro</button>
+ </div></div>;
 }
