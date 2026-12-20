@@ -72,7 +72,7 @@ export default function HeroLoader({ready,onDone}:{ready:boolean;onDone:()=>void
  <div style={{textAlign:"center",width:"min(96%,340px)"}}>
  <div style={{fontWeight:800,letterSpacing:".08em",color:"#1748a6"}}>WebPulse STUDIO</div>
  <motion.div animate={reduced?{y:0}:{y:[0,-6,0]}} transition={{duration:3,repeat:reduced||!visible?0:Infinity,ease:"easeInOut"}} style={{width:"min(270px,52vw,38vh)",height:"min(240px,45vw,33vh)",margin:"0 auto"}}>
- {viewer&&src&&createElement("model-viewer",{ref:modelRef,src,alt:"Smiling WebPulse robot waving",autoplay:visible&&!reduced&&src.startsWith("blob:"),"animation-name":src.startsWith("blob:")?"LoaderWave":undefined,"camera-orbit":"0deg 90deg auto","interaction-prompt":"none","shadow-intensity":"0",style:{width:"100%",height:"100%",pointerEvents:"none"}})}
+ {viewer&&src&&createElement("model-viewer",{ref:modelRef,src,alt:"Smiling WebPulse robot waving",autoplay:visible&&!reduced&&src.startsWith("blob:"),"animation-name":src.startsWith("blob:")?"LoaderWave":undefined,"camera-orbit":"0deg 90deg auto","interaction-prompt":"none","shadow-intensity":"0",style:{width:"var(--scene-size,100%)",height:"var(--scene-size,100%)",transform:"scale(var(--scene-scale,1))",transformOrigin:"top left",pointerEvents:"none"}})}
  </motion.div>
  <div style={{fontSize:"clamp(15px,4vw,20px)",fontWeight:700}}>Preparing your experience...</div>
  <div style={{height:5,margin:"8px auto",width:"80%",borderRadius:20,background:"#c4d6f3",overflow:"hidden"}}><motion.div style={{height:"100%",width:"40%",background:"#0647ed",borderRadius:20}} animate={reduced?{x:0}:{x:["-100%","250%"]}} transition={{duration:1.4,repeat:reduced||!visible?0:Infinity,ease:"easeInOut"}}/></div>
