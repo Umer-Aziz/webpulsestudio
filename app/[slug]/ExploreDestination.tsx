@@ -80,6 +80,8 @@ function Related({ feature }: { feature: Feature }) {
   );
 }
 
+import { PriceText } from "../components/CurrencyProvider";
+
 export default function ExploreDestination({
   feature,
   title,
@@ -214,11 +216,11 @@ export default function ExploreDestination({
               <h2>
                 {care ? "Need a hand after launch?" : "What are you planning?"}
               </h2>
-              {care && <p className={f.carePrice}>£149 <span>/ month</span></p>}
+              {care && <p className={f.carePrice}><PriceText text="£149"/> <span>/ month</span></p>}
               <p>
                 {care
                   ? "Monthly care plans can be cancelled with 30 days’ written notice."
-                  : "Website packages start at £499. We quote separately for specialist work."}
+                  : <>Website packages start at <PriceText text="£499"/>. We quote separately for specialist work.</>}
               </p>
             </div>
             <div className={s.actions}>

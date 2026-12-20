@@ -433,3 +433,23 @@ model-viewer {
   --progress-mask: transparent;
 }
 model-viewer::part(default-progress-bar) { display: none !important; }
+
+
+/* Currency display: stable glass control, shared conversion, no changing parent opacity. */
+.wp-currency-picker{min-width:0;max-width:100%;padding:12px 15px;border:1px solid #fff;border-radius:18px;background:#ffffffa8;color:#1748a6;box-shadow:0 3px 15px #315a9010;backdrop-filter:blur(12px)}
+.wp-currency-row{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.wp-currency-label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:750;max-width:100%;min-width:0}
+.wp-currency-label svg{flex-shrink:0}
+.wp-currency-label select{max-width:100%;min-width:0;min-height:44px;border-radius:12px;border:1px solid #ccdaee;background:#fff;color:#172b50;padding:8px 12px;font:inherit;cursor:pointer}
+.wp-currency-label select:focus-visible,.wp-currency-suggestion:focus-visible{outline:2px solid #0647ed;outline-offset:2px}
+.wp-currency-suggestion{border-radius:12px;border:1px solid #b2c9e8;background:#e9f2ff;padding:8px 12px;min-height:44px;color:#1748a6;font-size:12px;font-weight:750;cursor:pointer}
+.wp-currency-note{color:#475569;font-size:11px;line-height:1.5;margin-top:6px;min-height:1.5em}
+.wp-currency-note a{text-decoration:underline;text-underline-offset:2px}
+.wp-currency-compact{padding:9px 12px}
+.wp-currency-dark{background:#1e293b;color:#dbeafe;border-color:#334155}
+.wp-currency-dark .wp-currency-note{color:#cbd5e1}
+.wp-price-text{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.wp-currency-value{display:inline;animation:wpCurrencyValue .24s ease-out both}
+@keyframes wpCurrencyValue{from{opacity:.82}to{opacity:1}}
+@media(max-width:480px){.wp-currency-label{width:100%}.wp-currency-label select{flex:1 1 100%;width:100%}.wp-currency-picker{padding:10px}}
+@media(prefers-reduced-motion:reduce){.wp-currency-value{animation:none}}

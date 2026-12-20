@@ -116,12 +116,14 @@ function ResourceCollection({ resources }: { resources: Resource[] }) {
   </section>;
 }
 
+import { PriceText } from "../components/CurrencyProvider";
+
 export default function BlogHub({ feature,title,resources,projects }: {feature:Feature;title:string;resources:Resource[];projects:Project[]}) {
   return <main data-blog-hub data-static-headings="true" data-nav-theme="light" className={s.hub}><div className={s.wrap}>
     <section className={s.hero} data-nav-theme="light"><div className={s.heroIntro}><div><span className={s.eyebrow}>WebPulse / Insights & resources</span><h1>Ideas worth <span>building on.</span></h1><p>Practical guidance for small businesses planning a new website, improving their online presence and growing digitally.</p><div className={s.heroActions}><Link href="#checklist" className={s.primary}>Use the checklist <Icon name="arrow"/></Link><Link href="#resources" className={s.textLink}>Explore resources <Icon name="arrow"/></Link></div></div><LivingJournal guides={resources.filter(item=>item.kind==="Guide")}/></div><Featured resources={resources.filter(item=>item.kind==="Guide")}/></section>
     <Planner feature={feature} title={title}/>
     <section className={s.examples} data-nav-theme="light"><div className={s.examplesIntro}><span className={s.eyebrow}>Design references</span><h2>See ideas take shape.</h2><p>Browse three fictional website concepts for your planning inspiration. Open a design to explore the details.</p></div><div className={`${legacy.page} ${s.gallery}`}><ProjectGallery projects={projects}/></div></section>
     <ResourceCollection resources={resources}/>
-    <aside className={s.invite} data-nav-theme="dark"><div><h2>What are you planning?</h2><p>Website packages start at £499. We quote separately for specialist work.</p></div><div><Link href="/pricing" className={s.inviteLink}>View packages <Icon name="arrow"/></Link><Link href="/contact" className={s.primary}>Get a quote <Icon name="arrow"/></Link></div></aside>
+    <aside className={s.invite} data-nav-theme="dark"><div><h2>What are you planning?</h2><p>Website packages start at <PriceText text="£499"/>. We quote separately for specialist work.</p></div><div><Link href="/pricing" className={s.inviteLink}>View packages <Icon name="arrow"/></Link><Link href="/contact" className={s.primary}>Get a quote <Icon name="arrow"/></Link></div></aside>
   </div><style>{`@media print{body:has([data-blog-hub])> :not([data-blog-hub]):not(:has([data-blog-hub])){display:none!important}[data-blog-hub]{padding:0!important;background:white!important;color:#111!important}[data-blog-hub]>div> :not([data-blog-planner]){display:none!important}[data-blog-planner]{display:block!important;background:white!important;color:#111!important;border:0!important;padding:0!important}[data-blog-planner] button,[data-blog-planner] a{display:none!important}[data-blog-planner] p[hidden]{display:block!important}}`}</style></main>;
 }

@@ -16,7 +16,7 @@ interface FaqItem {
 const faqs: FaqItem[] = [
   {
     question: "Do you work with businesses outside the UK?",
-    answer: "Yes. We are based in Leeds, UK, and offer web design, AI automation and ongoing support to businesses worldwide. We collaborate remotely, and prices on our website are shown in GBP.",
+    answer: "Yes. We are based in Leeds, UK, and offer web design, AI automation and ongoing support to businesses worldwide. We collaborate remotely, and base prices are in GBP. You can select another currency on our pricing page to view converted estimates.",
     category: "Projects",
     keywords: "international worldwide global overseas abroad remote country countries location outside UK anywhere",
   },

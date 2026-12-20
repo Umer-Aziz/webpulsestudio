@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import {useCurrency} from "./CurrencyProvider";
 
 import { modelAsset } from "../lib/modelAsset";
 import {createElement,useEffect,useRef,useState} from "react";
@@ -8,7 +9,7 @@ import {useCursorGaze} from "./useCursorGaze";
 import {openCalendly} from "@/app/lib/calendly";
 type Answer={text:string;href?:string;label?:string};
 const topics:{question:string;match:RegExp;answer:Answer}[]=[
-{question:"Do you work with international clients?",match:/\b(?:worldwide|international|overseas|abroad|global|remote|countries|country)\b|(?:outside|only|based in|work in|serve).{0,35}\b(?:uk|united kingdom)\b|\b(?:uk|united kingdom)\b.{0,20}only|where are you based|where do you (?:operate|work)/i,answer:{text:"Yes! We are based in Leeds, UK, and offer web design, AI automation and ongoing support to businesses worldwide. Our team collaborates remotely. Prices on our website are shown in GBP.",href:"/contact",label:"Discuss your project"}},
+{question:"Do you work with international clients?",match:/\b(?:worldwide|international|overseas|abroad|global|remote|countries|country)\b|(?:outside|only|based in|work in|serve).{0,35}\b(?:uk|united kingdom)\b|\b(?:uk|united kingdom)\b.{0,20}only|where are you based|where do you (?:operate|work)/i,answer:{text:"Yes! We are based in Leeds, UK, and offer web design, AI automation and ongoing support to businesses worldwide. Our team collaborates remotely. Base prices are in GBP; the pricing page offers other currencies as estimates.",href:"/contact",label:"Discuss your project"}},
 {question:"What services do you offer?",match:/service|offer|what do you do|web design|website design/i,answer:{text:"We build custom, mobile-first websites, improve SEO and create AI chatbots, agents and workflow automations for businesses worldwide.",href:"/services",label:"Explore services"}},
 {question:"How much does a website cost?",match:/price|cost|budget|package|starter|business plan|pro plan|how much/i,answer:{text:"Starter is £499, Business £999 and Pro £1,999 as one-time project fees. AI solutions are individually quoted. We agree the scope before building.",href:"/pricing",label:"Compare packages"}},
 {question:"What can AI automate?",match:/ai|automat|chatbot|rag|crm|agent/i,answer:{text:"We offer AI chatbots with knowledge retrieval, connected AI agents and automation for CRM, onboarding, reporting and repetitive tasks. Pricing depends on your needs.",href:"/ai-automation",label:"Explore AI solutions"}},
@@ -25,6 +26,7 @@ function footerApproaching(footer: Pick<DOMRect, "top" | "bottom"> | undefined, 
  return !!footer && footer.bottom > viewportTop && footer.top <= viewportTop + viewportHeight + 24;
 }
 export default function WebsiteAssistant(){
+const {format,currency}=useCurrency();
 const [open,setOpen]=useState(false),[ready,setReady]=useState(false),[input,setInput]=useState("");
 const [visible,setVisible]=useState(false),[dark,setDark]=useState(false),[room,setRoom]=useState(320);
 const [messages,setMessages]=useState<Message[]>([greeting]);
@@ -69,7 +71,7 @@ return <aside data-assistant-theme={dark?"dark":"light"} hidden={!visible} aria-
 {open&&room>=150&&<section id="webpulse-assistant-chat" role="dialog" aria-label="WebPulse assistant chat" className="flex w-[min(340px,calc(100vw-24px))] sm:w-[min(340px,calc(100vw-140px))] flex-col overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#0d1728] text-white shadow-2xl" style={{height:Math.min(440,room)}}>
 <header className="assistant-header flex shrink-0 items-center justify-between border-b border-white/10 bg-[#14233a] px-4 py-3"><div><p className="text-sm font-bold">WebPulse Assistant</p><p className="text-xs text-cyan-300">Website guide</p></div><button ref={close} type="button" onClick={dismiss} aria-label="Close assistant" className="h-9 w-9 rounded-lg text-xl hover:bg-white/10">×</button></header>
 <div ref={scroll} role="log" aria-live="polite" className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3">
-{messages.map((m,i)=><div key={i} className={(m.role==="assistant"?"assistant-reply ":"")+"max-w-[92%] rounded-xl px-3 py-2 text-sm leading-relaxed "+(m.role==="user"?"ml-auto bg-blue-700 text-white":"mr-auto bg-[#1a2a40] text-slate-100")}><p>{m.text}</p>{m.href&&<Link onClick={dismiss} href={m.href} className="mt-2 block text-xs font-semibold text-cyan-300 underline">{m.label} →</Link>}</div>)}
+{messages.map((m,i)=><div key={i} className={(m.role==="assistant"?"assistant-reply ":"")+"max-w-[92%] rounded-xl px-3 py-2 text-sm leading-relaxed "+(m.role==="user"?"ml-auto bg-blue-700 text-white":"mr-auto bg-[#1a2a40] text-slate-100")}><p>{m.role==="assistant"?format(m.text):m.text}</p>{m.role==="assistant"&&currency!=="GBP"&&m.text.includes("£")&&<p className="mt-1 text-xs text-slate-300">Converted estimates · final billing in GBP.</p>}{m.href&&<Link onClick={dismiss} href={m.href} className="mt-2 block text-xs font-semibold text-cyan-300 underline">{m.label} →</Link>}</div>)}
 {messages.length===1&&<div className="flex flex-wrap gap-1.5">{topics.map(t=><button type="button" key={t.question} onClick={()=>ask(t.question)} className="assistant-question rounded-lg border border-blue-300/25 px-2 py-1.5 text-xs text-blue-100 hover:bg-blue-500/20">{t.question}</button>)}</div>}
 </div><div className="flex shrink-0 gap-2 border-t border-white/10 px-3 py-2"><button type="button" onClick={()=>{setMessages([greeting]);setInput("")}} className="text-xs text-slate-300 underline">Suggested questions</button><button type="button" onClick={()=>{dismiss();openCalendly()}} className="ml-auto text-xs font-semibold text-cyan-300">Book a call ↗</button></div>
 <form className="flex shrink-0 gap-2 px-3 pb-3" onSubmit={e=>{e.preventDefault();ask(input)}}><input aria-label="Ask a question" value={input} onChange={e=>setInput(e.target.value)} maxLength={300} placeholder="Ask about WebPulse…" className="min-w-0 flex-1 rounded-lg border border-slate-600 bg-[#091426] px-3 py-2 text-base text-white placeholder:text-slate-400"/><button type="submit" disabled={!input.trim()} aria-label="Send question" className="w-10 rounded-lg bg-blue-600 text-xl disabled:opacity-40">→</button></form></section>}

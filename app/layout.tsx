@@ -9,6 +9,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { navLinks, siteUrl } from "./lib/navigation";
 import "./globals.css";
+import { CurrencyProvider } from "./components/CurrencyProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -117,10 +118,12 @@ export default function RootLayout({
         <Analytics />
         <SpeedInsights />
         <StructuredData />
+        <CurrencyProvider>
         <Navbar />
         {children}
         <BackToTop />
         <WebsiteAssistant />
+        </CurrencyProvider>
         <Script
           src="https://assets.calendly.com/assets/external/widget.js"
           strategy="lazyOnload"
