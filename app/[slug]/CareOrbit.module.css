@@ -1,0 +1,87 @@
+.scene {
+  width: min(100%, 650px);
+  justify-self: center;
+  min-width: 0;
+  container-type: inline-size;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 1.24;
+  background: radial-gradient(ellipse closest-side, #ffffffd9, transparent);
+}
+.crystal {
+  position: absolute;
+  width: 75%;
+  height: auto;
+  left: 12.5%;
+  top: 4%;
+  mix-blend-mode: multiply;
+}
+.pulse {
+  position: absolute;
+  width: 49%;
+  left: 25.5%;
+  top: 38%;
+  filter: drop-shadow(0 0 3px #00eaff) drop-shadow(0 0 7px #009dff);
+}
+.signal { stroke-dasharray: 8 92; filter: drop-shadow(0 0 4px white); }
+.orbit {
+  position: absolute;
+  inset: 24% 3%;
+  border: 2px solid #f5ffff;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  box-shadow: 0 1px 2px #357ddd9c, 0 0 10px #59efff, inset 0 1px 3px #84cbff;
+}
+.node {
+  position: absolute;
+  width: clamp(44px, 14cqw, 82px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: 12deg;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #0647ed;
+  border: 1px solid white;
+  cursor: pointer;
+  touch-action: manipulation;
+  background:
+    radial-gradient(ellipse at 26% 13%, white, transparent 27%),
+    linear-gradient(135deg,#a5cdff,#f6fcff 40%,#d6ecff 75%,#fff);
+  box-shadow: inset 1px 2px 4px #3e83d891, inset -3px -4px 5px #ffffff,
+    inset 0 -7px 9px #5e95da88, 0 2px 2px #235eac88, 0 10px 22px #005cdb25;
+  transition: scale .25s, box-shadow .25s;
+}
+.node:nth-child(1) { left: 8%; top: 22.87%; }
+.node:nth-child(2) { left: 92%; top: 22.87%; }
+.node:nth-child(3) { left: 8%; top: 77.13%; }
+.node:nth-child(4) { left: 92%; top: 77.13%; }
+.node svg { width: 54%; }
+.node[aria-pressed="true"] {
+  scale: 1.08;
+  box-shadow: inset 0 0 12px #76baff, 0 0 0 2px #357eff, 0 0 24px #28caff;
+}
+.tip {
+  max-width: 54ch;
+  margin: 0 auto;
+  color: #33496b;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.5;
+  min-height: 3em;
+}
+.tip strong { color: #073fb8; }
+@media (max-width: 900px) {
+  .scene { max-width: 410px; }
+  .tip { min-height: 4.5em; font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit { animation: drift 9s ease-in-out infinite alternate; }
+  .stage:hover .orbit, .orbit:focus-within { animation-play-state: paused; }
+  .signal { animation: beat 3s linear infinite; }
+  .crystal, .pulse { animation: hoverShield 5s ease-in-out infinite; }
+}
+@keyframes drift { from { transform: rotate(-8deg); } to { transform: rotate(-17deg); } }
+@keyframes beat { to { stroke-dashoffset: -100; } }
+@keyframes hoverShield { 50% { translate: 0 -1cqw; } }
