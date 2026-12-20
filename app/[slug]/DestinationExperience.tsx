@@ -69,8 +69,38 @@ function JourneyScene({ step, index, project }: {step:Step;index:number;project:
 }
 function SeoScene() {
   const [run, replay] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [motionAllowed, setMotionAllowed] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const sync = () => setMotionAllowed(motion.matches && !document.hidden);
+    sync();
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    const observer = "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => setVisible(!!entry?.isIntersecting), { threshold: .12 })
+      : null;
+    if (root.current && observer) observer.observe(root.current);
+    else setVisible(true);
+    return () => {
+      observer?.disconnect();
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (paused || !visible || !motionAllowed) return;
+    // The final ripple ends at 4.6s; hold the completed café scene for 3s.
+    const timer = window.setTimeout(() => replay(n => n + 1), 4600 + 3000);
+    return () => window.clearTimeout(timer);
+  }, [run, paused, visible, motionAllowed]);
+
   return (
-    <div className={m.scene}
+    <div ref={root} className={m.scene}
       onPointerMove={e => {
         if (e.pointerType !== "mouse") return;
         const box = e.currentTarget.getBoundingClientRect();
@@ -100,6 +130,11 @@ function SeoScene() {
       </div>
       <button className={m.replay} type="button" onClick={() => replay(n => n+1)} aria-label="Replay local search animation">
         <Icon name="refresh"/>
+      </button>
+      <button className={m.replay} style={{ left: "calc(4% + 52px)" }} type="button"
+        onClick={() => setPaused(value => !value)}
+        aria-label={paused ? "Resume automatic local search replay" : "Pause automatic local search replay"}>
+        <Icon name={paused ? "play" : "pause"}/>
       </button>
     </div>
   );
