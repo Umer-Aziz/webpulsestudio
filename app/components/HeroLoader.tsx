@@ -51,11 +51,13 @@ export default function HeroLoader({ready}:{ready:boolean}){
  const head:number[]=[];const base:number[][]=[],normals:number[][]=[];
  for(let i=0;i<pos.count;i++){if(i<3445&&pos.getY(i)>-.075){head.push(i);base.push([pos.getX(i),pos.getY(i),pos.getZ(i)]);normals.push(norm?[norm.getX(i),norm.getY(i),norm.getZ(i)]:[0,0,0])}}
  let yaw=0,pitch=0,tx=0,ty=0;
- const move=(e:PointerEvent)=>{if(e.pointerType!=="mouse")return;tx=(e.clientX/window.innerWidth-.5)*.44;ty=(e.clientY/window.innerHeight-.5)*.28};
- const reset=()=>{tx=0;ty=0};
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(tick)};
+ const move=(e:PointerEvent)=>{if(e.pointerType!=="mouse")return;tx=(e.clientX/window.innerWidth-.5)*.44;ty=(e.clientY/window.innerHeight-.5)*.28;schedule()};
+ const reset=()=>{tx=0;ty=0;schedule()};
  const rotate=(x:number,y:number,z:number)=>{const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);const xx=cy*x+sy*z,zz=-sy*x+cy*z;return [xx,cp*y-sp*zz,sp*y+cp*zz]};
- const tick=()=>{yaw+=(tx-yaw)*.09;pitch+=(ty-pitch)*.09;head.forEach((i,k)=>{const b=base[k],q=rotate(b[0]-.04,b[1]+.045,b[2]);pos.setXYZ(i,q[0]+.04,q[1]-.045,q[2]);if(norm){const n=rotate(...normals[k] as [number,number,number]);norm.setXYZ(i,n[0],n[1],n[2])}});pos.needsUpdate=true;if(norm)norm.needsUpdate=true;scene.queueRender?.();frame=requestAnimationFrame(tick)};
- window.addEventListener("pointermove",move,{passive:true});window.addEventListener("blur",reset);document.documentElement.addEventListener("pointerleave",reset);frame=requestAnimationFrame(tick);
+ // The waving animation is handled by model-viewer; only touch geometry on mouse movement.
+ const tick=()=>{frame=0;const dy=tx-yaw,dp=ty-pitch,settled=Math.abs(dy)+Math.abs(dp)<.001;yaw=settled?tx:yaw+dy*.09;pitch=settled?ty:pitch+dp*.09;head.forEach((i,k)=>{const b=base[k],q=rotate(b[0]-.04,b[1]+.045,b[2]);pos.setXYZ(i,q[0]+.04,q[1]-.045,q[2]);if(norm){const n=rotate(...normals[k] as [number,number,number]);norm.setXYZ(i,n[0],n[1],n[2])}});pos.needsUpdate=true;if(norm)norm.needsUpdate=true;scene.queueRender?.();if(!settled)frame=requestAnimationFrame(tick)};
+ window.addEventListener("pointermove",move,{passive:true});window.addEventListener("blur",reset);document.documentElement.addEventListener("pointerleave",reset);
  cleanup=()=>{cancelAnimationFrame(frame);window.removeEventListener("pointermove",move);window.removeEventListener("blur",reset);document.documentElement.removeEventListener("pointerleave",reset);head.forEach((i,k)=>{pos.setXYZ(i,base[k][0],base[k][1],base[k][2]);if(norm)norm.setXYZ(i,normals[k][0],normals[k][1],normals[k][2])});pos.needsUpdate=true;if(norm)norm.needsUpdate=true};
  };
  el.addEventListener("load",start);if((el as HTMLElement & {loaded?:boolean}).loaded)start();
