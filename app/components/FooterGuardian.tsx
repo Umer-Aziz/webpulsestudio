@@ -1,4 +1,5 @@
 "use client";
+import { useViewer } from "./useViewer";
 
 import { modelAsset } from "../lib/modelAsset";
 import {createElement,useEffect,useRef,useState} from "react";
@@ -7,7 +8,8 @@ export default function FooterGuardian(){
  const ref=useRef<HTMLDivElement>(null);
  const visible=useInView(ref,{amount:.2});
  const reduced=useReducedMotion();
- const [ready,setReady]=useState(false);
+ const near=useInView(ref,{once:true,margin:"240px"});
+ const ready=useViewer(near);
  const [email,setEmail]=useState("");
  const [consent,setConsent]=useState(false);
  const [status,setStatus]=useState<"idle"|"loading"|"success"|"error">("idle");
@@ -17,7 +19,6 @@ export default function FooterGuardian(){
  try{const r=await fetch("/api/newsletter",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,consent,website:new FormData(e.currentTarget).get("website")})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Please try again.");setStatus("success");setMessage("Check your inbox to confirm your subscription.");setEmail("");setConsent(false)}catch(err){setStatus("error");setMessage(err instanceof Error?err.message:"Please try again.")}
  }
  const viewer=useRef<(HTMLElement & {loaded?:boolean;play?:()=>void;pause?:()=>void;currentTime?:number})|null>(null);
- useEffect(()=>{let alive=true;if(!customElements.get("model-viewer")&&!document.getElementById("webpulse-model-viewer-script")){const script=document.createElement("script");script.id="webpulse-model-viewer-script";script.type="module";script.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js";document.head.appendChild(script)}customElements.whenDefined("model-viewer").then(()=>{if(alive)setReady(true)});return()=>{alive=false}},[]);
  useEffect(()=>{const el=viewer.current;if(!el)return;const sync=()=>{if(visible&&!reduced)el.play?.();else {el.pause?.();if(reduced)el.currentTime=2.2}};el.addEventListener("load",sync);if(el.loaded)sync();return()=>{el.removeEventListener("load",sync);el.pause?.()}},[ready,visible,reduced]);
  return <div ref={ref}>
  <div id="newsletter" className="relative mx-auto w-full max-w-[390px] pt-[112px] text-center">
