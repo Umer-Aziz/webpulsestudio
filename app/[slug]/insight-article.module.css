@@ -19,9 +19,8 @@
 .primary:hover{background:#184ac1;transform:translateY(-2px)}
 .textLink{color:#1748a6;text-decoration:none}
 .textLink:hover{text-decoration:underline;text-underline-offset:4px}
-.heroVisual{position:relative;min-width:0;width:100%;aspect-ratio:1.15;display:grid;place-items:center;isolation:isolate;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 84%,transparent);mask-composite:intersect}
+.heroVisual{position:relative;min-width:0;width:100%;aspect-ratio:1.16;display:grid;place-items:center;isolation:isolate;overflow:visible}
 .cover{object-fit:cover}
-.heroArtwork{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 49%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .summary{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:clamp(20px,3vw,36px);border-left:4px solid var(--blue)}
 .summary h2{font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:8px}.summary p{max-width:82ch}.summary .textLink{flex-shrink:0}
 .comparison,.related{padding:clamp(20px,3vw,38px)}
@@ -40,11 +39,30 @@
 .relatedGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.nextGuide{overflow:hidden;border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:42% 1fr;background:#f8fbff;transition:box-shadow .25s}.nextGuide:hover{box-shadow:0 12px 22px -15px #315a90}.nextImage{position:relative;min-height:150px;overflow:hidden}.nextGuide>div:last-child{padding:17px}.nextGuide small{color:#1748a6;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.08em}.nextGuide h3{font-size:clamp(1rem,1.6vw,1.35rem);margin:8px 0}.nextGuide span,.relatedLinks span{color:var(--blue)}.relatedLinks{display:flex;flex-direction:column;justify-content:center}.relatedLinks a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;min-height:44px}.relatedLinks a:hover{color:var(--blue)}
 @media(max-width:840px){.page{padding-top:90px}.hero{grid-template-columns:1fr}.heroVisual{width:min(100%,540px);margin-inline:auto;max-height:390px}.summary,.sectionHead{align-items:flex-start;flex-direction:column;gap:10px}.reading{grid-template-columns:1fr;gap:26px}.toc{position:static;padding:0 0 15px;border-bottom:1px solid var(--line)}.toc nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.checklist{grid-template-columns:1fr}.invite{align-items:flex-start;flex-direction:column}.relatedGrid{grid-template-columns:1fr}.compareGrid{grid-template-columns:1fr}.compareItem+.compareItem{border-left:0;border-top:1px solid var(--line)}.compareItem>p{min-height:0}.compareItem>div{margin-top:10px}}
 @media(max-width:480px){.page{padding-inline:12px}.hero,.summary,.comparison,.reading,.checklist,.related{border-radius:20px;padding:18px}.hero h1{font-size:clamp(2.1rem,9.4vw,2.8rem)}.heroVisual{aspect-ratio:1.14;max-height:320px}.toc nav{grid-template-columns:1fr}.nextGuide{grid-template-columns:1fr}.nextImage{aspect-ratio:1.75;min-height:0}.invite{border-radius:20px}.example{padding:14px 16px}.actions{gap:10px}}
-@media(prefers-reduced-motion:reduce){.page *, .page *::before,.page *::after{transition:none!important}.heroArtwork,.primary:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.page *, .page *::before,.page *::after{transition:none!important}.primary:hover{transform:none}}
 
 /* The approved WebP renders the actual refractive glass, highlights and reflections.
    Edges fade into the shared hero gradient instead of adding a framed inner card. */
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.heroVisual:hover .heroArtwork{transform:scale(1.025)}}
+
 @media(min-width:841px){.heroCopy{padding-block:8px}.heroVisual{max-height:490px}}
 @media(max-width:840px){.hero{gap:6px}.heroCopy{padding-bottom:0}.hero h1{text-wrap:pretty}.heroVisual{aspect-ratio:1.25}}
 @media(max-width:480px){.hero h1{font-size:clamp(2.05rem,8.8vw,2.75rem);line-height:1.09}.heroVisual{aspect-ratio:1.22}.hero .actions{margin-top:16px}.hero .primary{padding-inline:17px}}
+
+/* The layers use the same original photograph, clipped to its actual objects.
+   Only transform/opacity and small SVG signal highlights animate. */
+.glassScene{display:block;width:100%;height:100%;max-height:100%;overflow:visible}
+.glassScene :is(.glassShield,.glassPanel,.glassChart,.glassRing,.glassBubble,.glassCrystal,.glassIcon){transform-box:fill-box;transform-origin:center;animation:glassLevitate 5s ease-in-out infinite}
+.glassShield{animation-delay:-1.3s!important;--lift:-5px}.glassPanel{animation-delay:-.4s!important;--lift:-3px}.glassChart{animation-delay:-2.2s!important;--lift:-5px}.glassRing{animation-delay:-3s!important;--lift:-3px}.glassBubble{--lift:-7px}.glassCrystal{animation-delay:-1.6s!important;--lift:-7px}.glassIcon{--lift:-5px}
+.glassCheck{stroke-dasharray:1;stroke-dashoffset:1;animation:glassTrace 4s ease-in-out infinite}
+.glassBar{transform-box:fill-box;transform-origin:center bottom;animation:glassBarRise 3.8s ease-in-out infinite}
+.glassSignal{stroke-dasharray:8 92;stroke-dashoffset:100;animation:glassSignalFlow 3s linear infinite}
+.glassDot,.glassCore{transform-box:fill-box;transform-origin:center;animation:glassSpark 2.8s ease-in-out infinite}
+.glassMotion{position:absolute;bottom:2%;right:1%;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#1748a6;background:#f4f8ffe6;border:1px solid #fff;box-shadow:0 6px 18px -10px #1748a6;cursor:pointer}
+.heroVisual[data-playing=false] .glassScene *{animation-play-state:paused!important}
+@keyframes glassLevitate{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--lift,-5px))}}
+@keyframes glassTrace{0%,12%{stroke-dashoffset:1;opacity:0}36%,72%{stroke-dashoffset:0;opacity:.95}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes glassBarRise{0%,100%{transform:scaleY(.15);opacity:0}45%{transform:scaleY(1);opacity:.72}}
+@keyframes glassSignalFlow{to{stroke-dashoffset:0}}
+@keyframes glassSpark{0%,100%{opacity:.08;transform:scale(.7)}50%{opacity:.75;transform:scale(1.13)}}
+@media(max-width:840px){.glassMotion{bottom:0;right:0;width:34px;height:34px}.glassScene{max-height:390px}}
+@media(prefers-reduced-motion:reduce){.glassScene *{animation:none!important}.glassMotion{display:none}.glassCheck,.glassSignal,.glassDot,.glassCore,.glassBar{opacity:0}}
