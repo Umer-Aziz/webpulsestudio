@@ -13,7 +13,8 @@ const bubble = "M17 332 C17 272 65 230 145 230 C210 230 265 268 269 331 C270 391
 const crystal = "M423 228 L499 269 L529 338 L500 405 L423 455 L343 412 L312 337 L339 271Z";
 const iconYs = [176, 287, 395];
 const heartbeat = "M0 550 H126 Q134 550 137 540 Q142 536 147 553 Q151 568 156 550 L170 493 Q173 482 175 502 L185 585 Q188 605 192 583 L203 546 Q206 537 210 548 L217 563 Q220 567 225 559 Q236 546 246 557 Q252 564 258 548 L267 531 Q271 527 274 539 L280 557 Q284 567 290 557 L296 551 L305 556 H707";
-const branches = ["M262 326 C286 328 295 344 319 339", "M495 288 C550 293 526 214 598 214", "M527 339 C558 338 568 324 598 324", "M507 414 C548 416 543 433 598 433"];
+// Extend connectors under their image cutouts so independent levitation never exposes the ends.
+const branches = ["M247 326 C286 328 295 344 338 339", "M469 283 C550 293 526 214 614 214", "M507 339 C558 338 568 324 614 324", "M468 386 C510 391 539 433 614 433"];
 
 export default function InsightGlassScene({ readiness, src, alt }: { readiness: boolean; src: string; alt: string }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
