@@ -42,3 +42,14 @@
 @media(max-width:840px){.page{padding-top:90px}.hero{grid-template-columns:1fr}.heroVisual{max-height:370px}.summary,.sectionHead{align-items:flex-start;flex-direction:column;gap:10px}.reading{grid-template-columns:1fr;gap:26px}.toc{position:static;padding:0 0 15px;border-bottom:1px solid var(--line)}.toc nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.checklist{grid-template-columns:1fr}.invite{align-items:flex-start;flex-direction:column}.relatedGrid{grid-template-columns:1fr}.compareGrid{grid-template-columns:1fr}.compareItem+.compareItem{border-left:0;border-top:1px solid var(--line)}.compareItem>p{min-height:0}.compareItem>div{margin-top:10px}}
 @media(max-width:480px){.page{padding-inline:12px}.hero,.summary,.comparison,.reading,.checklist,.related{border-radius:20px;padding:18px}.hero h1{font-size:clamp(2.1rem,9.4vw,2.8rem)}.heroVisual{border-radius:14px}.toc nav{grid-template-columns:1fr}.nextGuide{grid-template-columns:1fr}.nextImage{aspect-ratio:1.75;min-height:0}.invite{border-radius:20px}.example{padding:14px 16px}.actions{gap:10px}}
 @media(prefers-reduced-motion:reduce){.page *, .page *::before,.page *::after{transition:none!important}.heroVisual:hover .cover,.primary:hover{transform:none}}
+
+/* Square artwork keeps the light paths aligned at every viewport. */
+.heroVisual{aspect-ratio:707/702;max-height:none}
+.heroVisual:hover .cover{transform:none}
+.artLights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.lightTrack{fill:none;stroke:#e9ffff;stroke-width:3;stroke-linecap:round;stroke-dasharray:12 160;filter:drop-shadow(0 0 4px #00baff);animation:insightFlow 3s linear infinite}
+.lightTrack:nth-child(2){animation-delay:-.8s}.lightTrack:nth-child(3){animation-delay:-1.5s}.lightTrack:nth-child(4){animation-delay:-2.2s}
+.coreGlow{fill:#c7ffff;filter:blur(9px);animation:insightGlow 3s ease-in-out infinite}
+@keyframes insightFlow{from{stroke-dashoffset:172}to{stroke-dashoffset:0}}
+@keyframes insightGlow{0%,100%{opacity:.12}50%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.artLights{display:none}}
