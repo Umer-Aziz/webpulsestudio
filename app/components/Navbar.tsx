@@ -223,13 +223,13 @@ export default function Navbar() {
     <header
       data-adaptive-nav
       data-theme={dark ? "dark" : "light"}
-      className={`pulse-adaptive-nav fixed top-3 left-3 right-3 mx-auto max-w-[1160px] rounded-2xl z-50 transition-[background-color,border-color,box-shadow,color] duration-300 motion-reduce:transition-none ${
+      className={`pulse-adaptive-nav fixed top-3 left-3 right-3 mx-auto max-w-[1160px] xl:left-[clamp(12px,4vw,56px)] xl:right-[clamp(12px,4vw,56px)] xl:max-w-[1440px] rounded-2xl z-50 transition-[background-color,border-color,box-shadow,color] duration-300 motion-reduce:transition-none ${
         scrolled
           ? "bg-white/95 backdrop-blur-xl border border-blue-100 shadow-lg"
           : "bg-white/90 backdrop-blur-xl border border-blue-100"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-5">
+      <div className="w-full px-4 sm:px-6 lg:px-5">
         <div className="flex items-center justify-between h-14 lg:h-16">
           <PulseLogo onClick={(e) => followLink(e, "/")} />
 
