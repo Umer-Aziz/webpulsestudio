@@ -53,3 +53,23 @@
 @keyframes insightFlow{from{stroke-dashoffset:172}to{stroke-dashoffset:0}}
 @keyframes insightGlow{0%,100%{opacity:.12}50%{opacity:.65}}
 @media(prefers-reduced-motion:reduce){.artLights{display:none}}
+
+/* Independent vector objects, not a static cover with an overlay. */
+.liveScene{display:block;width:100%;height:100%;overflow:hidden}
+.liveScene :is(.bubbleFloat,.crystalFloat,.panelFloat,.shieldFloat,.chartFloat,.iconFloat){animation:glassFloat 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.liveScene .panelFloat{animation-delay:-1s}.liveScene .shieldFloat{animation-delay:-2s}.liveScene .chartFloat{animation-delay:-3s}.liveScene .crystalFloat{animation-delay:-1.5s}
+.crystalTurn{transform-box:fill-box;transform-origin:center;animation:crystalTurn 12s linear infinite}
+.liveRing{transform-box:fill-box;transform-origin:center;animation:crystalTurn 10s linear infinite}
+.chatDot{transform-box:fill-box;transform-origin:center;animation:dotPulse 1.8s ease-in-out infinite}
+.liveSignal{stroke-dasharray:25 150;animation:signalFlow 2.2s linear infinite}
+.liveCheck{stroke-dasharray:65;animation:checkReveal 4s ease-in-out infinite}
+.liveBar{transform-box:fill-box;transform-origin:center bottom;animation:barRise 3s ease-in-out infinite}
+.floorPulse{transform-box:fill-box;transform-origin:center;animation:floorPulse 5s ease-in-out infinite}
+@keyframes glassFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes crystalTurn{to{transform:rotate(360deg)}}
+@keyframes dotPulse{0%,100%{opacity:.55;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes signalFlow{to{stroke-dashoffset:-175}}
+@keyframes checkReveal{0%,12%{stroke-dashoffset:65;opacity:.25}30%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:65;opacity:.25}}
+@keyframes barRise{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes floorPulse{0%,100%{opacity:.75;transform:scaleX(1)}50%{opacity:.45;transform:scaleX(.92)}}
+@media(prefers-reduced-motion:reduce){.liveScene *{animation:none!important}}
