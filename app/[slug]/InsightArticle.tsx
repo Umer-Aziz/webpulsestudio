@@ -27,6 +27,21 @@ export default function InsightArticle({ guide }: { guide: InsightGuide }) {
           </div>
           <div className={s.heroVisual}>
             <Image src={guide.cover.src} alt={guide.cover.alt} fill sizes="(max-width: 840px) 92vw, 48vw" className={s.cover} loading="eager" />
+            <svg className={s.artLights} viewBox="0 0 690 684" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              {readiness ? <>
+                <path className={s.lightTrack} d="M0 537 L119 539 Q128 539 135 527 Q141 520 148 541 L166 477 L183 576 L198 529 Q205 518 214 548 Q221 533 230 537 Q242 548 252 530 L261 516 L273 548 Q281 532 295 541 L440 542"/>
+                <circle className={s.coreGlow} cx="249" cy="167" r="12"/>
+                <circle className={s.coreGlow} cx="249" cy="245" r="12" style={{animationDelay:"-.7s"}}/>
+                <circle className={s.coreGlow} cx="249" cy="325" r="12" style={{animationDelay:"-1.4s"}}/>
+                <circle className={s.coreGlow} cx="249" cy="405" r="12" style={{animationDelay:"-2.1s"}}/>
+              </> : <>
+                <path className={s.lightTrack} d="M259 303 Q283 329 320 328 L410 329"/>
+                <path className={s.lightTrack} d="M470 279 C545 284 512 211 582 210"/>
+                <path className={s.lightTrack} d="M505 329 C537 335 548 315 582 316"/>
+                <path className={s.lightTrack} d="M488 374 C543 382 516 423 582 421"/>
+                <circle className={s.coreGlow} cx="410" cy="329" r="22"/>
+              </>}
+            </svg>
           </div>
         </header>
 
