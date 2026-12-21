@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { InsightGuide } from "../lib/insightGuides";
 import { insightGuides } from "../lib/insightGuides";
 import GuideChecklist from "./GuideChecklist";
+import InsightGlassScene from "./InsightGlassScene";
 import s from "./insight-article.module.css";
 
 const options = [
@@ -25,18 +26,7 @@ export default function InsightArticle({ guide }: { guide: InsightGuide }) {
             <div className={s.meta}><span>WebPulse Studio</span><span aria-hidden="true">·</span><time dateTime={guide.datePublished}>21 Dec 2026</time><span aria-hidden="true">·</span><span>{guide.readingNote}</span></div>
             <div className={s.actions}><a href={readiness ? "#checklist" : "#comparison"} className={s.primary}>{readiness ? "Start the checklist" : "Compare the options"} <span aria-hidden="true">↓</span></a><a href="#guide-content" className={s.textLink}>Read the full guide <span aria-hidden="true">↓</span></a></div>
           </div>
-          <div className={s.heroVisual}>
-            <Image
-              src={guide.cover.src}
-              alt={guide.cover.alt}
-              width={707}
-              height={702}
-              sizes="(max-width: 600px) 90vw, (max-width: 840px) 72vw, (max-width: 1500px) 44vw, 610px"
-              loading="eager"
-              fetchPriority="high"
-              className={s.heroArtwork}
-            />
-          </div>
+          <InsightGlassScene readiness={readiness} src={guide.cover.src} alt={guide.cover.alt}/>
         </header>
 
         <section className={s.summary} aria-labelledby="bottom-line">
