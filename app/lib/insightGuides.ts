@@ -57,8 +57,8 @@ export const insightGuides = [
       "Which fits your business?"
     ],
     "cover": {
-      "src": "/robot.webp",
-      "alt": "White and sapphire-blue WebPulse robot with a luminous orbital trail"
+      "src": "/insights/ai-assistant.webp",
+      "alt": "Blue glass chat bubble and AI crystal connecting calendar, email and approval icons"
     },
     "readingNote": "Decision guide"
   },
@@ -119,8 +119,8 @@ export const insightGuides = [
       "checklist for small businesses."
     ],
     "cover": {
-      "src": "/explore/automation.webp",
-      "alt": "Sapphire glass WebPulse W connecting email, calendar and automation icons"
+      "src": "/insights/website-audit.webp",
+      "alt": "Blue glass checklist, shield, analytics charts and luminous heartbeat"
     },
     "readingNote": "Practical checklist"
   }
