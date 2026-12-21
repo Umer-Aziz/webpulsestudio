@@ -1,6 +1,11 @@
 import { seoPages } from "@/app/lib/seoPages";
 import ServiceIndex from "./ServiceIndex";
 
+const guideLinkTitles: Record<string, string> = {
+  "ai-agent-vs-chatbot": "AI agent vs chatbot",
+  "ai-automation-readiness-checklist": "AI automation readiness checklist",
+};
+
 export default function ExploreWebPulse({
   currentSection,
 }: {
@@ -35,12 +40,14 @@ export default function ExploreWebPulse({
         "local-seo",
         "website-maintenance",
         "blog",
+        "ai-agent-vs-chatbot",
+        "ai-automation-readiness-checklist",
       ],
     },
   ].map(({ slugs, ...group }) => ({
     ...group,
     links: seoPages.filter(page => slugs.includes(page.slug))
-      .map(({ slug, title }) => ({ slug, title })),
+      .map(({ slug, title }) => ({ slug, title: guideLinkTitles[slug] ?? title })),
   }));
 
   return (
