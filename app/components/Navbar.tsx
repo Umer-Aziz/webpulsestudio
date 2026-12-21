@@ -19,6 +19,7 @@ const navbarPaths = new Set<string>([
   "/web-design-leeds", "/web-design-sheffield", "/web-design-bradford", "/web-design-york",
   "/websites-for-plumbers", "/websites-for-restaurants", "/websites-for-dentists",
   "/local-seo", "/website-maintenance",
+  "/ai-agent-vs-chatbot", "/ai-automation-readiness-checklist",
 ]);
 
 /* ─── Logo ──────────────────────────────────────────────────────── */
