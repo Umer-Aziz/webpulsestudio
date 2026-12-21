@@ -35,7 +35,7 @@ export default function InsightArticle({ guide }: { guide: InsightGuide }) {
 <filter id="ig-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="9" stdDeviation="8" floodColor="#17569a" floodOpacity=".28"/></filter>
 <filter id="ig-neon" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect width="690" height="684" fill="url(#ig-bg)"/>
+
 <ellipse cx="345" cy="526" rx="310" ry="68" fill="url(#ig-floor)" className={s.floorPulse}/>
 {readiness ? <>
 <g className={s.shieldFloat} filter="url(#ig-shadow)"><path d="M47 225 Q104 220 145 183 Q186 220 243 225 L235 307 Q222 367 145 407 Q68 367 55 307Z" fill="url(#ig-glass)" stroke="#e9faff" strokeWidth="6"/><path d="M145 201V388" stroke="#fff" strokeOpacity=".65" strokeWidth="3"/></g>
