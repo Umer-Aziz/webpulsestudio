@@ -5,11 +5,11 @@
 .page :is(h1,h2,h3){font-weight:850;letter-spacing:-.045em;line-height:1.12}
 .page p{line-height:1.65;color:var(--muted)}
 .hero,.summary,.comparison,.reading,.checklist,.related{border:1px solid #fff;background:rgba(255,255,255,.72);border-radius:26px;min-width:0;box-shadow:0 18px 44px -36px #315a90}
-.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(16px,3vw,44px);padding:clamp(20px,3.2vw,48px);overflow:hidden;background:radial-gradient(ellipse at 85% 15%,#c5dcff 0%,transparent 55%),linear-gradient(135deg,#f9fcff,#e6eef9)}
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(12px,2.4vw,36px);padding:clamp(24px,3.5vw,50px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 88% 38%,#c8dcf5 0%,transparent 61%),linear-gradient(120deg,#fbfdff 8%,#edf4fc 58%,#e4edf8)}
 .heroCopy{min-width:0}
 .breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#1748a6}
 .breadcrumb a:hover{text-decoration:underline}
-.hero h1{font-size:clamp(2.5rem,4.6vw,4.8rem);font-weight:900;letter-spacing:-.055em;margin:14px 0 18px;overflow-wrap:break-word}
+.hero h1{font-size:clamp(2.45rem,4vw,4.25rem);font-weight:880;letter-spacing:-.055em;line-height:1.075;margin:14px 0 17px;overflow-wrap:normal;text-wrap:balance}
 .hero h1 span{display:block;color:var(--blue)}
 .intro{font-size:clamp(1rem,1.35vw,1.2rem);max-width:57ch}
 .meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:#475569;font-size:13px;font-weight:650;margin-top:19px}
@@ -19,10 +19,9 @@
 .primary:hover{background:#184ac1;transform:translateY(-2px)}
 .textLink{color:#1748a6;text-decoration:none}
 .textLink:hover{text-decoration:underline;text-underline-offset:4px}
-.heroVisual{position:relative;aspect-ratio:1.46;min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.94);border-radius:22px;box-shadow:0 24px 45px -23px #325e9a80;background:#eef4fc}
+.heroVisual{position:relative;min-width:0;width:100%;aspect-ratio:1.15;display:grid;place-items:center;isolation:isolate;overflow:hidden}
 .cover{object-fit:cover}
-.heroVisual .cover{transition:transform .65s cubic-bezier(.2,.8,.2,1)}
-.heroVisual:hover .cover{transform:scale(1.035)}
+.heroArtwork{display:block;width:100%;height:100%;object-fit:cover;object-position:center 49%;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 81%,transparent);mask-composite:intersect;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .summary{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:clamp(20px,3vw,36px);border-left:4px solid var(--blue)}
 .summary h2{font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:8px}.summary p{max-width:82ch}.summary .textLink{flex-shrink:0}
 .comparison,.related{padding:clamp(20px,3vw,38px)}
@@ -39,42 +38,13 @@
 .checklist{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);padding:clamp(20px,3.5vw,46px);align-items:start}.checkIntro p{margin-top:14px}
 .invite{border-radius:24px;padding:clamp(24px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:24px;background:radial-gradient(ellipse at 90% 0%,#1648a4,transparent 65%),#10203d;color:#fff}.invite h2{font-size:clamp(1.65rem,2.8vw,2.7rem)}.invite p{color:#d3e2ff;max-width:65ch;margin-top:10px}.invite .primary{flex-shrink:0;background:#fff;color:#1748a6}
 .relatedGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.nextGuide{overflow:hidden;border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:42% 1fr;background:#f8fbff;transition:box-shadow .25s}.nextGuide:hover{box-shadow:0 12px 22px -15px #315a90}.nextImage{position:relative;min-height:150px;overflow:hidden}.nextGuide>div:last-child{padding:17px}.nextGuide small{color:#1748a6;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.08em}.nextGuide h3{font-size:clamp(1rem,1.6vw,1.35rem);margin:8px 0}.nextGuide span,.relatedLinks span{color:var(--blue)}.relatedLinks{display:flex;flex-direction:column;justify-content:center}.relatedLinks a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;min-height:44px}.relatedLinks a:hover{color:var(--blue)}
-@media(max-width:840px){.page{padding-top:90px}.hero{grid-template-columns:1fr}.heroVisual{max-height:370px}.summary,.sectionHead{align-items:flex-start;flex-direction:column;gap:10px}.reading{grid-template-columns:1fr;gap:26px}.toc{position:static;padding:0 0 15px;border-bottom:1px solid var(--line)}.toc nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.checklist{grid-template-columns:1fr}.invite{align-items:flex-start;flex-direction:column}.relatedGrid{grid-template-columns:1fr}.compareGrid{grid-template-columns:1fr}.compareItem+.compareItem{border-left:0;border-top:1px solid var(--line)}.compareItem>p{min-height:0}.compareItem>div{margin-top:10px}}
-@media(max-width:480px){.page{padding-inline:12px}.hero,.summary,.comparison,.reading,.checklist,.related{border-radius:20px;padding:18px}.hero h1{font-size:clamp(2.1rem,9.4vw,2.8rem)}.heroVisual{border-radius:14px}.toc nav{grid-template-columns:1fr}.nextGuide{grid-template-columns:1fr}.nextImage{aspect-ratio:1.75;min-height:0}.invite{border-radius:20px}.example{padding:14px 16px}.actions{gap:10px}}
-@media(prefers-reduced-motion:reduce){.page *, .page *::before,.page *::after{transition:none!important}.heroVisual:hover .cover,.primary:hover{transform:none}}
+@media(max-width:840px){.page{padding-top:90px}.hero{grid-template-columns:1fr}.heroVisual{width:min(100%,540px);margin-inline:auto;max-height:390px}.summary,.sectionHead{align-items:flex-start;flex-direction:column;gap:10px}.reading{grid-template-columns:1fr;gap:26px}.toc{position:static;padding:0 0 15px;border-bottom:1px solid var(--line)}.toc nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.checklist{grid-template-columns:1fr}.invite{align-items:flex-start;flex-direction:column}.relatedGrid{grid-template-columns:1fr}.compareGrid{grid-template-columns:1fr}.compareItem+.compareItem{border-left:0;border-top:1px solid var(--line)}.compareItem>p{min-height:0}.compareItem>div{margin-top:10px}}
+@media(max-width:480px){.page{padding-inline:12px}.hero,.summary,.comparison,.reading,.checklist,.related{border-radius:20px;padding:18px}.hero h1{font-size:clamp(2.1rem,9.4vw,2.8rem)}.heroVisual{aspect-ratio:1.14;max-height:320px}.toc nav{grid-template-columns:1fr}.nextGuide{grid-template-columns:1fr}.nextImage{aspect-ratio:1.75;min-height:0}.invite{border-radius:20px}.example{padding:14px 16px}.actions{gap:10px}}
+@media(prefers-reduced-motion:reduce){.page *, .page *::before,.page *::after{transition:none!important}.heroArtwork,.primary:hover{transform:none}}
 
-/* Square artwork keeps the light paths aligned at every viewport. */
-.heroVisual{aspect-ratio:707/702;max-height:none}
-.heroVisual:hover .cover{transform:none}
-.artLights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
-.lightTrack{fill:none;stroke:#e9ffff;stroke-width:3;stroke-linecap:round;stroke-dasharray:12 160;filter:drop-shadow(0 0 4px #00baff);animation:insightFlow 3s linear infinite}
-.lightTrack:nth-child(2){animation-delay:-.8s}.lightTrack:nth-child(3){animation-delay:-1.5s}.lightTrack:nth-child(4){animation-delay:-2.2s}
-.coreGlow{fill:#c7ffff;filter:blur(9px);animation:insightGlow 3s ease-in-out infinite}
-@keyframes insightFlow{from{stroke-dashoffset:172}to{stroke-dashoffset:0}}
-@keyframes insightGlow{0%,100%{opacity:.12}50%{opacity:.65}}
-@media(prefers-reduced-motion:reduce){.artLights{display:none}}
-
-/* Independent vector objects, not a static cover with an overlay. */
-.liveScene{display:block;width:100%;height:100%;overflow:hidden}
-.liveScene :is(.bubbleFloat,.crystalFloat,.panelFloat,.shieldFloat,.chartFloat,.iconFloat){animation:glassFloat 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.liveScene .panelFloat{animation-delay:-1s}.liveScene .shieldFloat{animation-delay:-2s}.liveScene .chartFloat{animation-delay:-3s}.liveScene .crystalFloat{animation-delay:-1.5s}
-.crystalTurn{transform-box:fill-box;transform-origin:center;animation:crystalTurn 12s linear infinite}
-.liveRing{transform-box:fill-box;transform-origin:center;animation:crystalTurn 10s linear infinite}
-.chatDot{transform-box:fill-box;transform-origin:center;animation:dotPulse 1.8s ease-in-out infinite}
-.liveSignal{stroke-dasharray:25 150;animation:signalFlow 2.2s linear infinite}
-.liveCheck{stroke-dasharray:65;animation:checkReveal 4s ease-in-out infinite}
-.liveBar{transform-box:fill-box;transform-origin:center bottom;animation:barRise 3s ease-in-out infinite}
-.floorPulse{transform-box:fill-box;transform-origin:center;animation:floorPulse 5s ease-in-out infinite}
-@keyframes glassFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes crystalTurn{to{transform:rotate(360deg)}}
-@keyframes dotPulse{0%,100%{opacity:.55;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
-@keyframes signalFlow{to{stroke-dashoffset:-175}}
-@keyframes checkReveal{0%,12%{stroke-dashoffset:65;opacity:.25}30%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:65;opacity:.25}}
-@keyframes barRise{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
-@keyframes floorPulse{0%,100%{opacity:.75;transform:scaleX(1)}50%{opacity:.45;transform:scaleX(.92)}}
-@media(prefers-reduced-motion:reduce){.liveScene *{animation:none!important}}
-
-/* Blend the animated artwork directly into the editorial hero, like Website Care. */
-.heroVisual{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;aspect-ratio:707/702;max-height:none}
-.heroVisual .liveScene{overflow:visible;background:transparent}
-@media(max-width:480px){.heroVisual{border-radius:0}}
+/* The approved WebP renders the actual refractive glass, highlights and reflections.
+   Edges fade into the shared hero gradient instead of adding a framed inner card. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.heroVisual:hover .heroArtwork{transform:scale(1.025)}}
+@media(min-width:841px){.heroCopy{padding-block:8px}.heroVisual{max-height:490px}}
+@media(max-width:840px){.hero{gap:6px}.heroCopy{padding-bottom:0}.hero h1{text-wrap:pretty}.heroVisual{aspect-ratio:1.25}}
+@media(max-width:480px){.hero h1{font-size:clamp(2.05rem,8.8vw,2.75rem);line-height:1.09}.heroVisual{aspect-ratio:1.22}.hero .actions{margin-top:16px}.hero .primary{padding-inline:17px}}
