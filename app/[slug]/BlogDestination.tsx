@@ -14,6 +14,6 @@ export default function BlogDestination({ feature, title }: { feature: Feature; 
     return [{ id: slug, title: page.title, description: guide.intro, category, href: slug === "blog" ? "#checklist" : `/${slug}`, image: projectFor(guide.gallery[0]), kind: "Guide" }];
   });
   resources.push({ id: "ai-automation", title: "AI & Automation", description: "Explore connected AI agents, chatbots and workflow automation for your business.", category: "AI & automation", href: "/ai-automation", kind: "Service overview" });
-  resources.push(...insightGuides.map((guide): Resource => ({ id: guide.slug, title: guide.title, description: guide.intro, category: "AI & automation", href: `/${guide.slug}`, kind: "Guide" })));
+  resources.push(...insightGuides.map((guide): Resource => ({ id: guide.slug, title: guide.title, description: guide.intro, category: "AI & automation", href: `/${guide.slug}`, image: { name: guide.title, sector: "AI & automation", ...guide.cover }, featured: false, kind: "Guide" })));
   return <BlogHub title={title} feature={feature} resources={resources} projects={feature.gallery.map(projectFor)}/>;
 }
