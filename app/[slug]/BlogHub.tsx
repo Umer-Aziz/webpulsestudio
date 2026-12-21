@@ -10,7 +10,7 @@ import LivingJournal from "./LivingJournal";
 import legacy from "./destination.module.css";
 import s from "./blog.module.css";
 
-export type Resource = { id: string; title: string; description: string; category: string; href: string; image?: Project; kind: "Guide" | "Service overview" };
+export type Resource = { id: string; title: string; description: string; category: string; href: string; image?: Project; featured?: boolean; kind: "Guide" | "Service overview" };
 const ROTATION_MS = 3000;
 const STORAGE_KEY = "webpulse-planner-v1";
 const nextIndex = (current: number, delta: number, count: number) => (current + delta + count) % count;
@@ -120,7 +120,7 @@ import { PriceText } from "../components/CurrencyProvider";
 
 export default function BlogHub({ feature,title,resources,projects }: {feature:Feature;title:string;resources:Resource[];projects:Project[]}) {
   return <main data-blog-hub data-static-headings="true" data-nav-theme="light" className={s.hub}><div className={s.wrap}>
-    <section className={s.hero} data-nav-theme="light"><div className={s.heroIntro}><div><span className={s.eyebrow}>WebPulse / Insights & resources</span><h1>Ideas worth <span>building on.</span></h1><p>Practical guidance for small businesses planning a new website, improving their online presence and growing digitally.</p><div className={s.heroActions}><Link href="#checklist" className={s.primary}>Use the checklist <Icon name="arrow"/></Link><Link href="#resources" className={s.textLink}>Explore resources <Icon name="arrow"/></Link></div></div><LivingJournal guides={resources.filter(item=>item.kind==="Guide" && item.image)}/></div><Featured resources={resources.filter(item=>item.kind==="Guide" && item.image)}/></section>
+    <section className={s.hero} data-nav-theme="light"><div className={s.heroIntro}><div><span className={s.eyebrow}>WebPulse / Insights & resources</span><h1>Ideas worth <span>building on.</span></h1><p>Practical guidance for small businesses planning a new website, improving their online presence and growing digitally.</p><div className={s.heroActions}><Link href="#checklist" className={s.primary}>Use the checklist <Icon name="arrow"/></Link><Link href="#resources" className={s.textLink}>Explore resources <Icon name="arrow"/></Link></div></div><LivingJournal guides={resources.filter(item=>item.kind==="Guide" && item.image && item.featured !== false)}/></div><Featured resources={resources.filter(item=>item.kind==="Guide" && item.image && item.featured !== false)}/></section>
     <Planner feature={feature} title={title}/>
     <section className={s.examples} data-nav-theme="light"><div className={s.examplesIntro}><span className={s.eyebrow}>Design references</span><h2>See ideas take shape.</h2><p>Browse three fictional website concepts for your planning inspiration. Open a design to explore the details.</p></div><div className={`${legacy.page} ${s.gallery}`}><ProjectGallery projects={projects}/></div></section>
     <ResourceCollection resources={resources}/>
