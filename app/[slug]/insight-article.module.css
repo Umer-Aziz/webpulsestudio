@@ -19,9 +19,9 @@
 .primary:hover{background:#184ac1;transform:translateY(-2px)}
 .textLink{color:#1748a6;text-decoration:none}
 .textLink:hover{text-decoration:underline;text-underline-offset:4px}
-.heroVisual{position:relative;min-width:0;width:100%;aspect-ratio:1.15;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+.heroVisual{position:relative;min-width:0;width:100%;aspect-ratio:1.15;display:grid;place-items:center;isolation:isolate;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 84%,transparent);mask-composite:intersect}
 .cover{object-fit:cover}
-.heroArtwork{display:block;width:100%;height:100%;object-fit:cover;object-position:center 49%;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 81%,transparent);mask-composite:intersect;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.heroArtwork{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 49%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .summary{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:clamp(20px,3vw,36px);border-left:4px solid var(--blue)}
 .summary h2{font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:8px}.summary p{max-width:82ch}.summary .textLink{flex-shrink:0}
 .comparison,.related{padding:clamp(20px,3vw,38px)}
