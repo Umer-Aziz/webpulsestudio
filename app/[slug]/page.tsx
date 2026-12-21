@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { insightGuides } from "../lib/insightGuides";
 import { seoPages } from "../lib/seoPages";
 import Footer from "../components/Footer";
 import { PageSchema } from "../components/StructuredData";
@@ -25,8 +26,9 @@ export default async function Landing({ params }: Props) {
   if (!p) notFound();
   const feature = featureFor(slug);
   const city = slug.startsWith("web-design-") ? slug.replace("web-design-", "").replace(/^./, c => c.toUpperCase()) : undefined;
-  const parent = aiServiceContent[slug] ? { path: "/ai-automation", name: "AI & Automation" } : { path: "/services", name: "Services" };
-  const schema = <PageSchema path={"/" + slug} title={p.title} description={feature?.intro ?? p.intro} parent={parent} service={{ name: p.title, area: city }}/>;
+  const guide = insightGuides.find(item => item.slug === slug);
+  const parent = guide ? { path: "/blog", name: "Insights" } : aiServiceContent[slug] ? { path: "/ai-automation", name: "AI & Automation" } : { path: "/services", name: "Services" };
+  const schema = <PageSchema path={"/" + slug} title={p.title} description={feature?.intro ?? p.intro} parent={parent} service={guide ? undefined : { name: p.title, area: city }} article={guide ? { datePublished: guide.datePublished } : undefined}/>;
   if (feature)
     return <>{schema}<ExploreDestination feature={feature} title={p.title} slug={slug}/></>;
 
@@ -47,9 +49,9 @@ export default async function Landing({ params }: Props) {
           </h1>
           <p className="mt-6 text-xl text-slate-600">{p.intro}</p>
           <section className="mt-10 rounded-3xl border border-blue-100 bg-white p-8">
-            <h2 className="text-2xl font-bold">What we would prioritise</h2>
+            <h2 className="text-2xl font-bold">{guide ? "Practical guide" : "What we would prioritise"}</h2>
             <p className="mt-4 text-slate-600">{p.focus}</p>
-            {aiServiceContent[slug]?.map(({ heading, body }) => (
+            {(guide?.sections ?? aiServiceContent[slug])?.map(({ heading, body }) => (
               <div key={heading} className="mt-8">
                 <h2 className="text-2xl font-bold">{heading}</h2>
                 <p className="mt-4 leading-relaxed text-slate-600">{body}</p>
@@ -69,12 +71,13 @@ export default async function Landing({ params }: Props) {
             </Link>
           </section>
           <nav
-            aria-label="Related services"
+            aria-label={guide ? "Related guides and services" : "Related services"}
             className="mt-10 flex flex-wrap gap-3"
           >
             <Link href="/ai-automation" className="rounded-full border border-blue-100 bg-white px-4 py-2 text-blue-700">AI &amp; automation overview</Link>
             <Link href="/pricing" className="rounded-full border border-blue-100 bg-white px-4 py-2 text-blue-700">Pricing and project scope</Link>
-            {seoPages
+            {guide && <Link href="/blog" className="rounded-full border border-blue-100 bg-white px-4 py-2 text-blue-700">All insights</Link>}
+            {guide ? guide.related.map(item => <Link key={item.href} href={item.href} className="rounded-full border border-blue-100 bg-white px-4 py-2 text-blue-700">{item.label}</Link>) : seoPages
               .filter((x) => x.slug !== slug && !!aiServiceContent[x.slug])
               .map((x) => (
                 <Link

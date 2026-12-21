@@ -17,6 +17,7 @@ const organization = {
   "@id": ORGANIZATION,
   name: "WebPulse Studio",
   legalName: "Aurapulse Ltd",
+  alternateName: "WebPulse",
   url: HOME,
   description: "UK-based web design, development and AI automation agency serving businesses worldwide.",
   logo: { "@type": "ImageObject", "@id": HOME + "#logo", url: siteUrl + "/brand-mark.png", width: 512, height: 512 },
@@ -64,10 +65,11 @@ type PageSchemaProps = {
   description: string;
   pageType?: "WebPage" | "CollectionPage" | "AboutPage" | "ContactPage";
   parent?: { path: string; name: string };
-  service?: { name: string; area?: string };
+  service?: { name: string; area?: string; catalog?: { name: string; path: string }[] };
+  article?: { datePublished: string };
 };
 
-export function PageSchema({ path, title, description, pageType = "WebPage", parent, service }: PageSchemaProps) {
+export function PageSchema({ path, title, description, pageType = "WebPage", parent, service, article }: PageSchemaProps) {
   const url = new URL(path, siteUrl).href;
   const crumbs = [{ name: "Home", item: HOME }, ...(parent ? [{ name: parent.name, item: new URL(parent.path, siteUrl).href }] : []), { name: title, item: url }];
   const data = {
@@ -76,21 +78,31 @@ export function PageSchema({ path, title, description, pageType = "WebPage", par
     isPartOf: { "@id": WEBSITE },
     publisher: { "@id": ORGANIZATION },
     breadcrumb: {
-      "@type": "BreadcrumbList",
+      "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
       itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })),
     },
     ...(service && { mainEntity: {
       "@type": "Service", "@id": url + "#service",
-      name: service.name, description, url,
+      name: service.name, serviceType: service.name, description, url,
+      mainEntityOfPage: { "@id": url + "#webpage" },
       provider: { "@id": ORGANIZATION },
       areaServed: service.area || "Worldwide",
+      ...(service.catalog?.length && { hasOfferCatalog: {
+        "@type": "OfferCatalog", name: service.name,
+        itemListElement: service.catalog.map(item => ({ "@type": "Offer", itemOffered: { "@type": "Service", "@id": new URL(item.path, siteUrl).href + "#service", name: item.name, url: new URL(item.path, siteUrl).href, provider: { "@id": ORGANIZATION } } })),
+      } }),
+    } }),
+    ...(article && { mainEntity: {
+      "@type": "Article", "@id": url + "#article", headline: title,
+      description, url, datePublished: article.datePublished, inLanguage: "en-GB",
+      author: { "@id": ORGANIZATION }, publisher: { "@id": ORGANIZATION },
+      mainEntityOfPage: { "@id": url + "#webpage" },
     } }),
   };
-  return <JsonLd data={data}/>;
+  return <><JsonLd data={organization}/><JsonLd data={website}/><JsonLd data={data}/></>;
 }
 
 export default function StructuredData() {
-  // Organisation and website identity belong on the home page, not duplicated
-  // as distinct businesses on every landing page.
+  // Reuse the same canonical organisation and website IDs across all pages.
   return <><JsonLd data={organization}/><JsonLd data={website}/></>;
 }

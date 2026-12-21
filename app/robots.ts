@@ -3,7 +3,10 @@ import { siteUrl } from "./lib/navigation";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
+    rules: [
+      { userAgent: "*", allow: "/", disallow: ["/api/"] },
+      { userAgent: ["OAI-SearchBot", "PerplexityBot"], allow: "/", disallow: ["/api/"] },
+    ],
     sitemap: siteUrl + "/sitemap.xml",
   };
 }

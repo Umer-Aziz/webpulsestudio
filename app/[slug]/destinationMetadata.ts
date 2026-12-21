@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { sectionMetadata, siteUrl } from "../lib/navigation";
+import { insightGuides } from "../lib/insightGuides";
 import { seoPages } from "../lib/seoPages";
 import { featureFor, projectFor } from "./showcase";
 
@@ -11,6 +12,7 @@ export function destinationMetadata(slug: string): Metadata {
   const description = page.metaDescription;
   const images = feature ? [projectFor(feature.gallery[0]).src] : undefined;
   const title = page.metaTitle;
+  const guide = insightGuides.find(item => item.slug === slug);
   return {
     ...sectionMetadata("/" + page.slug, title, description),
     openGraph: {
@@ -19,7 +21,7 @@ export function destinationMetadata(slug: string): Metadata {
       url,
       siteName: "WebPulse Studio",
       locale: "en_GB",
-      type: "website",
+      ...(guide ? { type: "article" as const, publishedTime: guide.datePublished } : { type: "website" as const }),
       images: images ?? ["/opengraph-image"],
     },
     ...(images && {
