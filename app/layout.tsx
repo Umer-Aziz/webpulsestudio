@@ -5,7 +5,7 @@ import Navbar from "@/app/components/Navbar";
 import BackToTop from "@/app/components/BackToTop";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { navLinks, siteUrl } from "./lib/navigation";
+import { navLinks, siteUrl, brandName, homeTitle, homeDescription } from "./lib/navigation";
 import "./globals.css";
 import { CurrencyProvider } from "./components/CurrencyProvider";
 
@@ -26,11 +26,11 @@ const legacySections = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Web Design & AI Automation Agency UK | WebPulse Studio",
-    template: "%s | WebPulse Studio",
+    default: homeTitle,
+    template: `%s | ${brandName}`,
   },
   description:
-    "WebPulse Studio is a Leeds-based web design and AI automation agency serving UK and worldwide businesses. Websites from £499, AI agents, chatbots and workflows.",
+    homeDescription,
   authors: [{ name: "WebPulse Studio" }],
   creator: "WebPulse Studio",
   publisher: "WebPulse Studio",
@@ -38,20 +38,20 @@ export const metadata: Metadata = {
     canonical: siteUrl + "/",
   },
   openGraph: {
-    title: "Web Design & AI Automation Agency UK | WebPulse Studio",
+    title: homeTitle,
     description:
-      "WebPulse Studio is a Leeds-based web design and AI automation agency serving UK and worldwide businesses. Websites from £499, AI agents, chatbots and workflows.",
+      homeDescription,
     type: "website",
     url: siteUrl + "/",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "WebPulse Studio – web design and AI automation" }],
     locale: "en_GB",
-    siteName: "WebPulse Studio",
+    siteName: brandName,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Design & AI Automation Agency UK | WebPulse Studio",
+    title: homeTitle,
     description:
-      "WebPulse Studio is a Leeds-based web design and AI automation agency serving UK and worldwide businesses. Websites from £499, AI agents, chatbots and workflows.",
+      homeDescription,
     images: ["/opengraph-image"],
     creator: "@webpulse_studio",
   },
