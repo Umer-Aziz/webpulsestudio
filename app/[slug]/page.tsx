@@ -29,7 +29,7 @@ export default async function Landing({ params }: Props) {
   const city = slug.startsWith("web-design-") ? slug.replace("web-design-", "").replace(/^./, c => c.toUpperCase()) : undefined;
   const guide = insightGuides.find(item => item.slug === slug);
   const parent = guide ? { path: "/blog", name: "Insights" } : aiServiceContent[slug] ? { path: "/ai-automation", name: "AI & Automation" } : { path: "/services", name: "Services" };
-  const schema = <PageSchema path={"/" + slug} title={p.title} description={feature?.intro ?? p.intro} parent={parent} service={guide ? undefined : { name: p.title, area: city }} article={guide ? { datePublished: guide.datePublished } : undefined}/>;
+  const schema = <PageSchema path={"/" + slug} title={p.title} description={feature?.intro ?? p.intro} parent={parent} service={guide ? undefined : { name: p.title, area: city }} article={guide ? { datePublished: guide.datePublished, image: guide.cover.src } : undefined}/>;
   if (guide) return <>{schema}<InsightArticle guide={guide}/><Footer/></>;
   if (feature)
     return <>{schema}<ExploreDestination feature={feature} title={p.title} slug={slug}/></>;
@@ -41,10 +41,10 @@ export default async function Landing({ params }: Props) {
       <main className="min-h-screen bg-[#f5f9ff] px-6 py-16">
         <div className="mx-auto max-w-4xl">
           <Link href="/" className="font-bold text-blue-700">
-            ← Webpulse Studio
+            ← WebPulse Studio
           </Link>
           <p className="mt-12 text-sm font-bold uppercase tracking-widest text-blue-700">
-            Webpulse Studio · UK-based · Worldwide
+            WebPulse Studio · UK-based · Worldwide
           </p>
           <h1 className="mt-4 text-4xl font-black text-slate-950 sm:text-6xl">
             {p.title}

@@ -1,5 +1,5 @@
 // Supply factual brand and page information to search engines.
-import { siteUrl } from "../lib/navigation";
+import { siteUrl, brandName, homeTitle, homeDescription } from "../lib/navigation";
 
 const HOME = siteUrl + "/";
 const ORGANIZATION = HOME + "#organization";
@@ -15,11 +15,13 @@ const organization = {
   "@context": context,
   "@type": "Organization",
   "@id": ORGANIZATION,
-  name: "WebPulse Studio",
+  name: brandName,
   legalName: "Aurapulse Ltd",
   alternateName: "WebPulse",
   url: HOME,
-  description: "UK-based web design, development and AI automation agency serving businesses worldwide.",
+  description: homeDescription,
+  foundingDate: "2025",
+  slogan: "Websites That Convert. AI That Works.",
   logo: { "@type": "ImageObject", "@id": HOME + "#logo", url: siteUrl + "/brand-mark.png", width: 512, height: 512 },
   email,
   identifier: { "@type": "PropertyValue", propertyID: "UK company number", value: "16647513" },
@@ -30,7 +32,22 @@ const organization = {
     "https://instagram.com/webpulse_studio",
     "https://x.com/webpulse_studio",
     "https://www.linkedin.com/company/webpulsestudio",
+    "https://find-and-update.company-information.service.gov.uk/company/16647513",
+    "https://www.crunchbase.com/organization/aurapulse-ltd",
   ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Web design, SEO and AI automation services",
+    itemListElement: [
+      { name: "Web design and development", path: "/services" },
+      { name: "AI and business automation", path: "/ai-automation" },
+      { name: "Local SEO services", path: "/local-seo" },
+      { name: "Website maintenance", path: "/website-maintenance" },
+    ].map(({ name, path }) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", "@id": siteUrl + path + "#service", name, url: siteUrl + path, provider: { "@id": ORGANIZATION } },
+    })),
+  },
   knowsAbout: ["Web design", "Website development", "Search engine optimisation", "Website maintenance", "AI agents", "AI chatbots", "Retrieval-augmented generation", "Business automation"],
 };
 
@@ -39,8 +56,8 @@ const website = {
   "@type": "WebSite",
   "@id": WEBSITE,
   url: HOME,
-  name: "WebPulse Studio",
-  alternateName: "WebPulse",
+  name: brandName,
+  alternateName: ["WebPulse", "webpulsestudio.co.uk"],
   publisher: { "@id": ORGANIZATION },
   inLanguage: "en-GB",
 };
@@ -51,8 +68,9 @@ export function HomePageSchema() {
     "@type": "WebPage",
     "@id": HOME + "#webpage",
     url: HOME,
-    name: "Web Design & AI Automation Agency UK | WebPulse Studio",
-    description: "WebPulse Studio is a Leeds-based web design and AI automation agency serving UK and worldwide businesses. Websites from £499, AI agents, chatbots and workflows.",
+    name: homeTitle,
+    description: homeDescription,
+    mainEntity: { "@id": ORGANIZATION },
     isPartOf: { "@id": WEBSITE },
     about: { "@id": ORGANIZATION },
     inLanguage: "en-GB",
@@ -66,7 +84,7 @@ type PageSchemaProps = {
   pageType?: "WebPage" | "CollectionPage" | "AboutPage" | "ContactPage";
   parent?: { path: string; name: string };
   service?: { name: string; area?: string; catalog?: { name: string; path: string }[] };
-  article?: { datePublished: string };
+  article?: { datePublished: string; image?: string };
 };
 
 export function PageSchema({ path, title, description, pageType = "WebPage", parent, service, article }: PageSchemaProps) {
@@ -77,6 +95,7 @@ export function PageSchema({ path, title, description, pageType = "WebPage", par
     url, name: title, description, inLanguage: "en-GB",
     isPartOf: { "@id": WEBSITE },
     publisher: { "@id": ORGANIZATION },
+    ...(pageType === "AboutPage" || pageType === "ContactPage" ? { mainEntity: { "@id": ORGANIZATION } } : {}),
     breadcrumb: {
       "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
       itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })),
@@ -95,7 +114,8 @@ export function PageSchema({ path, title, description, pageType = "WebPage", par
     ...(article && { mainEntity: {
       "@type": "Article", "@id": url + "#article", headline: title,
       description, url, datePublished: article.datePublished, inLanguage: "en-GB",
-      author: { "@id": ORGANIZATION }, publisher: { "@id": ORGANIZATION },
+      ...(article.image && { image: [new URL(article.image, siteUrl).href] }),
+      author: { "@id": ORGANIZATION, "@type": "Organization", name: brandName, url: HOME }, publisher: { "@id": ORGANIZATION },
       mainEntityOfPage: { "@id": url + "#webpage" },
     } }),
   };
