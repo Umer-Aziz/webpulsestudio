@@ -32,7 +32,7 @@ function PulseLogo({
     <Link
       href="/"
       onClick={onClick}
-      className="flex items-center gap-3 group"
+      className="flex shrink-0 items-center gap-3 group"
       aria-label="WebPulse Studio - go to home"
     >
       <div className="relative flex-shrink-0">
@@ -201,7 +201,7 @@ export default function Navbar() {
   /* ── Close mobile menu on desktop resize ── */
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 1280) setMobileOpen(false);
+      if (window.matchMedia("(min-width: 64rem)").matches) setMobileOpen(false);
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -229,13 +229,13 @@ export default function Navbar() {
           : "bg-white/90 backdrop-blur-xl border border-blue-100"
       }`}
     >
-      <div className="w-full px-4 sm:px-6 lg:px-5">
-        <div className="flex items-center justify-between h-14 lg:h-16">
+      <div className="w-full px-4 sm:px-6 lg:px-4 xl:px-5">
+        <div className="flex items-center justify-between h-14 lg:h-16 lg:gap-3">
           <PulseLogo onClick={(e) => followLink(e, "/")} />
 
           {/* Desktop nav */}
           <nav
-            className="hidden xl:flex items-center gap-3 2xl:gap-4"
+            className="hidden lg:flex shrink-0 items-center gap-2 xl:gap-3 2xl:gap-4"
             aria-label="Main navigation"
           >
             {headerLinks.map((link) => (
@@ -254,11 +254,11 @@ export default function Navbar() {
           </nav>
 
           {/* CTA */}
-          <div className="hidden xl:block">
+          <div className="hidden lg:block shrink-0">
             <motion.button
               type="button"
               onClick={openCalendly}
-              className="inline-flex items-center gap-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 shadow-lg shadow-blue-500/20 cursor-pointer"
+              className="inline-flex items-center gap-2 whitespace-nowrap bg-[#1d4ed8] hover:bg-[#1e40af] text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 shadow-lg shadow-blue-500/20 cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
             >
@@ -268,7 +268,7 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="xl:hidden p-2 flex flex-col gap-[5px] cursor-pointer"
+            className="lg:hidden p-2 flex flex-col gap-[5px] cursor-pointer"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
@@ -308,7 +308,7 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: "easeInOut" }}
             data-mobile-nav
-            className="xl:hidden bg-white backdrop-blur-xl border-t border-blue-100 overflow-hidden"
+            className="lg:hidden bg-white backdrop-blur-xl border-t border-blue-100 overflow-hidden"
           >
             <div className="max-h-[calc(100dvh-84px)] overflow-y-auto overscroll-contain px-5 py-5 flex flex-col gap-1">
               {headerLinks.map((link, i) => (
