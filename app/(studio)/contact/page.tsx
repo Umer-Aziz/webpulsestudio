@@ -1,5 +1,4 @@
 import { PageSchema } from "@/app/components/StructuredData";
-import ExploreWebPulse from "@/app/components/ExploreWebPulse";
 import { sectionMetadata } from "@/app/lib/navigation";
 import Contact from "@/app/components/Contact";
 
@@ -14,7 +13,6 @@ export default function ContactPage() {
       <div data-tour="Contact|Ready to talk? Let us know what you want to build.">
         <Contact />
       </div>
-      <ExploreWebPulse />
     </>
   );
 }

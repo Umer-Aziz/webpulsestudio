@@ -1,5 +1,4 @@
 import { PageSchema } from "@/app/components/StructuredData";
-import ExploreWebPulse from "@/app/components/ExploreWebPulse";
 import { sectionMetadata } from "@/app/lib/navigation";
 import About from "@/app/components/About";
 
@@ -14,7 +13,6 @@ export default function AboutPage() {
       <div data-tour="About|Meet the studio behind your next project.">
         <About />
       </div>
-      <ExploreWebPulse />
     </>
   );
 }
