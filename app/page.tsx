@@ -1,5 +1,6 @@
 import Hero from "@/app/components/Hero";
 import TrustBar from "@/app/components/TrustBar";
+import FeaturedLiveProject from "@/app/components/FeaturedLiveProject";
 import HowItWorks from "@/app/components/HowItWorks";
 import ExploreWebPulse from "@/app/components/ExploreWebPulse";
 import SectionMotion from "@/app/components/SectionMotion";
@@ -18,6 +19,7 @@ export default function Home() {
         <TrustBar />
         <TourCompanion>
           <HowItWorks />
+          <FeaturedLiveProject />
           <ExploreWebPulse />
         </TourCompanion>
       </main>

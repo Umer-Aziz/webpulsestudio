@@ -1,0 +1,23 @@
+import Image from "next/image";
+import Link from "next/link";
+import { reckonProject } from "../lib/liveProjects";
+
+export default function FeaturedLiveProject() {
+  return (
+    <section id="projects" data-nav-theme="light" data-static-headings="true" aria-labelledby="featured-live-title" className="bg-[#e9eef5] px-4 py-8 text-[#101828] sm:px-6 sm:py-12">
+      <div className="mx-auto grid max-w-[1440px] items-center gap-6 overflow-hidden rounded-[30px] border-4 border-white/90 bg-gradient-to-br from-[#f7faff] via-[#e5edf7] to-[#c0d9f2] p-4 shadow-[0_22px_55px_-35px_#64748b] sm:rounded-[40px] sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:p-10">
+        <div className="min-w-0">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-2 text-xs font-semibold text-emerald-800"><span className="h-2 w-2 rounded-full bg-emerald-500"/>Live client project</span>
+          <h2 id="featured-live-title" className="mt-4 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl">Featured <span className="text-[#0647ed]">project.</span></h2>
+          <h3 className="mt-4 text-xl font-bold">{reckonProject.name}</h3>
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate-700 sm:text-base">{reckonProject.detail}</p>
+          <div className="mt-5 flex flex-wrap gap-2"><a href={reckonProject.liveUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#0647ed] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Visit live website ↗</a><Link href="/portfolio" className="rounded-full border border-white bg-white/80 px-5 py-3 text-sm font-bold text-[#1748a6] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Explore portfolio →</Link></div>
+        </div>
+        <Link href="/portfolio" aria-label="Explore the Reckon project in our portfolio" className="group min-w-0 overflow-hidden rounded-2xl border border-white bg-white/85 p-2 shadow-[0_18px_45px_-20px_#1748a680] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+          <div className="flex items-center gap-1.5 px-2 py-2"><span className="h-2 w-2 rounded-full bg-slate-300"/><span className="h-2 w-2 rounded-full bg-slate-300"/><span className="h-2 w-2 rounded-full bg-slate-300"/><span className="mx-auto text-xs font-semibold text-slate-600">reckonak.com</span></div>
+          <div className="overflow-hidden rounded-xl"><Image src={reckonProject.cover} alt="Screenshot of Reckon Architecture & Construction’s live homepage" width={1333} height={926} unoptimized className="block h-auto w-full transition-transform duration-700 motion-safe:group-hover:scale-[1.025]"/></div>
+        </Link>
+      </div>
+    </section>
+  );
+}

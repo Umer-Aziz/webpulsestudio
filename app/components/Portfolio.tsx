@@ -8,8 +8,8 @@ import lens from "./CinematicLens.module.css";
 import { motion, useReducedMotion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
-// The projection uses the existing concept artwork, not invented client work.
-const projectionProjects = ["property","fashion","saas","dental","trades","restaurant","advisory","fitness"];
+// The projection combines live client screenshots with the existing concept artwork.
+const projectionProjects = ["reckon","property","fashion","saas","dental","trades","restaurant","advisory","fitness"];
 
 function CinematicLens() {
   const stage = useRef<HTMLDivElement>(null);
@@ -45,7 +45,7 @@ function CinematicLens() {
         e.currentTarget.style.removeProperty("--pan-y");
       }}>
       <div className={lens.world} aria-hidden="true">
-        <Image className={lens.stageArt} src="/portfolio/projection-stage-airy.webp" alt="Sapphire glass lens projecting website design concepts" fill sizes="(max-width: 640px) 100vw, 720px" priority unoptimized draggable={false}/>
+        <Image className={lens.stageArt} src="/portfolio/projection-stage-airy.webp" alt="Sapphire glass lens projecting website projects" fill sizes="(max-width: 640px) 100vw, 720px" priority unoptimized draggable={false}/>
         <svg className={lens.power} viewBox="0 0 600 300" fill="none" preserveAspectRatio="none">
           <path d="M0 194L70 189l4-8 6 20 6-41 7 33 5-13 5 8L126 187" stroke="#43dfff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" opacity=".27" vectorEffect="non-scaling-stroke"/>
           <path d="M0 194L70 189l4-8 6 20 6-41 7 33 5-13 5 8L126 187" stroke="#25c7f2" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
@@ -61,7 +61,7 @@ function CinematicLens() {
                 <div className={lens.panel}>
                   <div className={lens.chrome}><i/><i/><i/><span/></div>
                   <div className={lens.preview}>
-                    <Image src={`/portfolio/${slug}.webp`} alt={`${concepts.find(concept => concept.slug === slug)?.name ?? slug} fictional website design concept`} fill sizes="(max-width: 640px) 175px, 350px" unoptimized draggable={false} className={lens.screenshot}/>
+                    <Image src={`/portfolio/${slug}.webp`} alt={slug === "reckon" ? "Reckon live website screenshot" : `${concepts.find(concept => concept.slug === slug)?.name ?? slug} fictional website design concept`} fill sizes="(max-width: 640px) 175px, 350px" unoptimized draggable={false} className={lens.screenshot}/>
                   </div>
                   <div className={lens.glint}/>
                 </div>
@@ -92,7 +92,7 @@ export default function Portfolio() {
         <div className="absolute left-[27%] top-[40%] h-[300px] w-[85%] -rotate-12 rounded-[32px] border border-white/45 bg-gradient-to-br from-white/55 to-[#97bdec]/25 shadow-[0_30px_70px_#3469b820]"/>
       </div>
       <div className="relative mb-7 grid items-center gap-3 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-1">
-      <header className="relative min-w-0 max-w-4xl"><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Our work</span><h1 className="mt-6 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Selected concepts.<span className="block text-[#0647ed]">Built to perform.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">Explore how we turn distinct business identities into digital experiences built around their customers.</p></header>
+      <header className="relative min-w-0 max-w-4xl"><span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Our work</span><h1 className="mt-6 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Selected work.<span className="block text-[#0647ed]">Built to perform.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">Explore our live client work and original design concepts, built around the people who use them.</p></header>
       <CinematicLens/>
       </div>
       <ConceptCarousel/>
