@@ -161,7 +161,7 @@ export default function Services(){
  const [paused,setPaused]=useState(false);
  const [pageVisible,setPageVisible]=useState(true);
  useEffect(()=>{const sync=()=>setPageVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync)},[]);
- useEffect(()=>{if(reduced||paused||!galleryVisible||!pageVisible)return;const timer=window.setTimeout(()=>{if(!document.hidden)setSelected(v=>(v+1)%services.length)},3000);return()=>window.clearTimeout(timer)},[selected,reduced,paused,galleryVisible,pageVisible]);
+ useEffect(()=>{if(reduced||paused||!galleryVisible||!pageVisible)return;const timer=window.setTimeout(()=>{if(!document.hidden)setSelected(v=>(v+1)%services.length)},8000);return()=>window.clearTimeout(timer)},[selected,reduced,paused,galleryVisible,pageVisible]);
  return <section id="services" data-nav-theme="dark" className="relative bg-wp-page px-3 pb-16 pt-24 text-wp-ink sm:px-6 lg:pt-28">
  <div className="relative isolate mx-auto max-w-[1440px] overflow-hidden rounded-[32px] border-[5px] border-wp-line/90 bg-wp-raised p-5 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">

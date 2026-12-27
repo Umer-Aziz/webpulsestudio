@@ -20,7 +20,7 @@ const projects: Project[] = [
   { name: "Sterling Advisory", category: "Professional Services", slug: "advisory", detail: "Trust-led consultancy positioning and consultation requests.", goals: ["Credibility", "Service discovery", "Consultation requests"] },
 ];
 const categories = ["All", "Live projects", ...Array.from(new Set(projects.map(p => p.category)))];
-const duration = 3000;
+const duration = 8000;
 const baseButton = "inline-flex min-h-11 items-center justify-center rounded-full border border-wp-line/90 bg-wp-surface/80 px-4 py-2 text-sm font-bold text-wp-ink shadow-sm transition-colors hover:bg-wp-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
 const primaryButton = "inline-flex min-h-11 items-center justify-center rounded-full bg-wp-action px-5 py-3 text-sm font-bold text-white shadow-[0_6px_20px_#0647ed36] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
 const imagePath = (project: Project) => `/portfolio/${project.slug}.webp`;
