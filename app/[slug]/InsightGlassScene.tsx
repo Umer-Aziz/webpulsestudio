@@ -3,8 +3,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import s from "./insight-article.module.css";
 
-// These silhouettes isolate pixels from the approved photographs; no glass is
-// redrawn. The ring's opening and occluded areas retain the original cut-outs.
+// These silhouettes isolate pixels from the approved photographs. The readiness
+// objects share one clip so their photographed overlaps stay aligned in motion.
 const shield = "M33 225 Q77 222 117 190 Q138 209 178 220 L178 324 Q164 361 117 395 Q73 372 49 337 Q32 307 33 225Z";
 const panel = "M177 127 Q177 91 211 93 L451 113 Q482 114 483 145 L482 464 Q482 486 457 489 L212 496 Q178 497 177 466Z";
 const chart = "M510 201 Q510 178 533 178 L655 172 Q681 171 681 198 L681 333 Q680 359 657 362 L531 362 Q509 361 510 335Z";
@@ -43,14 +43,15 @@ export default function InsightGlassScene({ readiness, src, alt }: { readiness: 
   const refId = (name: string) => `#${id}-${name}`;
   const art = (name: string) => <use href={refId("photo")} clipPath={url(name)}/>;
   return (
-    <div ref={ref} className={s.heroVisual} data-playing={visible && allowed && !paused}>
+    <div ref={ref} className={s.heroVisual} data-readiness={readiness} data-playing={visible && allowed && !paused}>
       <svg viewBox="0 55 707 620" className={s.glassScene} role="img" aria-label={alt}>
         <defs>
           <image id={`${id}-photo`} href={src} width="707" height="702"/>
-          <clipPath id={`${id}-shield`}><path d={shield}/></clipPath>
-          <clipPath id={`${id}-panel`}><path d={panel}/></clipPath>
-          <clipPath id={`${id}-chart`}><path d={chart}/></clipPath>
-          <clipPath id={`${id}-ring`}><path d={ring} clipRule="evenodd"/></clipPath>
+          <clipPath id={`${id}-readiness-art`}>
+            <path d={shield}/><path d={panel}/><path d={chart}/>
+            {/* Include the original glass opening and overlapping pixels. */}
+            <path d={ring.split(" M533")[0]}/>
+          </clipPath>
           <clipPath id={`${id}-bubble`}><path d={bubble}/></clipPath>
           <clipPath id={`${id}-crystal`}><path d={crystal}/></clipPath>
           {iconYs.map((y,i)=><clipPath key={y} id={`${id}-icon-${i}`}><rect x="597" y={y} width="82" height="76" rx="17"/></clipPath>)}
@@ -63,22 +64,17 @@ export default function InsightGlassScene({ readiness, src, alt }: { readiness: 
             <rect width="707" height="702" fill={url("floor-v")}/>
             {readiness ? <><path d={shield} fill="black"/><path d={panel} fill="black"/><path d={chart} fill="black"/><path d={ring} fill="black" fillRule="evenodd"/></> : <><path d={bubble} fill="black"/><path d={crystal} fill="black"/>{iconYs.map(y=><rect key={y} x="597" y={y} width="82" height="76" rx="17" fill="black"/>)}</>}
           </mask>
-          <mask id={`${id}-behind-ring`} maskUnits="userSpaceOnUse" x="0" y="0" width="707" height="702"><rect width="707" height="702" fill="white"/><path d={ring} fill="black" fillRule="evenodd"/></mask>
+          <radialGradient id={`${id}-readiness-glow`}><stop stopColor="#3987ff" stopOpacity=".2"/><stop offset="1" stopColor="#3987ff" stopOpacity="0"/></radialGradient>
           <linearGradient id={`${id}-barlight`} x1="0" x2="0" y1="1" y2="0"><stop stopColor="#24c9ff" stopOpacity=".15"/><stop offset="1" stopColor="#ebffff" stopOpacity=".8"/></linearGradient>
         </defs>
-        {/* Actual photographed reflections remain beneath the separated glass. */}
-        <g mask={url("ends")}><use href={refId("photo")} mask={url("floor")}/></g>
+        {/* The checklist uses a clean ambient glow instead of the old bright floor. */}
+        {readiness ? <ellipse cx="355" cy="538" rx="335" ry="86" fill={url("readiness-glow")}/> : <g mask={url("ends")}><use href={refId("photo")} mask={url("floor")}/></g>}
         {readiness ? <>
-          <g className={s.glassShield}>{art("shield")}</g>
-          <g className={s.glassPanel}>
-            <g mask={url("behind-ring")}>{art("panel")}</g>
+          <g className={s.glassReadiness}>
+            {art("readiness-art")}
             {[0,1,2,3].map(i=><path key={i} className={s.glassCheck} style={{animationDelay:`${i*.7}s`}} d={`M242 ${172+i*81} l11 11 20 -23`} fill="none" stroke="#9cffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" pathLength="1"/>)}
-          </g>
-          <g className={s.glassChart}>
-            <g mask={url("behind-ring")}>{art("chart")}</g>
             {[[539,262,19,22],[570,245,19,39],[601,227,19,57],[632,205,19,79]].map(([x,y,w,h],i)=><rect key={x} x={x} y={y} width={w} height={h} rx="2" fill={url("barlight")} className={s.glassBar} style={{animationDelay:`${i*.25}s`}}/>)}
           </g>
-          <g className={s.glassRing}>{art("ring")}</g>
           <g mask={url("ends")} fill="none" strokeLinecap="round" strokeLinejoin="round">
             <path d={heartbeat} stroke="#5bdfff" strokeWidth="8" opacity=".32"/>
             <path d={heartbeat} stroke="#e7ffff" strokeWidth="3" opacity=".8"/>

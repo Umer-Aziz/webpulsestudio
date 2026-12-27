@@ -56,13 +56,14 @@
 .glassScene .glassBubble use,.glassScene .glassCrystal use{filter:none}
 .glassScene g[mask]>use[mask]{opacity:.55}
 .nextImage .cover{filter:invert(1) hue-rotate(180deg) saturate(1.3) brightness(1.36);mix-blend-mode:screen}
-.glassScene :is(.glassShield,.glassPanel,.glassChart,.glassRing,.glassBubble,.glassCrystal,.glassIcon){transform-box:fill-box;transform-origin:center;animation:glassLevitate 5s ease-in-out infinite}
-.glassShield{animation-delay:-1.3s!important;--lift:-5px}.glassPanel{animation-delay:-.4s!important;--lift:-3px}.glassChart{animation-delay:-2.2s!important;--lift:-5px}.glassRing{animation-delay:-3s!important;--lift:-3px}.glassBubble{--lift:-7px}.glassCrystal{animation-delay:-1.6s!important;--lift:-7px}.glassIcon{--lift:-5px}
+.glassScene :is(.glassReadiness,.glassBubble,.glassCrystal,.glassIcon){transform-box:fill-box;transform-origin:center;animation:glassLevitate 5s ease-in-out infinite}
+.glassReadiness{--lift:-5px}.glassBubble{--lift:-7px}.glassCrystal{animation-delay:-1.6s!important;--lift:-7px}.glassIcon{--lift:-5px}
 .glassCheck{stroke-dasharray:1;stroke-dashoffset:1;animation:glassTrace 4s ease-in-out infinite}
 .glassBar{transform-box:fill-box;transform-origin:center bottom;animation:glassBarRise 3.8s ease-in-out infinite}
 .glassSignal{stroke-dasharray:8 92;stroke-dashoffset:100;animation:glassSignalFlow 3s linear infinite}
 .glassDot,.glassCore{transform-box:fill-box;transform-origin:center;animation:glassSpark 2.8s ease-in-out infinite}
 .glassMotion{position:absolute;bottom:2%;right:1%;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#69aaff;background:#111d32e6;border:1px solid #344b68;box-shadow:0 6px 18px -10px #1748a6;cursor:pointer}
+.heroVisual[data-readiness=true] .glassMotion{left:1%;right:auto}
 .heroVisual[data-playing=false] .glassScene *{animation-play-state:paused!important}
 @keyframes glassLevitate{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--lift,-5px))}}
 @keyframes glassTrace{0%,12%{stroke-dashoffset:1;opacity:0}36%,72%{stroke-dashoffset:0;opacity:.95}100%{stroke-dashoffset:0;opacity:0}}
