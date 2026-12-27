@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 export const siteUrl = "https://www.webpulsestudio.co.uk";
 export const brandName = "WebPulse Studio";
-export const homeTitle = "WebPulse Studio | Web Design & AI Automation UK";
-export const homeDescription = "WebPulse Studio (Aurapulse Ltd) is a UK web design and AI automation agency serving Leeds and beyond. Bespoke websites, SEO, AI agents and chatbots.";
+export const homeTitle = "WebPulse Studio | Websites & AI Agents for Businesses Worldwide";
+export const homeDescription = "UK-based WebPulse Studio builds fast websites from £499 and AI agents for enquiries, bookings and automation, serving businesses worldwide.";
 
 export const navLinks = [
   { href: "/services", label: "Services" },

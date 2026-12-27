@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 // Old bookmarks use fragments, which are never sent to the server.
-// Resolve them before the homepage loader mounts, preserving campaign queries.
+// Resolve them before rendering the homepage, preserving campaign queries.
 const legacySections = {
   ...Object.fromEntries(navLinks.map(({ href }) => ["/#" + href.slice(1), href])),
   "/#testimonials": "/pricing#testimonials",
