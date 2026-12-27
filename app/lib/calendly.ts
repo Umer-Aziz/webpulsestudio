@@ -21,6 +21,10 @@ export function openCalendly() {
   dialog.innerHTML = '<button type="button" class="pulse-booking-close" aria-label="Close booking">×</button><div class="pulse-booking-grid"><section class="pulse-booking-details"><p class="pulse-booking-brand">WEBPULSE STUDIO</p><h2 id="pulse-booking-title">Free Strategy Call</h2><p class="pulse-booking-meta">30 minutes · Online meeting</p><p>A free, no-pressure call to discuss your website goals, AI solutions and what we can build for you.</p><p class="pulse-booking-note">Choose a convenient date and time. Meeting details will be provided upon confirmation.</p></section><div class="pulse-booking-calendar"></div></div>';
   const url = new URL(CALENDLY_URL);
   url.searchParams.set("hide_event_type_details", "1");
+  // Calendly's embed URL controls colors inside the cross-origin scheduler.
+  url.searchParams.set("background_color", "111d32");
+  url.searchParams.set("text_color", "f4f8ff");
+  url.searchParams.set("primary_color", "69aaff");
   const iframe = document.createElement("iframe");
   iframe.src = url.toString();
   iframe.title = "Choose your strategy call date and time";
