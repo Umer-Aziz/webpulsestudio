@@ -3,7 +3,7 @@ import HeroWelcome from "./HeroWelcome";
 import { useRef, useState, useEffect } from "react";
 
 
-import { motion, AnimatePresence, useReducedMotion, useInView } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion, useInView, useMotionValue, animate } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface Service {
@@ -150,6 +150,8 @@ const services: Service[] = [
 ];
 
 
+const SERVICE_DURATION_SECONDS = 8;
+
 export default function Services(){
  const reduced=useReducedMotion();
  const welcomeRef=useRef<HTMLDivElement>(null);
@@ -160,8 +162,19 @@ export default function Services(){
  const galleryVisible=useInView(galleryRef,{amount:"some"});
  const [paused,setPaused]=useState(false);
  const [pageVisible,setPageVisible]=useState(true);
+ const progress=useMotionValue(0);
+ const autoplay=!reduced&&!paused&&galleryVisible&&pageVisible;
  useEffect(()=>{const sync=()=>setPageVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync)},[]);
- useEffect(()=>{if(reduced||paused||!galleryVisible||!pageVisible)return;const timer=window.setTimeout(()=>{if(!document.hidden)setSelected(v=>(v+1)%services.length)},8000);return()=>window.clearTimeout(timer)},[selected,reduced,paused,galleryVisible,pageVisible]);
+ // Use a single clock for the indicator and the service transition.
+ useEffect(()=>{progress.set(0)},[selected,progress]);
+ useEffect(()=>{
+  if(!autoplay)return;
+  const remaining=Math.max(0,1-progress.get())*SERVICE_DURATION_SECONDS;
+  const playback=animate(progress,1,{duration:remaining,ease:"linear",onComplete:()=>{
+   if(!document.hidden)setSelected(v=>(v+1)%services.length);
+  }});
+  return()=>playback.stop();
+ },[selected,autoplay,progress]);
  return <section id="services" data-nav-theme="dark" className="relative bg-wp-page px-3 pb-16 pt-24 text-wp-ink sm:px-6 lg:pt-28">
  <div className="relative isolate mx-auto max-w-[1440px] overflow-hidden rounded-[32px] border-[5px] border-wp-line/90 bg-wp-raised p-5 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -184,8 +197,9 @@ export default function Services(){
  <AnimatePresence mode="wait" initial={false}><motion.div key={service.step} initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:reduced?0:-8}} transition={{duration:reduced?0:.24,ease:"easeInOut"}} className="flex flex-1 flex-col">
  <h2 className="mt-5 text-3xl font-bold uppercase leading-tight tracking-[-.04em]">{service.title}</h2><p className="mt-5 text-sm leading-relaxed text-wp-ink">{service.description}</p>
  <ul className="mt-5 space-y-2 text-sm font-medium text-wp-ink">{service.outcomes.map(item=><li key={item} className="flex gap-2"><span className="text-wp-accent">✓</span>{item}</li>)}</ul>
- <div className="mt-auto pt-8"><div className="flex items-end justify-between"><span className="text-5xl font-light tracking-tighter">{service.step}<span className="text-xl text-wp-muted"> / 06</span></span><span className="h-10 w-10 text-wp-accent">{service.icon}</span></div><div className="mt-3 h-2 overflow-hidden rounded-full bg-wp-surface/70"><motion.div className="h-full rounded-full bg-blue-700" animate={{width:`${(selected+1)/6*100}%`}} transition={{duration:reduced?0:.35}}/></div></div>
+ <div className="mt-auto pt-8"><div className="flex items-end justify-between"><span className="text-5xl font-light tracking-tighter">{service.step}<span className="text-xl text-wp-muted"> / 06</span></span><span className="h-10 w-10 text-wp-accent">{service.icon}</span></div></div>
  </motion.div></AnimatePresence>
+ <div aria-hidden="true" className="mt-3 h-2 overflow-hidden rounded-full bg-wp-surface/70"><motion.div data-service-countdown className="h-full w-full origin-left rounded-full bg-blue-700" style={{scaleX:progress}}/></div>
  <div className="mt-5 flex justify-between border-t border-slate-800/50 pt-4"><button type="button" aria-label="Previous service" onClick={()=>setSelected(v=>(v+5)%6)} className="rounded-full bg-wp-surface/70 px-4 py-2 hover:bg-wp-surface">←</button><button type="button" aria-label={paused?"Resume automatic rotation":"Pause automatic rotation"} aria-pressed={paused} onClick={()=>setPaused(v=>!v)} className="rounded-full bg-wp-surface/70 px-4 py-2 text-sm hover:bg-wp-surface">{paused?"▶":"Ⅱ"}</button><button type="button" aria-label="Next service" onClick={()=>setSelected(v=>(v+1)%6)} className="rounded-full bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">→</button></div>
  </div>
  <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-1">
