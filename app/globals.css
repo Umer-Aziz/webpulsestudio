@@ -511,7 +511,6 @@ model-viewer::part(default-progress-bar) { display: none !important; }
 .pulse-static-hero .pulse-robot {
   object-fit: cover;
   object-position: 55% center;
-  mask-image: radial-gradient(ellipse 76% 78% at 52% 48%, #000 58%, transparent 100%);
 }
 .pulse-static-hero .pulse-copy h1 { max-width: 12em; font-size: clamp(38px, min(4.7vw, 8.4vh), 76px); text-wrap: balance; }
 .pulse-static-hero .pulse-copy h1 .pulse-heading-primary { color: #081329; }
@@ -549,8 +548,16 @@ model-viewer::part(default-progress-bar) { display: none !important; }
 .pulse-static-hero .pulse-panel span, .pulse-static-hero .pulse-stage-label,
 .pulse-static-hero .pulse-scroll { color: var(--wp-accent); }
 .pulse-static-hero .pulse-robot {
-  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 92%, transparent);
+  /* Feather the actual four image edges, independently of the floating cards.
+     The layers intersect so no opaque strip survives at any edge or corner. */
+  --hero-feather-x: linear-gradient(to right, transparent 0%, #0003 4%, #000c 10%, #000 15%, #000 85%, #000c 90%, #0003 96%, transparent 100%);
+  --hero-feather-y: linear-gradient(to bottom, transparent 0%, #0005 2%, #000d 5%, #000 8%, #000 80%, #000c 87%, #0003 96%, transparent 100%);
+  -webkit-mask-image: var(--hero-feather-x), var(--hero-feather-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--hero-feather-x), var(--hero-feather-y);
   mask-composite: intersect;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
 }
 .pulse-static-hero .pulse-stage::before {
   content: ""; position: absolute; inset: 5% 2%;
@@ -588,7 +595,4 @@ model-viewer::part(default-progress-bar) { display: none !important; }
 .wp-legal-main { background: radial-gradient(ellipse at 88% 2%, #142c4b 0%, transparent 40%), var(--wp-page); }
 @media print {
   .wp-legal-main { background: #fff !important; color-scheme: light; }
-}
-.pulse-static-hero .pulse-robot {
-  mask-image: radial-gradient(ellipse 79% 83% at 50% 48%, #000 61%, transparent 100%);
 }
