@@ -85,12 +85,22 @@
 .art {
   position: relative;
   aspect-ratio: 3/2;
-  mix-blend-mode: normal;
-  mask-image: linear-gradient(to right, transparent, black 7% 93%, transparent);
+  /* The source glass illustrations were designed on white. Convert their
+     highlights to a luminous dark-theme treatment and blend away the backdrop. */
+  mix-blend-mode: screen;
+  --art-fade-x: linear-gradient(to right, transparent, black 7% 93%, transparent);
+  --art-fade-y: linear-gradient(to bottom, transparent, black 8% 92%, transparent);
+  -webkit-mask-image: var(--art-fade-x), var(--art-fade-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--art-fade-x), var(--art-fade-y);
+  mask-composite: intersect;
 }
 .art img, .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.art img { opacity: 0; transition: opacity .38s ease; }
-.art img:first-child { opacity: 1; }
+.art img {
+  opacity: 0;
+  filter: invert(1) hue-rotate(180deg) saturate(1.3) brightness(1.36);
+  transition: opacity .38s ease;
+}
 .art img[data-current="true"] { opacity: 1; }
 .art svg { filter: drop-shadow(0 0 6px #18ccff); }
 .art path { stroke-dasharray: 6 106; stroke-dashoffset: 6; animation: send 3s linear infinite; }
