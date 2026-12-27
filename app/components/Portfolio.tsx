@@ -47,6 +47,18 @@ function CinematicLens() {
       <div className={lens.world} aria-hidden="true">
         <Image className={lens.stageArt} src="/portfolio/projection-stage-airy.webp" alt="Sapphire glass lens projecting website projects" fill sizes="(max-width: 640px) 100vw, 720px" priority unoptimized draggable={false}/>
         <svg className={lens.power} viewBox="0 0 600 300" fill="none" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="portfolioProjectionRay" x1="168" y1="145" x2="310" y2="145" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#aefbff" stopOpacity=".8"/>
+              <stop offset=".65" stopColor="#56d8ff" stopOpacity=".55"/>
+              <stop offset="1" stopColor="#56d8ff" stopOpacity="0"/>
+            </linearGradient>
+          </defs>
+          <g className={lens.rays} stroke="url(#portfolioProjectionRay)" strokeWidth="1.2" strokeLinecap="round">
+            <path d="M174 145L310 77" vectorEffect="non-scaling-stroke"/>
+            <path d="M174 145L310 133" vectorEffect="non-scaling-stroke"/>
+            <path d="M174 145L310 199" vectorEffect="non-scaling-stroke"/>
+          </g>
           <path d="M0 194L70 189l4-8 6 20 6-41 7 33 5-13 5 8L126 187" stroke="#43dfff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" opacity=".27" vectorEffect="non-scaling-stroke"/>
           <path d="M0 194L70 189l4-8 6 20 6-41 7 33 5-13 5 8L126 187" stroke="#25c7f2" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
           <path d="M0 194L70 189l4-8 6 20 6-41 7 33 5-13 5 8L126 187" stroke="#d3ffff" strokeWidth=".85" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>

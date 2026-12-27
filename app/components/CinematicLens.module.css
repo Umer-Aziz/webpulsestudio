@@ -19,11 +19,11 @@
 /* Blend just the photographic plate; preserve the contrast of the live elements. */
 .stageArt {
   object-fit: contain;
-  filter: invert(1) hue-rotate(180deg) contrast(1.18) saturate(1.25) brightness(1.36);
+  filter: invert(1) hue-rotate(180deg) contrast(1.65) saturate(1.15) brightness(1.24);
   mix-blend-mode: screen;
-  mask-image: linear-gradient(to right, transparent, #000 9%, #000 89%, transparent),
-    linear-gradient(to bottom, transparent, #000 13%, #000 87%, transparent);
-  mask-composite: intersect;
+  mask-image: radial-gradient(ellipse 12% 43% at 26.7% 49%, #000 74%, transparent 100%),
+    radial-gradient(ellipse 10% 22% at 26.7% 76%, #000 18%, transparent 100%);
+  mask-composite: add;
 }
 .power {
   position: absolute;
@@ -32,6 +32,10 @@
   height: 100%;
   filter: drop-shadow(0 0 2px #45d9ff9c) drop-shadow(0 0 5px #64dfff55);
   z-index: 1;
+}
+.rays {
+  opacity: .7;
+  animation: rays 4s ease-in-out infinite;
 }
 .signal {
   stroke-dasharray: 20 80;
@@ -153,8 +157,10 @@
 }
 .motion svg { width: 13px; height: 13px; }
 .motion:focus-visible { outline: 2px solid #1464d5; outline-offset: 3px; }
+.scene[data-playing="false"] .rays,
 .scene[data-playing="false"] .signal,
 .scene[data-playing="false"] .beam { animation-play-state: paused; }
+@keyframes rays { 0%,100% { opacity:.45; } 35% { opacity:.85; } }
 @keyframes energy { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes project {
   0% { opacity:.3; }
@@ -173,6 +179,6 @@
 @media (prefers-reduced-motion: reduce) {
   .world > *, .screen { transition:none; }
   .world > * { translate:none; }
-  .signal, .beam { animation:none; }
+  .rays, .signal, .beam { animation:none; }
   .motion { display:none; }
 }
