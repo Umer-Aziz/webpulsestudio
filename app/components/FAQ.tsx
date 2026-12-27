@@ -72,8 +72,8 @@ const categories = ["All", "Projects", "Pricing", "Design", "Support"] as const;
 type Filter = (typeof categories)[number];
 const AUTO_MS = 3000;
 const ease = [0.22, 1, 0.36, 1] as const;
-const panel = "rounded-[26px] border border-white/90 bg-white/65 shadow-[0_16px_40px_-30px_#315a90] sm:rounded-[32px]";
-const primary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0647ed] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_22px_#0647ed30] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700";
+const panel = "rounded-[26px] border border-wp-line/90 bg-wp-surface/65 shadow-[0_16px_40px_-30px_#315a90] sm:rounded-[32px]";
+const primary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-wp-action px-5 py-3 text-sm font-bold text-white shadow-[0_8px_22px_#0647ed30] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wp-accent";
 
 function getMatchingFaqs(query: string, category: Filter) {
   const stopWords = new Set(["a","an","the","i","my","we","our","you","your","is","are","do","does","can","will","to","for","of","and","it","in","how","what","much","about"]);
@@ -125,26 +125,26 @@ function FeaturedQuestions() {
   }, [active, count, running]);
 
   const select = (index: number) => setActive((index + count) % count);
-  const button = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/90 bg-white/85 text-lg font-bold text-[#101828] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700";
+  const button = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-wp-line/90 bg-wp-surface/85 text-lg font-bold text-wp-ink transition-colors hover:bg-wp-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wp-accent";
   return (
     <div ref={ref} className={`${panel} min-w-0 overflow-hidden p-3 sm:p-5`} aria-label="Featured question showcase">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-3">
-        <p className="text-xs font-bold text-slate-700">Featured questions</p>
-        <span className="flex items-center gap-2 text-xs font-semibold text-[#1748a6]">
+        <p className="text-xs font-bold text-wp-muted">Featured questions</p>
+        <span className="flex items-center gap-2 text-xs font-semibold text-wp-accent">
           <i className={`h-2 w-2 rounded-full bg-blue-600 ${running ? "wp-faq-blink" : ""}`}/>
           {reduced ? "Manual preview" : paused ? "Paused" : "Auto showcase"}
         </span>
       </div>
-      <div className="relative isolate overflow-hidden rounded-[22px] border border-white/90 bg-[#b9d3f1] p-3 sm:p-5"
+      <div className="relative isolate overflow-hidden rounded-[22px] border border-wp-line/90 bg-wp-raised p-3 sm:p-5"
         onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }}
         onPointerLeave={() => setHovered(false)}>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_10%_0%,#f6fbff_0%,#d2e4f8_42%,#a3c4ee_100%)]"/>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-50" style={{backgroundImage:"linear-gradient(#8cb2dd35 1px,transparent 1px),linear-gradient(90deg,#8cb2dd35 1px,transparent 1px)",backgroundSize:"25px 25px",maskImage:"radial-gradient(ellipse,#000,transparent 78%)"}}/>
-        <div aria-hidden="true" className="pointer-events-none absolute -right-[15%] -top-6 -z-10 h-[50%] w-[78%] rotate-[-13deg] rounded-[30px] border-[3px] border-white/70 bg-white/25 shadow-[0_20px_40px_#244a7430]"/>
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-[11%] -left-[18%] -z-10 h-[55%] w-[80%] rotate-12 rounded-[30px] border-[3px] border-white/60 bg-blue-200/25"/>
+        <div aria-hidden="true" className="pointer-events-none absolute -right-[15%] -top-6 -z-10 h-[50%] w-[78%] rotate-[-13deg] rounded-[30px] border-[3px] border-wp-line/70 bg-white/25 shadow-[0_20px_40px_#244a7430]"/>
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-[11%] -left-[18%] -z-10 h-[55%] w-[80%] rotate-12 rounded-[30px] border-[3px] border-wp-line/60 bg-wp-raised/25"/>
         <div className="mb-3 flex items-center justify-between gap-2 sm:mb-5">
-          <span className="flex items-center gap-1.5 rounded-full border border-white/90 bg-white/70 px-2.5 py-1 text-[11px] font-bold text-[#183c70] sm:text-xs"><Icon name="pulse" className="h-4 w-4 text-[#0647ed]"/>WebPulse answers</span>
-          <div aria-hidden="true" className="flex items-center gap-1 rounded-full border border-white/90 bg-white/50 px-3 py-2">{[0,1,2].map(i=><span key={i} style={{animationDelay:`${i*.22}s`}} className={`h-1.5 w-1.5 rounded-full bg-[#0647ed] ${running?"wp-faq-blink":""}`}/>)}</div>
+          <span className="flex items-center gap-1.5 rounded-full border border-wp-line/90 bg-wp-surface/70 px-2.5 py-1 text-[11px] font-bold text-wp-accent sm:text-xs"><Icon name="pulse" className="h-4 w-4 text-wp-accent"/>WebPulse answers</span>
+          <div aria-hidden="true" className="flex items-center gap-1 rounded-full border border-wp-line/90 bg-wp-surface/50 px-3 py-2">{[0,1,2].map(i=><span key={i} style={{animationDelay:`${i*.22}s`}} className={`h-1.5 w-1.5 rounded-full bg-wp-action ${running?"wp-faq-blink":""}`}/>)}</div>
         </div>
         {/* The grid reserves the tallest conversation, so nothing shifts as the preview cycles. */}
         <div className="grid min-h-[225px] sm:min-h-[248px]" aria-live={running ? "off" : "polite"}>
@@ -154,16 +154,16 @@ function FeaturedQuestions() {
               transition={{duration:reduced?0:.36,ease}} aria-hidden={i!==active}
               className={`col-start-1 row-start-1 flex flex-col justify-center gap-3 sm:gap-4 ${i===active?"relative z-10":"pointer-events-none"}`}>
               <div className="ml-auto w-[91%] sm:w-[88%]">
-                <motion.div animate={running&&i===active?{y:[0,-3,0]}:{y:0}} transition={running&&i===active?{duration:3,repeat:Infinity,ease:"easeInOut"}:{duration:reduced?0:.25}} className="relative isolate rounded-[19px] rounded-br-md border border-[#95c1fc]/75 bg-gradient-to-br from-[#1c65f2] to-[#0647ed] px-4 py-4 text-white shadow-[0_12px_30px_-8px_#2356ae85] sm:rounded-[24px] sm:rounded-br-md sm:px-5 sm:py-5">
+                <motion.div animate={running&&i===active?{y:[0,-3,0]}:{y:0}} transition={running&&i===active?{duration:3,repeat:Infinity,ease:"easeInOut"}:{duration:reduced?0:.25}} className="relative isolate rounded-[19px] rounded-br-md border border-wp-line/75 bg-gradient-to-br from-[#1c65f2] to-[#0647ed] px-4 py-4 text-white shadow-[0_12px_30px_-8px_#2356ae85] sm:rounded-[24px] sm:rounded-br-md sm:px-5 sm:py-5">
                   <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-gradient-to-br from-white/15 to-transparent"/>
                   <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-blue-100">Question · {faq.category}</p>
                   <p className="text-lg font-black leading-snug tracking-[-.02em] sm:text-2xl">{faq.question}</p>
                 </motion.div>
               </div>
               <div className="mr-auto w-[96%] sm:w-[92%]">
-                <motion.div animate={running&&i===active?{y:[0,3,0]}:{y:0}} transition={running&&i===active?{duration:3,repeat:Infinity,ease:"easeInOut"}:{duration:reduced?0:.25}} className="relative isolate rounded-[19px] rounded-bl-md border border-white bg-white/95 px-4 py-4 shadow-[0_16px_32px_-13px_#234b8865] sm:rounded-[24px] sm:rounded-bl-md sm:px-5 sm:py-5">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-bold text-[#1748a6]"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#e4efff]"><Icon name="pulse" className="h-4 w-4 text-[#0647ed]"/></span>WebPulse Studio<span className="ml-auto flex items-center gap-1 text-[10px] text-slate-500"><Icon name="check" className="h-3.5 w-3.5 text-[#0647ed]"/>Answer</span></div>
-                  <p className="text-sm leading-relaxed text-[#334155] sm:text-base">{faq.answer}</p>
+                <motion.div animate={running&&i===active?{y:[0,3,0]}:{y:0}} transition={running&&i===active?{duration:3,repeat:Infinity,ease:"easeInOut"}:{duration:reduced?0:.25}} className="relative isolate rounded-[19px] rounded-bl-md border border-wp-line bg-wp-surface/95 px-4 py-4 shadow-[0_16px_32px_-13px_#234b8865] sm:rounded-[24px] sm:rounded-bl-md sm:px-5 sm:py-5">
+                  <div className="mb-2 flex items-center gap-2 text-xs font-bold text-wp-accent"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-wp-surface"><Icon name="pulse" className="h-4 w-4 text-wp-accent"/></span>WebPulse Studio<span className="ml-auto flex items-center gap-1 text-[10px] text-wp-muted"><Icon name="check" className="h-3.5 w-3.5 text-wp-accent"/>Answer</span></div>
+                  <p className="text-sm leading-relaxed text-wp-muted sm:text-base">{faq.answer}</p>
                 </motion.div>
               </div>
             </motion.div>
@@ -171,14 +171,14 @@ function FeaturedQuestions() {
         </div>
       </div>
       <div className="flex gap-1.5 pt-2" aria-label="Choose a featured question">
-        {faqs.map((faq,i) => <button key={faq.question} type="button" onClick={()=>select(i)} aria-label={`Show featured question ${i+1}: ${faq.question}`} aria-current={active===i?"step":undefined} className="group min-h-9 flex-1 rounded-full py-3 focus-visible:outline-2 focus-visible:outline-blue-700"><span className={`relative block h-1.5 overflow-hidden rounded-full ${active===i?"bg-blue-200":"bg-slate-300/80 group-hover:bg-slate-400"}`}>{active===i&&<span key={running?`playing-${i}`:`paused-${i}`} className={`absolute inset-0 origin-left rounded-full bg-[#0647ed] ${running?"wp-faq-progress":""}`}/>}</span></button>)}
+        {faqs.map((faq,i) => <button key={faq.question} type="button" onClick={()=>select(i)} aria-label={`Show featured question ${i+1}: ${faq.question}`} aria-current={active===i?"step":undefined} className="group min-h-9 flex-1 rounded-full py-3 focus-visible:outline-2 focus-visible:outline-wp-accent"><span className={`relative block h-1.5 overflow-hidden rounded-full ${active===i?"bg-wp-raised":"bg-wp-line/80 group-hover:bg-wp-line"}`}>{active===i&&<span key={running?`playing-${i}`:`paused-${i}`} className={`absolute inset-0 origin-left rounded-full bg-wp-action ${running?"wp-faq-progress":""}`}/>}</span></button>)}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 px-1 pb-1">
-        <span className="text-2xl font-light tabular-nums">{String(active+1).padStart(2,"0")} <span className="text-xs text-slate-600">/ {String(count).padStart(2,"0")}</span></span>
+        <span className="text-2xl font-light tabular-nums">{String(active+1).padStart(2,"0")} <span className="text-xs text-wp-muted">/ {String(count).padStart(2,"0")}</span></span>
         <div className="flex gap-2">
           <button type="button" onClick={()=>select(active-1)} aria-label="Previous featured question" className={button}>←</button>
           {!reduced&&<button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume featured questions autoplay":"Pause featured questions autoplay"} className={button}>{paused?"▶":"Ⅱ"}</button>}
-          <button type="button" onClick={()=>select(active+1)} aria-label="Next featured question" className={button+" !border-[#0647ed] !bg-[#0647ed] !text-white hover:!bg-blue-700"}>→</button>
+          <button type="button" onClick={()=>select(active+1)} aria-label="Next featured question" className={button+" !border-wp-electric !bg-wp-action !text-white hover:!bg-blue-700"}>→</button>
         </div>
       </div>
     </div>
@@ -187,20 +187,20 @@ function FeaturedQuestions() {
 
 function Highlights({ onQuestion }: { onQuestion: (index: number) => void }) {
   const highlights: { icon: Glyph; title: string; label: string; detail: string; index: number; className: string }[] = [
-    {icon:"clock",title:"2–4 weeks.",label:"Project delivery",detail:"Typical website delivery, depending on scope and feedback.",index:0,className:"bg-[#c4def8] md:col-span-4"},
-    {icon:"wallet",title:"Fixed pricing.",label:"Clear investment",detail:"Agree your project pricing before development starts.",index:1,className:"bg-white/85 md:col-span-4"},
-    {icon:"shield",title:"Support after launch.",label:"Ongoing care",detail:"Choose updates, security checks, backups and monitoring, or manage your site in-house.",index:4,className:"bg-white/65 sm:col-span-2 md:col-span-8 md:row-start-2"},
+    {icon:"clock",title:"2–4 weeks.",label:"Project delivery",detail:"Typical website delivery, depending on scope and feedback.",index:0,className:"bg-wp-raised md:col-span-4"},
+    {icon:"wallet",title:"Fixed pricing.",label:"Clear investment",detail:"Agree your project pricing before development starts.",index:1,className:"bg-wp-surface/85 md:col-span-4"},
+    {icon:"shield",title:"Support after launch.",label:"Ongoing care",detail:"Choose updates, security checks, backups and monitoring, or manage your site in-house.",index:4,className:"bg-wp-surface/65 sm:col-span-2 md:col-span-8 md:row-start-2"},
   ];
   return <div className="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-12 md:gap-4 sm:mt-7">
-    {highlights.map(item=><button key={item.index} type="button" onClick={()=>onQuestion(item.index)} className={`group relative isolate flex min-w-0 flex-col items-start overflow-hidden rounded-[24px] border border-white/90 p-5 text-left shadow-[0_12px_30px_-24px_#315a90] transition-colors hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:p-6 ${item.className}`}>
-      <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-10 -z-10 h-32 w-44 -rotate-12 rounded-[24px] border border-white/70 bg-white/25 transition-transform duration-500 group-hover:-translate-y-2 group-hover:translate-x-1"/>
-      <div className="flex w-full items-center justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white bg-white/75 text-[#0647ed] shadow-sm"><Icon name={item.icon} className="h-6 w-6"/></span><span className="flex h-9 w-9 items-center justify-center rounded-full border border-white bg-white/60 text-[#1748a6] transition-transform group-hover:translate-x-0.5"><Icon name="arrow" className="h-4 w-4 -rotate-45"/></span></div>
-      <p className="mt-4 text-xs font-semibold text-[#1748a6]">{item.label}</p><p className="mt-1 text-2xl font-black leading-tight tracking-[-.035em] sm:text-3xl">{item.title}</p><p className="mt-2 text-sm leading-relaxed text-slate-700">{item.detail}</p>
+    {highlights.map(item=><button key={item.index} type="button" onClick={()=>onQuestion(item.index)} className={`group relative isolate flex min-w-0 flex-col items-start overflow-hidden rounded-[24px] border border-wp-line/90 p-5 text-left shadow-[0_12px_30px_-24px_#315a90] transition-colors hover:border-wp-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wp-accent sm:p-6 ${item.className}`}>
+      <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-10 -z-10 h-32 w-44 -rotate-12 rounded-[24px] border border-wp-line/70 bg-white/25 transition-transform duration-500 group-hover:-translate-y-2 group-hover:translate-x-1"/>
+      <div className="flex w-full items-center justify-between gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-wp-line bg-wp-surface/75 text-wp-accent shadow-sm"><Icon name={item.icon} className="h-6 w-6"/></span><span className="flex h-9 w-9 items-center justify-center rounded-full border border-wp-line bg-wp-surface/60 text-wp-accent transition-transform group-hover:translate-x-0.5"><Icon name="arrow" className="h-4 w-4 -rotate-45"/></span></div>
+      <p className="mt-4 text-xs font-semibold text-wp-accent">{item.label}</p><p className="mt-1 text-2xl font-black leading-tight tracking-[-.035em] sm:text-3xl">{item.title}</p><p className="mt-2 text-sm leading-relaxed text-wp-muted">{item.detail}</p>
     </button>)}
-    <aside className="relative isolate flex min-w-0 flex-col items-start justify-between overflow-hidden rounded-[24px] bg-[#101828] p-5 text-white sm:col-span-2 sm:p-6 md:col-span-4 md:col-start-9 md:row-start-1 md:row-span-2 lg:p-7">
-      <div aria-hidden="true" className="pointer-events-none absolute right-[-32%] top-[-8%] -z-10 h-[65%] w-[100%] -rotate-12 rounded-[24px] border border-blue-300/25 bg-gradient-to-br from-blue-500/25 to-transparent"/>
-      <div><span className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200/25 bg-[#233959] text-blue-200"><Icon name="chat" className="h-6 w-6"/></span><p className="mt-5 text-2xl font-black leading-tight tracking-[-.03em] sm:text-3xl">Still have questions?</p><p className="mt-3 text-sm leading-relaxed text-slate-300">Every project is different. Let&apos;s talk about what you need and find the right approach for your business.</p></div>
-      <div className="mt-6 flex w-full flex-col gap-3"><button type="button" onClick={openCalendly} className={primary+" w-full"}>Book Strategy Call <Icon name="arrow" className="h-4 w-4"/></button><Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/25 bg-white/5 px-4 text-sm font-bold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-blue-300">Contact us →</Link></div>
+    <aside className="relative isolate flex min-w-0 flex-col items-start justify-between overflow-hidden rounded-[24px] bg-wp-page p-5 text-white sm:col-span-2 sm:p-6 md:col-span-4 md:col-start-9 md:row-start-1 md:row-span-2 lg:p-7">
+      <div aria-hidden="true" className="pointer-events-none absolute right-[-32%] top-[-8%] -z-10 h-[65%] w-[100%] -rotate-12 rounded-[24px] border border-wp-line/25 bg-gradient-to-br from-blue-500/25 to-transparent"/>
+      <div><span className="flex h-12 w-12 items-center justify-center rounded-xl border border-wp-line/25 bg-[#233959] text-blue-200"><Icon name="chat" className="h-6 w-6"/></span><p className="mt-5 text-2xl font-black leading-tight tracking-[-.03em] sm:text-3xl">Still have questions?</p><p className="mt-3 text-sm leading-relaxed text-slate-300">Every project is different. Let&apos;s talk about what you need and find the right approach for your business.</p></div>
+      <div className="mt-6 flex w-full flex-col gap-3"><button type="button" onClick={openCalendly} className={primary+" w-full"}>Book Strategy Call <Icon name="arrow" className="h-4 w-4"/></button><Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/25 bg-white/5 px-4 text-sm font-bold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-wp-line">Contact us →</Link></div>
     </aside>
   </div>;
 }
@@ -242,64 +242,64 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" data-nav-theme="light" data-static-headings="true" className="relative overflow-clip bg-[#e9eef5] px-3 pb-16 pt-24 text-[#101828] sm:px-6 lg:pt-28">
+    <section id="faq" data-nav-theme="dark" data-static-headings="true" className="relative overflow-clip bg-wp-page px-3 pb-16 pt-24 text-wp-ink sm:px-6 lg:pt-28">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
-      <div className="relative isolate mx-auto max-w-[1440px] rounded-[32px] border-[5px] border-white/90 bg-[#dce5f1] p-4 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-gradient-to-br from-[#f6f7f9] via-[#dce5f1] to-[#b9cde8]">
-          <div className="absolute -right-[7%] top-6 h-[380px] w-[62%] -rotate-12 rounded-[46px] border border-white/70 bg-gradient-to-br from-white/55 to-[#75a9e8]/20 shadow-[0_30px_70px_#3469b820]"/>
-          <div className="absolute -left-[16%] bottom-[4%] h-[350px] w-[55%] rotate-12 rounded-[40px] border border-white/50 bg-white/20"/>
+      <div className="relative isolate mx-auto max-w-[1440px] rounded-[32px] border-[5px] border-wp-line/90 bg-wp-raised p-4 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-gradient-to-br from-wp-surface via-wp-raised to-wp-raised">
+          <div className="absolute -right-[7%] top-6 h-[380px] w-[62%] -rotate-12 rounded-[46px] border border-wp-line/70 bg-gradient-to-br from-wp-surface/55 to-wp-raised/20 shadow-[0_30px_70px_#3469b820]"/>
+          <div className="absolute -left-[16%] bottom-[4%] h-[350px] w-[55%] rotate-12 rounded-[40px] border border-wp-line/50 bg-white/20"/>
         </div>
         <div className="grid items-center gap-6 lg:grid-cols-[.88fr_1.12fr] lg:gap-10">
           <header className="relative z-20 min-w-0">
-            <span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.18em]">WebPulse Studio / FAQ</span>
-            <h1 className="mt-5 text-3xl font-black leading-[1.08] tracking-[-.04em] sm:text-5xl xl:text-6xl">Questions.<span className="mt-1 block text-[#0647ed]">Answered clearly.</span></h1>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-lg">Everything clients usually ask before starting, explained simply so you can move forward with confidence.</p>
+            <span className="inline-flex rounded-full bg-wp-surface/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.18em]">WebPulse Studio / FAQ</span>
+            <h1 className="mt-5 text-3xl font-black leading-[1.08] tracking-[-.04em] sm:text-5xl xl:text-6xl">Questions.<span className="mt-1 block text-wp-accent">Answered clearly.</span></h1>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-wp-muted sm:text-lg">Everything clients usually ask before starting, explained simply so you can move forward with confidence.</p>
             <div className="relative mt-6" onFocus={()=>setSearchFocused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setSearchFocused(false);}} onKeyDown={e=>{if(e.key==="Escape")setSearchFocused(false);}}>
-              <form role="search" onSubmit={e=>{e.preventDefault();showResults();}} className="flex min-h-14 items-center gap-2 rounded-2xl border border-white bg-white/90 p-2 pl-3 shadow-[0_12px_28px_-18px_#315a90] focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-200 sm:pl-4">
+              <form role="search" onSubmit={e=>{e.preventDefault();showResults();}} className="flex min-h-14 items-center gap-2 rounded-2xl border border-wp-line bg-wp-surface/90 p-2 pl-3 shadow-[0_12px_28px_-18px_#315a90] focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-wp-line sm:pl-4">
                 <label htmlFor="faq-hero-search" className="sr-only">Search frequently asked questions</label>
-                <Icon name="search" className="h-5 w-5 shrink-0 text-[#1748a6]"/>
-                <input id="faq-hero-search" type="search" value={query} onChange={e=>updateQuery(e.target.value)} placeholder="Search questions..." autoComplete="off" className="min-w-0 flex-1 bg-transparent py-2 text-sm font-medium text-[#101828] outline-none placeholder:text-slate-500 sm:text-base"/>
-                {query&&<button type="button" onClick={()=>updateQuery("")} aria-label="Clear search" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-600 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-700"><Icon name="close" className="h-4 w-4"/></button>}
-                <button type="submit" aria-label="Show matching questions" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0647ed] text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"><Icon name="arrow"/></button>
+                <Icon name="search" className="h-5 w-5 shrink-0 text-wp-accent"/>
+                <input id="faq-hero-search" type="search" value={query} onChange={e=>updateQuery(e.target.value)} placeholder="Search questions..." autoComplete="off" className="min-w-0 flex-1 bg-transparent py-2 text-sm font-medium text-wp-ink outline-none placeholder:text-wp-muted sm:text-base"/>
+                {query&&<button type="button" onClick={()=>updateQuery("")} aria-label="Clear search" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-wp-muted hover:bg-wp-raised focus-visible:outline-2 focus-visible:outline-wp-accent"><Icon name="close" className="h-4 w-4"/></button>}
+                <button type="submit" aria-label="Show matching questions" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-wp-action text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wp-accent"><Icon name="arrow"/></button>
               </form>
-              {searchFocused&&query.trim()&&<div className="absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-blue-100 bg-white p-2 shadow-xl" aria-label="Matching questions">
-                {suggestions.length? suggestions.map(({faq,index})=><button key={index} type="button" onClick={()=>openQuestion(index)} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-700">{faq.question}<Icon name="arrow" className="h-4 w-4 shrink-0 text-blue-600"/></button>):<p className="px-3 py-3 text-sm text-slate-600">No matching questions. Try a different search.</p>}
-                <button type="button" onClick={showResults} className="w-full rounded-lg border-t border-blue-100 px-3 py-2.5 text-left text-xs font-bold text-[#1748a6] hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-700">View all matching answers →</button>
+              {searchFocused&&query.trim()&&<div className="absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-wp-line bg-wp-surface p-2 shadow-xl" aria-label="Matching questions">
+                {suggestions.length? suggestions.map(({faq,index})=><button key={index} type="button" onClick={()=>openQuestion(index)} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold hover:bg-wp-raised focus-visible:outline-2 focus-visible:outline-wp-accent">{faq.question}<Icon name="arrow" className="h-4 w-4 shrink-0 text-wp-accent"/></button>):<p className="px-3 py-3 text-sm text-wp-muted">No matching questions. Try a different search.</p>}
+                <button type="button" onClick={showResults} className="w-full rounded-lg border-t border-wp-line px-3 py-2.5 text-left text-xs font-bold text-wp-accent hover:bg-wp-raised focus-visible:outline-2 focus-visible:outline-wp-accent">View all matching answers →</button>
               </div>}
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2"><span className="text-xs font-semibold text-slate-600">Popular:</span>{["Pricing","Delivery","SEO","Support"].map(term=><button key={term} type="button" onClick={()=>{updateQuery(term);showResults();}} className="min-h-9 rounded-full border border-white bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#1748a6] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-blue-700">{term}</button>)}</div>
+            <div className="mt-3 flex flex-wrap items-center gap-2"><span className="text-xs font-semibold text-wp-muted">Popular:</span>{["Pricing","Delivery","SEO","Support"].map(term=><button key={term} type="button" onClick={()=>{updateQuery(term);showResults();}} className="min-h-9 rounded-full border border-wp-line bg-wp-surface/60 px-3 py-1.5 text-xs font-semibold text-wp-accent transition-colors hover:bg-wp-surface focus-visible:outline-2 focus-visible:outline-wp-accent">{term}</button>)}</div>
           </header>
           <FeaturedQuestions/>
         </div>
         <Highlights onQuestion={openQuestion}/>
         <section aria-labelledby="faq-explorer-title" className={`${panel} mt-5 p-4 sm:mt-7 sm:p-7`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div><h2 id="faq-explorer-title" tabIndex={-1} className="scroll-mt-28 text-2xl font-black tracking-[-.035em] outline-none sm:text-4xl">Explore all <span className="text-[#0647ed]">questions.</span></h2><p className="mt-2 text-sm text-slate-700">Search by keyword or choose a topic.</p></div>
-            <div className="flex w-full min-w-0 items-center gap-2 rounded-xl border border-white bg-white/85 px-3 py-1.5 focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-200 sm:w-auto sm:min-w-64">
-              <Icon name="search" className="h-5 w-5 shrink-0 text-[#1748a6]"/><label htmlFor="faq-explorer-search" className="sr-only">Filter FAQ questions</label><input id="faq-explorer-search" value={query} onChange={e=>setQuery(e.target.value)} type="search" placeholder="Search answers..." className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-slate-500"/>
-              {query&&<button type="button" onClick={()=>updateQuery("")} aria-label="Clear FAQ filter" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-700 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-700"><Icon name="close" className="h-4 w-4"/></button>}
+            <div><h2 id="faq-explorer-title" tabIndex={-1} className="scroll-mt-28 text-2xl font-black tracking-[-.035em] outline-none sm:text-4xl">Explore all <span className="text-wp-accent">questions.</span></h2><p className="mt-2 text-sm text-wp-muted">Search by keyword or choose a topic.</p></div>
+            <div className="flex w-full min-w-0 items-center gap-2 rounded-xl border border-wp-line bg-wp-surface/85 px-3 py-1.5 focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-wp-line sm:w-auto sm:min-w-64">
+              <Icon name="search" className="h-5 w-5 shrink-0 text-wp-accent"/><label htmlFor="faq-explorer-search" className="sr-only">Filter FAQ questions</label><input id="faq-explorer-search" value={query} onChange={e=>setQuery(e.target.value)} type="search" placeholder="Search answers..." className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-wp-muted"/>
+              {query&&<button type="button" onClick={()=>updateQuery("")} aria-label="Clear FAQ filter" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-wp-muted hover:bg-wp-raised focus-visible:outline-2 focus-visible:outline-wp-accent"><Icon name="close" className="h-4 w-4"/></button>}
             </div>
           </div>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-300/50 pb-4">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-wp-line/50 pb-4">
             <div className="flex flex-wrap gap-2" role="group" aria-label="FAQ categories">
-              {categories.map(cat=><button key={cat} type="button" onClick={()=>setCategory(cat)} aria-pressed={category===cat} className={`min-h-11 rounded-full border px-4 py-2 text-xs font-bold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:text-sm ${category===cat?"border-[#0647ed] bg-[#0647ed] text-white shadow-[0_6px_14px_#0647ed25]":"border-white bg-white/80 text-slate-700 hover:bg-blue-50"}`}>{cat}</button>)}
+              {categories.map(cat=><button key={cat} type="button" onClick={()=>setCategory(cat)} aria-pressed={category===cat} className={`min-h-11 rounded-full border px-4 py-2 text-xs font-bold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wp-accent sm:text-sm ${category===cat?"border-wp-electric bg-wp-action text-white shadow-[0_6px_14px_#0647ed25]":"border-wp-line bg-wp-surface/80 text-wp-muted hover:bg-wp-raised"}`}>{cat}</button>)}
             </div>
-            <p aria-live="polite" className="text-xs font-semibold tabular-nums text-slate-600">{results.length} {results.length===1?"question":"questions"}</p>
+            <p aria-live="polite" className="text-xs font-semibold tabular-nums text-wp-muted">{results.length} {results.length===1?"question":"questions"}</p>
           </div>
           <div className="mt-4 grid gap-3">
             {results.map(({faq,index})=>{
               const isOpen = openIndex===index;
-              return <article key={faq.question} className={`overflow-hidden rounded-[18px] border transition-colors duration-200 ${isOpen?"border-[#a7c6f1] bg-[#dbeafa] shadow-[0_8px_22px_-16px_#315a90]":"border-white bg-white/90 hover:border-blue-200"}`}>
-                <div role="heading" aria-level={3}><button id={`faq-question-${index}`} type="button" aria-expanded={isOpen} aria-controls={`faq-answer-${index}`} onClick={()=>setOpenIndex(previous=>previous===index?null:index)} className="flex min-h-[66px] w-full scroll-mt-28 items-center justify-between gap-3 rounded-[18px] px-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-blue-700 sm:px-6">
-                  <span className="flex min-w-0 flex-col gap-1"><span className="text-[10px] font-bold uppercase tracking-wider text-[#1748a6]">{faq.category}</span><span className="text-sm font-bold leading-snug text-[#101828] sm:text-base">{faq.question}</span></span>
-                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${isOpen?"border-[#0647ed] bg-[#0647ed] text-white":"border-blue-100 bg-[#f6f9ff] text-[#1748a6]"}`}><Icon name="plus" className={`h-4 w-4 transition-transform duration-200 motion-reduce:transition-none ${isOpen?"rotate-45":""}`}/></span>
+              return <article key={faq.question} className={`overflow-hidden rounded-[18px] border transition-colors duration-200 ${isOpen?"border-wp-line bg-wp-raised shadow-[0_8px_22px_-16px_#315a90]":"border-wp-line bg-wp-surface/90 hover:border-wp-line"}`}>
+                <div role="heading" aria-level={3}><button id={`faq-question-${index}`} type="button" aria-expanded={isOpen} aria-controls={`faq-answer-${index}`} onClick={()=>setOpenIndex(previous=>previous===index?null:index)} className="flex min-h-[66px] w-full scroll-mt-28 items-center justify-between gap-3 rounded-[18px] px-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-wp-accent sm:px-6">
+                  <span className="flex min-w-0 flex-col gap-1"><span className="text-[10px] font-bold uppercase tracking-wider text-wp-accent">{faq.category}</span><span className="text-sm font-bold leading-snug text-wp-ink sm:text-base">{faq.question}</span></span>
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${isOpen?"border-wp-electric bg-wp-action text-white":"border-wp-line bg-wp-surface text-wp-accent"}`}><Icon name="plus" className={`h-4 w-4 transition-transform duration-200 motion-reduce:transition-none ${isOpen?"rotate-45":""}`}/></span>
                 </button></div>
                 <motion.div id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} aria-hidden={!isOpen} initial={false} animate={{height:isOpen?"auto":0,opacity:isOpen?1:0}} transition={{duration:reduced?0:.32,ease}} className="overflow-hidden">
-                  <div className="border-t border-[#b4d0f0]/65 px-4 pb-5 pt-4 sm:px-6"><p className="max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">{faq.answer}</p></div>
+                  <div className="border-t border-wp-line/65 px-4 pb-5 pt-4 sm:px-6"><p className="max-w-3xl text-sm leading-relaxed text-wp-muted sm:text-base">{faq.answer}</p></div>
                 </motion.div>
               </article>;
             })}
-            {!results.length&&<div className="rounded-2xl border border-white bg-white/70 p-6 text-center sm:p-9"><Icon name="search" className="mx-auto h-8 w-8 text-blue-600"/><p className="mt-3 text-lg font-bold">No matching questions.</p><p className="mt-2 text-sm text-slate-600">Try a different keyword or clear your filters.</p><button type="button" onClick={()=>{setQuery("");setCategory("All");}} className={primary+" mt-4"}>Clear filters</button></div>}
+            {!results.length&&<div className="rounded-2xl border border-wp-line bg-wp-surface/70 p-6 text-center sm:p-9"><Icon name="search" className="mx-auto h-8 w-8 text-wp-accent"/><p className="mt-3 text-lg font-bold">No matching questions.</p><p className="mt-2 text-sm text-wp-muted">Try a different keyword or clear your filters.</p><button type="button" onClick={()=>{setQuery("");setCategory("All");}} className={primary+" mt-4"}>Clear filters</button></div>}
           </div>
         </section>
       </div>

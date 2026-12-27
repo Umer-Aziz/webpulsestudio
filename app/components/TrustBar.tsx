@@ -88,7 +88,7 @@ export default function TrustBar(){
  measure();const observer=new ResizeObserver(measure);observer.observe(v);observer.observe(g);return ()=>observer.disconnect();
  },[]);
  const labels=["Leeds, UK · Worldwide","2–4 Week Delivery","UK Registered","SSL & GDPR","20% Founding Offer"];
- return <div className="bg-[#060c14] border-y border-white/10 px-4 py-3">
+ return <div className="bg-wp-page border-y border-white/10 px-4 py-3">
  <div className="mx-auto flex max-w-6xl items-center gap-3">
  <div ref={viewport} className="relative min-w-0 flex-1 overflow-hidden" style={{maskImage:"linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)"}}>
  <div ref={track} className="pulse-feature-ticker pulse-overlap-ticker" data-paused={paused}>

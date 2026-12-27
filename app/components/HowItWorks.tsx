@@ -56,7 +56,7 @@ export default function HowItWorks() {
   }, [playing, visible]);
 
   return (
-    <section ref={root} id="process" data-nav-theme="light" aria-labelledby="process-heading"
+    <section ref={root} id="process" data-nav-theme="dark" aria-labelledby="process-heading"
       className={s.section} data-stage={selected} data-running={visible && playing}>
       <div className={s.layout}>
         <div className={s.heading}>

@@ -72,21 +72,21 @@ function ClosingMessage() {
   return <div className="min-w-0">
     <Link href="/" aria-label="WebPulse Studio home" className={`inline-flex max-w-full items-center gap-2 rounded ${lightFocus}`}>
       <svg aria-hidden="true" width="29" height="18" viewBox="0 0 46 28" fill="none" className="shrink-0"><path d="M2,14 L10,14 L13,4 L16.5,24 L19,10 L22,19 L25,14 L44,14" stroke="#3678df" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/><path className="wp-footer-heartbeat-signal" pathLength="100" d="M2,14 L10,14 L13,4 L16.5,24 L19,10 L22,19 L25,14 L44,14" stroke="#0850ed" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-      <span className="flex flex-wrap items-center gap-1.5 leading-none"><span className="text-base font-black tracking-tight text-[#132b58]">WebPulse</span><span className="rounded-full border border-blue-200 bg-blue-100/65 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[.1em] text-[#1748a6]">Studio</span></span>
+      <span className="flex flex-wrap items-center gap-1.5 leading-none"><span className="text-base font-black tracking-tight text-wp-accent">WebPulse</span><span className="rounded-full border border-wp-line bg-wp-raised/65 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[.1em] text-wp-accent">Studio</span></span>
     </Link>
-    <p className="mt-5 text-[10px] font-bold uppercase tracking-[.16em] text-[#1748a6]">Your next move</p>
-    <h2 className="mt-2 text-[clamp(1.85rem,3vw,2.65rem)] font-black leading-[1.1] tracking-[-.045em] text-[#101828]">Let’s build something <span className="text-[#0647ed]">amazing together.</span></h2>
-    <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-600">A digital studio helping businesses build modern websites, automate workflows and grow online.</p>
+    <p className="mt-5 text-[10px] font-bold uppercase tracking-[.16em] text-wp-accent">Your next move</p>
+    <h2 className="mt-2 text-[clamp(1.85rem,3vw,2.65rem)] font-black leading-[1.1] tracking-[-.045em] text-wp-ink">Let’s build something <span className="text-wp-accent">amazing together.</span></h2>
+    <p className="mt-3 max-w-sm text-sm leading-relaxed text-wp-muted">A digital studio helping businesses build modern websites, automate workflows and grow online.</p>
     <button type="button" onClick={openCalendly} className={`wp-footer-action mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0647ed] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#1848c4] ${lightFocus}`}>Book a Strategy Call <Icon name="arrow"/></button>
   </div>;
 }
 
 function Directory({ title, links, pathname }: { title: string; links: readonly {label:string;href:string}[]; pathname:string }) {
   return <nav aria-label={title} className="min-w-0">
-    <h3 className="mb-2 text-sm font-extrabold tracking-tight text-[#101828] sm:text-base">{title}</h3>
+    <h3 className="mb-2 text-sm font-extrabold tracking-tight text-wp-ink sm:text-base">{title}</h3>
     <ul className="space-y-0.5">
       {links.map(link => <li key={link.href} className="min-w-0">
-        <Link href={link.href} prefetch={false} aria-current={pathname===link.href?"page":undefined} className={`wp-footer-link group inline-flex min-h-9 max-w-full items-center gap-1.5 rounded py-1 text-xs font-medium leading-snug sm:text-sm ${pathname===link.href?"text-[#0647ed] font-bold":"text-slate-600 hover:text-[#1748a6]"} ${lightFocus}`}><span>{link.label}</span><Icon name="arrow" className="h-3 w-3 shrink-0 opacity-40"/></Link>
+        <Link href={link.href} prefetch={false} aria-current={pathname===link.href?"page":undefined} className={`wp-footer-link group inline-flex min-h-9 max-w-full items-center gap-1.5 rounded py-1 text-xs font-medium leading-snug sm:text-sm ${pathname===link.href?"text-wp-accent font-bold":"text-wp-muted hover:text-wp-accent"} ${lightFocus}`}><span>{link.label}</span><Icon name="arrow" className="h-3 w-3 shrink-0 opacity-40"/></Link>
       </li>)}
     </ul>
   </nav>;
@@ -105,25 +105,19 @@ function ContactLine() {
   return <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-3">
     <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2">
       <div className="flex min-w-0 max-w-full items-center gap-2">
-        <Icon name="mail" className="h-4 w-4 shrink-0 text-[#1748a6]"/>
-        <a href={`mailto:${emailAddress}`} className={`min-w-0 break-all rounded text-xs font-bold text-[#1748a6] hover:underline sm:text-sm ${lightFocus}`}>{emailAddress}</a>
+        <Icon name="mail" className="h-4 w-4 shrink-0 text-wp-accent"/>
+        <a href={`mailto:${emailAddress}`} className={`min-w-0 break-all rounded text-xs font-bold text-wp-accent hover:underline sm:text-sm ${lightFocus}`}>{emailAddress}</a>
         <div className="relative shrink-0">
-          <button type="button" onClick={copyEmail} aria-label={copyState==="copied"?"Email copied":"Copy email address"} className={`wp-footer-action flex h-10 w-10 items-center justify-center rounded-full text-[#1748a6] hover:bg-white/75 ${lightFocus}`}><Icon name={copyState==="copied"?"check":"copy"}/></button>
+          <button type="button" onClick={copyEmail} aria-label={copyState==="copied"?"Email copied":"Copy email address"} className={`wp-footer-action flex h-10 w-10 items-center justify-center rounded-full text-wp-accent hover:bg-wp-surface/75 ${lightFocus}`}><Icon name={copyState==="copied"?"check":"copy"}/></button>
           <span role="status" className={copyState==="idle"?"sr-only":"absolute bottom-full right-0 z-10 mb-1 w-max max-w-[180px] rounded-md bg-[#132b58] px-2 py-1 text-xs text-white shadow"}>{copyState==="copied"?"Copied":copyState==="error"?"Use the email link instead.":""}</span>
         </div>
       </div>
-      <div className="flex items-center gap-2 text-xs font-medium text-slate-600 sm:text-sm"><Icon name="pin" className="h-4 w-4 shrink-0 text-[#1748a6]"/>Leeds, Yorkshire, UK · Serving worldwide</div>
+      <div className="flex items-center gap-2 text-xs font-medium text-wp-muted sm:text-sm"><Icon name="pin" className="h-4 w-4 shrink-0 text-wp-accent"/>Leeds, Yorkshire, UK · Serving worldwide</div>
     </div>
     <div className="flex flex-wrap gap-1" aria-label="WebPulse social media">
-      {social.map(s => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className={`wp-footer-action flex h-11 w-11 items-center justify-center rounded-full text-[#1748a6] hover:bg-white/85 hover:text-[#0647ed] ${lightFocus}`}>{s.icon}</a>)}
+      {social.map(s => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className={`wp-footer-action flex h-11 w-11 items-center justify-center rounded-full text-wp-accent hover:bg-wp-surface/85 hover:text-wp-accent ${lightFocus}`}>{s.icon}</a>)}
     </div>
   </div>;
-}
-
-function transitionColor(pathname: string) {
-  if (pathname === "/privacy" || pathname === "/terms") return "#ffffff";
-  if (["/portfolio","/pricing","/faq"].includes(pathname)) return "#e9eef5";
-  return "#f5f9ff";
 }
 
 export default function Footer() {
@@ -134,13 +128,13 @@ export default function Footer() {
   const surfaceRef = useRef<HTMLDivElement>(null);
   const inView = useInView(surfaceRef, { amount: "some" });
 
-  return <footer data-nav-theme="light" data-static-headings="true" className="relative overflow-hidden px-2 py-4 sm:px-6 sm:py-6" style={{background:`linear-gradient(180deg,${transitionColor(pathname)},#e5edf7)`}}>
-    <div ref={surfaceRef} className={`wp-editorial-footer relative isolate mx-auto max-w-[1440px] min-w-0 overflow-hidden rounded-[24px] border border-white/95 bg-[#edf3fa] px-4 pb-2 pt-5 shadow-[0_16px_44px_-35px_#315a90] sm:rounded-[30px] sm:px-7 sm:pt-7 lg:px-8 ${inView?"wp-editorial-visible":""}`}>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-white/75 via-transparent to-[#c6dcf4]/65"/>
+  return <footer data-nav-theme="dark" data-static-headings="true" className="relative overflow-hidden px-2 py-4 sm:px-6 sm:py-6" style={{background:"var(--wp-page)"}}>
+    <div ref={surfaceRef} className={`wp-editorial-footer relative isolate mx-auto max-w-[1440px] min-w-0 overflow-hidden rounded-[24px] border border-wp-line/95 bg-wp-surface px-4 pb-2 pt-5 shadow-[0_16px_44px_-35px_#315a90] sm:rounded-[30px] sm:px-7 sm:pt-7 lg:px-8 ${inView?"wp-editorial-visible":""}`}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-wp-surface/75 via-transparent to-wp-raised/65"/>
       <div aria-hidden="true" className="wp-footer-ambient pointer-events-none absolute -z-10"/>
       <div className="grid min-w-0 items-start gap-x-7 gap-y-5 md:grid-cols-[minmax(0,1fr)_minmax(0,.9fr)] xl:grid-cols-[minmax(0,1.08fr)_minmax(0,.95fr)_minmax(0,1fr)] xl:items-center">
         <ClosingMessage/>
-        <div className="grid min-w-0 grid-cols-2 gap-4 border-t border-slate-300/65 pt-4 md:border-t-0 md:pt-0 xl:border-l xl:pl-6">
+        <div className="grid min-w-0 grid-cols-2 gap-4 border-t border-wp-line/65 pt-4 md:border-t-0 md:pt-0 xl:border-l xl:pl-6">
           <Directory title="Explore" links={quickLinks} pathname={pathname}/>
           <Directory title="Solutions" links={services} pathname={pathname}/>
         </div>
@@ -148,17 +142,17 @@ export default function Footer() {
           <FooterGuardian/>
         </div>
       </div>
-      <div aria-hidden="true" className="wp-footer-rule relative mt-5 h-px overflow-hidden bg-[#b7c9df]/75"><span className="wp-footer-light absolute inset-0"/></div>
+      <div aria-hidden="true" className="wp-footer-rule relative mt-5 h-px overflow-hidden bg-wp-raised/75"><span className="wp-footer-light absolute inset-0"/></div>
       <ContactLine/>
-      <div className="flex flex-col items-start justify-between gap-1 border-t border-slate-300/60 py-2.5 sm:flex-row sm:items-center sm:gap-3">
-        <p className="text-[11px] leading-relaxed text-slate-600">© {year} Webpulse Studio. Trading name of Aurapulse Ltd. Registered in England &amp; Wales.</p>
+      <div className="flex flex-col items-start justify-between gap-1 border-t border-wp-line/60 py-2.5 sm:flex-row sm:items-center sm:gap-3">
+        <p className="text-[11px] leading-relaxed text-wp-muted">© {year} Webpulse Studio. Trading name of Aurapulse Ltd. Registered in England &amp; Wales.</p>
         <div className="flex shrink-0 flex-wrap gap-4">
-          {[{label:"Privacy Policy",href:"/privacy"},{label:"Terms of Service",href:"/terms"}].map(item => <Link key={item.href} href={item.href} className={`wp-footer-link inline-flex min-h-9 items-center rounded text-xs text-slate-600 hover:text-[#1748a6] ${lightFocus}`}>{item.label}</Link>)}
+          {[{label:"Privacy Policy",href:"/privacy"},{label:"Terms of Service",href:"/terms"}].map(item => <Link key={item.href} href={item.href} className={`wp-footer-link inline-flex min-h-9 items-center rounded text-xs text-wp-muted hover:text-wp-accent ${lightFocus}`}>{item.label}</Link>)}
         </div>
       </div>
     </div>
     <style>{`
-      .wp-footer-ambient{inset:0;background:radial-gradient(ellipse at 88% 24%,rgba(67,133,219,.30),transparent 43%),radial-gradient(ellipse at 32% 0%,rgba(195,222,255,.46),transparent 47%);transform-origin:75% 35%;animation:wpFooterAmbient 14s ease-in-out infinite alternate paused}
+      .wp-footer-ambient{inset:0;background:radial-gradient(ellipse at 88% 24%,rgba(57,135,255,.18),transparent 43%),radial-gradient(ellipse at 32% 0%,rgba(57,135,255,.13),transparent 47%);transform-origin:75% 35%;animation:wpFooterAmbient 14s ease-in-out infinite alternate paused}
       .wp-footer-light{background:linear-gradient(90deg,transparent 37%,rgba(48,110,213,.65) 48%,rgba(255,255,255,.9) 50%,rgba(48,110,213,.65) 52%,transparent 63%);animation:wpFooterLight 9s ease-in-out infinite paused;transform:translateX(-65%)}
       .wp-footer-heartbeat-signal{stroke-dasharray:28 100;stroke-dashoffset:28;opacity:0;filter:drop-shadow(0 0 2px #60a5fa);animation:wpFooterHeartbeat 3s linear infinite paused}
       .wp-editorial-visible .wp-footer-ambient,.wp-editorial-visible .wp-footer-light,.wp-editorial-visible .wp-footer-heartbeat-signal{animation-play-state:running}

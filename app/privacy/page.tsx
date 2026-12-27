@@ -24,7 +24,7 @@ export default function PrivacyPage() {
   return (
     <>
       <LegalDocument kind="privacy" lastUpdated={lastUpdated} sections={sections}>
-            <p id="document-introduction" data-legal-extra="Introduction" className="text-[#475569] text-base mb-6 pb-6 border-b border-[#dbe5f1]">
+            <p id="document-introduction" data-legal-extra="Introduction" className="text-wp-muted text-base mb-6 pb-6 border-b border-wp-line">
               Webpulse Studio (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) is committed to protecting your personal
               information. This Privacy Policy explains how we collect, use, disclose and safeguard
               your data when you visit webpulsestudio.co.uk or engage our services.
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
               <p>
                 Webpulse Studio is a trading name of Aurapulse Ltd, registered in England &amp; Wales (company number 16647513). Our registered office is 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ. For all data
                 enquiries, contact us at{" "}
-                <a href="mailto:hello@webpulsestudio.co.uk" className="text-[#3b82f6] hover:underline">
+                <a href="mailto:hello@webpulsestudio.co.uk" className="text-wp-accent hover:underline">
                   hello@webpulsestudio.co.uk
                 </a>.
               </p>
@@ -140,7 +140,7 @@ export default function PrivacyPage() {
               </ul>
               <p>
                 To exercise any right, email{" "}
-                <a href="mailto:hello@webpulsestudio.co.uk" className="text-[#3b82f6] hover:underline">
+                <a href="mailto:hello@webpulsestudio.co.uk" className="text-wp-accent hover:underline">
                   hello@webpulsestudio.co.uk
                 </a>. We will respond within 30 days. You also have the right to lodge a complaint
                 with the{" "}
@@ -171,11 +171,11 @@ export default function PrivacyPage() {
                 For any questions about this Privacy Policy or how we handle your data, please
                 contact our data controller at:
               </p>
-              <div className="bg-[#f8fafc] border border-[#e2e8f0] rounded-xl p-5 mt-4 not-prose">
-                <p className="text-[#0f172a] font-semibold mb-1">Webpulse Studio</p>
-                <p className="text-[#64748b] text-sm">Leeds, Yorkshire, United Kingdom</p>
+              <div className="bg-wp-surface border border-wp-line rounded-xl p-5 mt-4 not-prose">
+                <p className="text-wp-ink font-semibold mb-1">Webpulse Studio</p>
+                <p className="text-wp-muted text-sm">Leeds, Yorkshire, United Kingdom</p>
                 <a href="mailto:hello@webpulsestudio.co.uk"
-                  className="text-[#3b82f6] text-sm hover:underline mt-1 block">
+                  className="text-wp-accent text-sm hover:underline mt-1 block">
                   hello@webpulsestudio.co.uk
                 </a>
               </div>

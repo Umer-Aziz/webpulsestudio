@@ -1,9 +1,9 @@
 .section {
-  --blue: #0647ed;
+  --blue:var(--wp-accent);
   --split: 100%;
-  background: radial-gradient(ellipse at 72% 55%, #d6e9ff, transparent 60%),
-    linear-gradient(118deg,#fafbff,#eaf3ff 56%,#f6faff);
-  color: #101c42;
+  background:radial-gradient(ellipse at 72% 55%, #172a44, transparent 60%),
+    linear-gradient(118deg,#111d32,#111d32 56%,#111d32);
+  color:#69aaff;
   padding: clamp(52px,6vw,92px) 0;
   overflow: clip;
 }
@@ -20,51 +20,51 @@
 .heading { grid-area: heading; align-self: end; }
 .heading > span {
   text-transform: uppercase; font-size: clamp(12px,1.3vw,17px);
-  font-weight: 800; color: var(--blue); letter-spacing: .06em;
+  font-weight: 800; color:var(--blue); letter-spacing: .06em;
 }
 .heading h2 {
   font-size: clamp(40px,5.95vw,79px); letter-spacing: -.065em;
   line-height: 1; font-weight: 790; margin: .38em 0 .78em;
 }
-.heading em { display: block; color: var(--blue); font-style: normal; }
+.heading em { display: block; color:var(--blue); font-style: normal; }
 .details { grid-area: details; }
 .stack { display: grid; }
 .stack > div { grid-area: 1/1; transition: opacity .35s; }
 .stack [aria-hidden="true"] { visibility: hidden; opacity: 0; }
 .stack h3 { font-size: clamp(25px,2.8vw,38px); font-weight: 720; line-height: 1.22; letter-spacing: -.04em; }
-.stack h3 span { font-size: .82em; color: var(--blue); margin-right: .36em; font-variant-numeric: tabular-nums; }
+.stack h3 span { font-size: .82em; color:var(--blue); margin-right: .36em; font-variant-numeric: tabular-nums; }
 .stack p { font-size: clamp(16px,1.58vw,21px); margin-top: .6em; max-width: 18em; line-height: 1.38; letter-spacing: -.025em; }
 .section button { cursor: pointer; touch-action: manipulation; }
-.section button:focus-visible { outline: 3px solid #154ad1; outline-offset: 3px; }
+.section button:focus-visible { outline:3px solid #69aaff; outline-offset: 3px; }
 .cta {
-  display: inline-flex; align-items: center; gap: .45em; background: var(--blue); color: white;
+  display: inline-flex; align-items: center; gap: .45em; background:var(--wp-action); color:white;
   padding: .8em 1.55em; margin-top: 1.5em; font-size: clamp(15px,1.4vw,18px);
   font-weight: 600; border-radius: 99px; transition: background .25s;
 }
-.cta:hover { background: #003ac4; }
+.cta:hover { background:#003ac4; }
 .scene {
   grid-area: scene; width: 100%; align-self: center; aspect-ratio: 1.12;
   container-type: inline-size; display: grid; place-items: center;
 }
 .glass {
-  width: 91%; border: 1px solid #95bdf0; border-radius: 3.2cqw; padding: .6%;
-  background: linear-gradient(125deg,#dbeaffd9,#ffffffb0,#a6cbffc4);
+  width: 91%; border:1px solid #344b68; border-radius: 3.2cqw; padding: .6%;
+  background:linear-gradient(125deg,#172a44d9,#111d32b0,#172a44c4);
   box-shadow: inset 0 0 0 2px #ffffffbc, .8cqw .3cqw .3cqw #7eb6ee80,
     1cqw 5cqw 5cqw -3cqw #427bc361;
   transform: perspective(220cqw) rotateZ(-3deg) rotateY(-22deg) rotateX(6deg);
   animation: float 6s ease-in-out infinite;
 }
 .chrome { display: flex; gap: 1.3%; padding: 1.8% 3%; align-items: center; }
-.chrome i { width: 1.9%; aspect-ratio: 1; background: #88abe1; border-radius: 50%; box-shadow: inset 0 1px 2px #4e78be; }
-.chrome span { width: 79%; height: 3.2cqw; margin-left: auto; border-radius: 20px; background: #ffffff99; border: 1px solid #ffffffab; }
+.chrome i { width: 1.9%; aspect-ratio: 1; background:#172a44; border-radius: 50%; box-shadow: inset 0 1px 2px #4e78be; }
+.chrome span { width: 79%; height: 3.2cqw; margin-left: auto; border-radius: 20px; background:#111d3299; border:1px solid #344b68ab; }
 .brand {
-  background: #f7faffde; font-size: 4.2cqw; letter-spacing: -.055em;
+  background:#111d32de; font-size: 4.2cqw; letter-spacing: -.055em;
   padding: 1.35% 4%; display: flex; align-items: center; justify-content: space-between;
 }
-.brand i { width: 5%; height: 1.35cqw; border-block: .3cqw solid currentColor; }
+.brand i { width: 5%; height: 1.35cqw; border-block:.3cqw solid currentColor; }
 .canvas {
   position: relative; aspect-ratio: 3/2; border-radius: 0 0 2.5cqw 2.5cqw; overflow: hidden;
-  background: linear-gradient(110deg,white,#eaf3ff); color: #1256d4;
+  background:linear-gradient(110deg,#111d32,#111d32); color:#69aaff;
 }
 .plan, .photo { position: absolute; inset: 0; width: 100%; height: 100%; }
 .plan path { stroke-dasharray: 1; }
@@ -77,7 +77,7 @@
 }
 .beam {
   position: absolute; top: 0; bottom: 0; left: var(--split); width: .5%;
-  background: white; box-shadow: 0 0 5px cyan, 0 0 16px 4px #2caaff;
+  background:#111d32; box-shadow: 0 0 5px cyan, 0 0 16px 4px #2caaff;
   transition: left 1.6s cubic-bezier(.55,0,.18,1), opacity .45s 1.15s;
 }
 .section:is([data-stage="0"],[data-stage="3"]) .beam { opacity: 0; }
@@ -86,7 +86,7 @@
 @keyframes float { 50% { translate: 0 -1.2cqw; } }
 .controls {
   grid-area: controls; display: flex; align-items: center; gap: 1.5%;
-  color: var(--blue); margin-top: clamp(22px,3vw,48px);
+  color:var(--blue); margin-top: clamp(22px,3vw,48px);
 }
 .track { position: relative; flex: 1; height: clamp(88px,9vw,120px); }
 .track svg { width: 100%; height: 80%; position: absolute; top: 0; left: 0; }
@@ -94,7 +94,7 @@
 @keyframes pulse { to { stroke-dashoffset: -100; } }
 .step {
   position: absolute; top: 49.6%; width: 22%; height: 64px;
-  translate: -50% -18px; padding-top: 32px; color: #111d3d;
+  translate: -50% -18px; padding-top: 32px; color:#69aaff;
   font-size: clamp(14px,1.55vw,20px); font-weight: 500; border-radius: 8px;
 }
 .step:nth-of-type(1) { left: 11%; }
@@ -103,14 +103,14 @@
 .step:nth-of-type(4) { left: 89%; }
 .step::before {
   content: ""; position: absolute; top: 18px; left: 50%; translate: -50% -50%;
-  width: clamp(9px,1.2vw,15px); aspect-ratio: 1; border-radius: 50%; background: var(--blue);
+  width: clamp(9px,1.2vw,15px); aspect-ratio: 1; border-radius: 50%; background:var(--wp-action);
 }
 .step[aria-pressed="true"] { font-weight: 750; }
 .step[aria-pressed="true"]::before {
-  background: white; outline: 3px solid var(--blue);
+  background:#111d32; outline:3px solid var(--blue);
   box-shadow: 0 0 10px 6px #166affba,0 0 21px 8px #378cff70;
 }
-.step:hover { color: var(--blue); }
+.step:hover { color:var(--blue); }
 .toggle { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
 .toggle svg { width: 82%; }
 .section[data-running="false"] :is(.signal,.glass) { animation-play-state: paused !important; }

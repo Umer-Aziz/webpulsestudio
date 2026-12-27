@@ -32,7 +32,7 @@ function Related({ feature }: { feature: Feature }) {
   return (
     <section
       className={`${s.related} ${f.related}`} 
-      data-nav-theme="light"
+      data-nav-theme="dark"
       aria-labelledby="related-title"
     >
       <div className={s.wrap}>
@@ -96,9 +96,9 @@ export default function ExploreDestination({
   const care = slug === "website-maintenance";
   return (
     <>
-      <main className={`${s.page} ${f.page}`} data-static-headings="true" data-nav-theme="light">
+      <main className={`${s.page} ${f.page}`} data-static-headings="true" data-nav-theme="dark">
         <section
-          data-nav-theme="light"
+          data-nav-theme="dark"
           className={f.hero} data-care={care || undefined} data-local={slug === "local-seo" || undefined}
         >
           <div className={f.heroGrid}>
@@ -140,7 +140,7 @@ export default function ExploreDestination({
           </div>
         </section>
 
-        <section className={f.galleryPanel} data-nav-theme="light" aria-labelledby="concepts-heading">
+        <section className={f.galleryPanel} data-nav-theme="dark" aria-labelledby="concepts-heading">
           <div className={f.galleryIntro}>
             <div className={s.kicker}>Design concepts</div>
             <h2 id="concepts-heading">See the possibilities<span>.</span></h2>
@@ -153,7 +153,7 @@ export default function ExploreDestination({
         <section
           id={city ? "approach" : "checklist"}
           className={`${s.article} ${f.article}`} 
-          data-nav-theme="light"
+          data-nav-theme="dark"
         >
           <div className={`${s.split} ${f.articleGrid}`} >
             <div className={s.lead}>

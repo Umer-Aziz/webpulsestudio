@@ -120,7 +120,7 @@ export default function CompanionRobot() {
               onError: () => setLoadError(true),
             })}</div>
           : (
-            <div className="flex h-full items-center justify-center rounded-3xl border border-violet-400/15 bg-white/[0.025] p-5 text-center text-sm text-violet-200">
+            <div className="flex h-full items-center justify-center rounded-3xl border border-violet-400/15 bg-wp-surface/[0.025] p-5 text-center text-sm text-violet-200">
               {loadError
                 ? "3D robot preview unavailable on this device."
                 : "Loading interactive 3D companion…"}

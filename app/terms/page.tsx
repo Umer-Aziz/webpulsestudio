@@ -27,7 +27,7 @@ export default function TermsPage() {
   return (
     <>
       <LegalDocument kind="terms" lastUpdated={lastUpdated} sections={sections}>
-            <p id="document-introduction" data-legal-extra="Introduction" className="text-[#475569] text-sm mb-6 pb-6 border-b border-[#dbe5f1]">
+            <p id="document-introduction" data-legal-extra="Introduction" className="text-wp-muted text-sm mb-6 pb-6 border-b border-wp-line">
               Please read these Terms of Service (&ldquo;Terms&rdquo;) carefully before engaging Webpulse
               Studio for any services. By commissioning a project or using our website you agree to
               be bound by these Terms.
@@ -181,12 +181,12 @@ export default function TermsPage() {
               <p>
                 For any queries regarding these Terms, please contact:
               </p>
-              <div className="bg-[#f8fafc] border border-[#e2e8f0] rounded-xl p-5 mt-4">
-                <p className="text-[#0f172a] font-semibold text-sm mb-1">Webpulse Studio</p>
-                <p className="text-[#64748b] text-sm">Leeds, Yorkshire, United Kingdom</p>
+              <div className="bg-wp-surface border border-wp-line rounded-xl p-5 mt-4">
+                <p className="text-wp-ink font-semibold text-sm mb-1">Webpulse Studio</p>
+                <p className="text-wp-muted text-sm">Leeds, Yorkshire, United Kingdom</p>
                 <a
                   href="mailto:hello@webpulsestudio.co.uk"
-                  className="text-[#3b82f6] text-sm hover:underline mt-1 block"
+                  className="text-wp-accent text-sm hover:underline mt-1 block"
                 >
                   hello@webpulsestudio.co.uk
                 </a>

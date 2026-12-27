@@ -38,29 +38,29 @@ export default async function Landing({ params }: Props) {
   return (
     <>
       {schema}
-      <main className="min-h-screen bg-[#f5f9ff] px-6 py-16">
+      <main className="min-h-screen bg-wp-surface px-6 py-16">
         <div className="mx-auto max-w-4xl">
-          <Link href="/" className="font-bold text-blue-700">
+          <Link href="/" className="font-bold text-wp-accent">
             ← WebPulse Studio
           </Link>
-          <p className="mt-12 text-sm font-bold uppercase tracking-widest text-blue-700">
+          <p className="mt-12 text-sm font-bold uppercase tracking-widest text-wp-accent">
             WebPulse Studio · UK-based · Worldwide
           </p>
-          <h1 className="mt-4 text-4xl font-black text-slate-950 sm:text-6xl">
+          <h1 className="mt-4 text-4xl font-black text-wp-ink sm:text-6xl">
             {p.title}
           </h1>
-          <p className="mt-6 text-xl text-slate-600">{p.intro}</p>
-          <section className="mt-10 rounded-3xl border border-blue-100 bg-white p-8">
+          <p className="mt-6 text-xl text-wp-muted">{p.intro}</p>
+          <section className="mt-10 rounded-3xl border border-wp-line bg-wp-surface p-8">
             <h2 className="text-2xl font-bold">What we would prioritise</h2>
-            <p className="mt-4 text-slate-600">{p.focus}</p>
+            <p className="mt-4 text-wp-muted">{p.focus}</p>
             {aiServiceContent[slug]?.map(({ heading, body }) => (
               <div key={heading} className="mt-8">
                 <h2 className="text-2xl font-bold">{heading}</h2>
-                <p className="mt-4 leading-relaxed text-slate-600">{body}</p>
+                <p className="mt-4 leading-relaxed text-wp-muted">{body}</p>
               </div>
             ))}
             <h2 className="mt-8 text-2xl font-bold">Plan your project</h2>
-            <p className="mt-4 text-slate-600">
+            <p className="mt-4 text-wp-muted">
               We agree the scope, content and enquiry journey before
               development. AI projects are quoted individually based on scope,
               integrations, hosting and usage.
@@ -76,15 +76,15 @@ export default async function Landing({ params }: Props) {
             aria-label="Related services"
             className="mt-10 flex flex-wrap gap-3"
           >
-            <Link href="/ai-automation" className="rounded-full border border-blue-100 bg-white px-4 py-2 text-blue-700">AI &amp; automation overview</Link>
-            <Link href="/pricing" className="rounded-full border border-blue-100 bg-white px-4 py-2 text-blue-700">Pricing and project scope</Link>
+            <Link href="/ai-automation" className="rounded-full border border-wp-line bg-wp-surface px-4 py-2 text-wp-accent">AI &amp; automation overview</Link>
+            <Link href="/pricing" className="rounded-full border border-wp-line bg-wp-surface px-4 py-2 text-wp-accent">Pricing and project scope</Link>
             {seoPages
               .filter((x) => x.slug !== slug && !!aiServiceContent[x.slug])
               .map((x) => (
                 <Link
                   key={x.slug}
                   href={`/${x.slug}`}
-                  className="rounded-full border border-blue-100 bg-white px-4 py-2 text-blue-700"
+                  className="rounded-full border border-wp-line bg-wp-surface px-4 py-2 text-wp-accent"
                 >
                   {x.title}
                 </Link>

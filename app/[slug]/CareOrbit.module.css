@@ -10,7 +10,7 @@
   position: relative;
   /* Let the crystal multiply against the hero gradient. */
   aspect-ratio: 1.24;
-  background: radial-gradient(ellipse closest-side, #ffffffd9, transparent);
+  background: radial-gradient(ellipse closest-side, #3987ff30, transparent);
 }
 .crystal {
   position: absolute;
@@ -18,7 +18,7 @@
   height: auto;
   left: 12.5%;
   top: 4%;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
   mask-image: linear-gradient(black 92%, transparent 100%);
 }
 .pulse {
@@ -91,13 +91,13 @@
 .tip {
   max-width: 54ch;
   margin: 0 auto;
-  color: #33496b;
+  color: var(--wp-muted);
   font-size: 14px;
   text-align: center;
   line-height: 1.5;
   min-height: 3em;
 }
-.tip strong { color: #073fb8; }
+.tip strong { color: var(--wp-accent); }
 @media (max-width: 900px) {
   .scene { width: 94%; max-width: 410px; margin: 0; }
   .tip { min-height: 4.5em; font-size: 13px; }

@@ -2,8 +2,33 @@
 
 @theme inline {
   --font-sans: var(--font-inter);
-  --color-background: #0a0a0a;
-  --color-foreground: #ffffff;
+  --color-background: var(--wp-page);
+  --color-foreground: var(--wp-ink);
+  --color-wp-page: var(--wp-page);
+  --color-wp-surface: var(--wp-surface);
+  --color-wp-raised: var(--wp-raised);
+  --color-wp-line: var(--wp-line);
+  --color-wp-ink: var(--wp-ink);
+  --color-wp-muted: var(--wp-muted);
+  --color-wp-accent: var(--wp-accent);
+  --color-wp-electric: var(--wp-electric);
+  --color-wp-action: var(--wp-action);
+  --color-wp-cyan: var(--wp-cyan);
+}
+
+/* Midnight Sapphire design tokens. Accent ink is lighter than solid blue CTAs for contrast. */
+:root {
+  color-scheme: dark;
+  --wp-page: #070e1d;
+  --wp-surface: #111d32;
+  --wp-raised: #172a44;
+  --wp-line: #344b68;
+  --wp-ink: #f4f8ff;
+  --wp-muted: #a7b7cd;
+  --wp-accent: #69aaff;
+  --wp-electric: #3987ff;
+  --wp-action: #1858dc;
+  --wp-cyan: #38ddf6;
 }
 
 /* ─── Base ─────────────────────────────────────────────────── */
@@ -23,14 +48,14 @@ section[id] {
 
 body {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  background: #0a0a0a;
-  color: #ffffff;
+  background: var(--wp-page);
+  color: var(--wp-ink);
   overflow-x: hidden;
 }
 
 /* ─── Scrollbar ─────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-track { background: var(--wp-page); }
 ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 9999px; }
 
 /* ─── Logo heartbeat / pulse animation ─────────────────────── */
@@ -499,4 +524,71 @@ model-viewer::part(default-progress-bar) { display: none !important; }
 }
 @media (max-width: 360px) {
   .pulse-static-hero .pulse-copy h1 { font-size: clamp(28px, 8.6vw, 32px); }
+}
+
+/* Midnight Sapphire: server-rendered surfaces; no runtime theme detection. */
+.pulse-static-hero {
+  background: radial-gradient(ellipse at 76% 42%, #1a4172 0%, #0d203b 33%, var(--wp-page) 72%);
+  color: var(--wp-ink);
+}
+.pulse-static-hero .pulse-kicker {
+  background: #172a44; color: var(--wp-accent); border: 1px solid var(--wp-line);
+}
+.pulse-static-hero .pulse-copy h1 .pulse-heading-primary,
+.pulse-static-hero .pulse-copy p strong { color: var(--wp-ink); }
+.pulse-static-hero .pulse-copy h1 .pulse-heading-accent { color: var(--wp-electric); }
+.pulse-static-hero .pulse-copy p,
+.pulse-static-hero .pulse-benefits small,
+.pulse-static-hero .pulse-note { color: var(--wp-muted); }
+.pulse-static-hero .pulse-benefits > div > span { color: var(--wp-accent); }
+.pulse-static-hero .pulse-note { border-color: var(--wp-line); }
+.pulse-static-hero .pulse-note span { color: var(--wp-ink); }
+.pulse-static-hero .pulse-actions button { background: var(--wp-action); border-color: var(--wp-electric); box-shadow: 0 8px 30px #1858dc40; }
+.pulse-static-hero .pulse-actions a { background: var(--wp-surface); color: var(--wp-accent); border-color: var(--wp-line); }
+.pulse-static-hero .pulse-panel-float { background: var(--wp-surface); border-color: #5686bd; box-shadow: 0 18px 38px #0008, 0 0 20px #3987ff30; }
+.pulse-static-hero .pulse-panel span, .pulse-static-hero .pulse-stage-label,
+.pulse-static-hero .pulse-scroll { color: var(--wp-accent); }
+.pulse-static-hero .pulse-robot {
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.pulse-static-hero .pulse-stage::before {
+  content: ""; position: absolute; inset: 5% 2%;
+  background: radial-gradient(ellipse at 50% 48%, #3987ff24, transparent 69%);
+  pointer-events: none;
+}
+.pulse-adaptive-nav[data-theme="dark"] { background: #0d192deb; border-color: var(--wp-line); box-shadow: 0 12px 35px #0005; }
+.pulse-adaptive-nav[data-theme="dark"] [data-mobile-nav] { background: var(--wp-surface); border-color: var(--wp-line); }
+.pulse-adaptive-nav[data-theme="dark"] a[aria-current="page"] { color: var(--wp-accent); }
+.wp-currency-picker, .wp-currency-dark { background: var(--wp-surface); border-color: var(--wp-line); color: var(--wp-ink); }
+.wp-currency-label select, .wp-currency-suggestion { background: var(--wp-raised); color: var(--wp-accent); border-color: var(--wp-line); }
+.wp-currency-note, .wp-currency-dark .wp-currency-note { color: var(--wp-muted); }
+.wp-currency-label select:focus-visible, .wp-currency-suggestion:focus-visible { outline-color: var(--wp-accent); }
+.pulse-booking-dialog, .pulse-booking-details { background: var(--wp-surface); color: var(--wp-ink); border-color: var(--wp-line); }
+.pulse-booking-brand { color: var(--wp-accent); }
+.pulse-booking-meta, .pulse-booking-note { color: var(--wp-muted); }
+.pulse-booking-close { background: var(--wp-raised); color: var(--wp-ink); }
+.pulse-booking-close:hover { background: var(--wp-line); }
+/* Third-party scheduler and fictional website artwork retain their own colours. */
+.pulse-booking-calendar, .calendly-popup-content { color-scheme: light; background: #fff; }
+:where(a,button,input,select,textarea,summary):focus-visible { outline: 2px solid var(--wp-accent); outline-offset: 3px; }
+::selection { background: #1858dc; color: #fff; }
+@media (max-width: 900px) {
+  /* Avoid stacking many expensive full-panel blur passes on mobile GPUs. */
+  [class*="backdrop-blur"] { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pulse-adaptive-nav[data-theme="dark"] { background: #0d192df5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-static-hero .pulse-panel-float, .wp-navbar-heartbeat-signal { animation: none !important; }
+}
+/* A quiet shared backdrop and visible bento boundaries unify all studio routes. */
+:is(#services,#ai-automation,#portfolio,#pricing,#about,#faq,#contact) {
+  background: radial-gradient(ellipse at 88% 1%, #102440 0%, transparent 42%), var(--wp-page);
+}
+.wp-legal-main { background: radial-gradient(ellipse at 88% 2%, #142c4b 0%, transparent 40%), var(--wp-page); }
+@media print {
+  .wp-legal-main { background: #fff !important; color-scheme: light; }
+}
+.pulse-static-hero .pulse-robot {
+  mask-image: radial-gradient(ellipse 79% 83% at 50% 48%, #000 61%, transparent 100%);
 }

@@ -1,38 +1,38 @@
 .wrap {
-  --blue: #0744ee;
+  --blue:var(--wp-accent);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #fff;
-  color: #080f2c;
+  background:#111d32;
+  color:#f4f8ff;
   border-radius: 24px;
   overflow: clip;
   margin-top: 16px;
   scroll-margin-top: 110px;
 }
 .form { padding: clamp(22px,3vw,46px); }
-.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .095em; color: var(--blue); text-transform: uppercase; }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .095em; color:var(--blue); text-transform: uppercase; }
 .form h2 { font-size: clamp(32px,3.55vw,56px); letter-spacing: -.06em; font-weight: 810; line-height: 1.08; margin: .38em 0 .55em; }
 .plan, .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .plan { justify-content: space-between; font-size: 14px; font-weight: 600; }
-.plan select { border: 1px solid #b8c7e1; border-radius: 10px; color: #123dae; padding: 8px 14px; cursor: pointer; min-height: 42px; }
+.plan select { border:1px solid #344b68; border-radius: 10px; color:#69aaff; padding: 8px 14px; cursor: pointer; min-height: 42px; }
 .option { display: flex; gap: 14px; cursor: pointer; font-size: clamp(14px,1.1vw,17px); line-height: 1.45; padding: 19px 0; }
 .option input { width: 23px; height: 23px; flex: none; margin-top: 2px; accent-color: var(--blue); cursor: pointer; }
 .option strong { display: block; font-size: clamp(18px,1.55vw,24px); letter-spacing: -.035em; margin-bottom: 3px; line-height: 1.24; }
-.option small { display: block; color: #505d75; font-size: 13px; margin-top: 5px; }
-.care { border-block: 1px solid #d4d9e2; scroll-margin-top: 110px; }
+.option small { display: block; color:#a7b7cd; font-size: 13px; margin-top: 5px; }
+.care { border-block:1px solid #344b68; scroll-margin-top: 110px; }
 .care details { margin: -10px 0 14px 37px; font-size: 14px; }
 .care summary { cursor: pointer; width: fit-content; list-style: none; text-decoration: underline; text-underline-offset: 4px; padding: 5px 0; }
 .care summary::after { content: " ↗"; }
 .care details[open] summary::after { content: " ↑"; }
 .care ul { list-style: disc; padding: 8px 0 0 16px; line-height: 1.7; }
-.care li::marker { color: var(--blue); }
+.care li::marker { color:var(--blue); }
 .actions { margin-top: 22px; }
-.actions a { background: var(--blue); border-radius: 99px; padding: 13px 23px; color: white; font-weight: 700; }
-.actions a:hover { background: #0334ba; }
-.form button { cursor: pointer; color: #1240b7; min-height: 44px; font-size: 14px; font-weight: 600; }
+.actions a { background:var(--wp-action); border-radius: 99px; padding: 13px 23px; color:white; font-weight: 700; }
+.actions a:hover { background:#0334ba; }
+.form button { cursor: pointer; color:#69aaff; min-height: 44px; font-size: 14px; font-weight: 600; }
 .form button:hover { text-decoration: underline; }
-.form :focus-visible { outline: 3px solid #407afa; outline-offset: 3px; }
-.desk { display: grid; place-items: center; padding: 36px 8%; background: radial-gradient(ellipse at 38% 30%,#eff8ff,#d8ebff); }
+.form :focus-visible { outline:3px solid #407afa; outline-offset: 3px; }
+.desk { display: grid; place-items: center; padding: 36px 8%; background:radial-gradient(ellipse at 38% 30%,#111d32,#172a44); }
 .shadow {
   width: min(100%,490px); min-width: 0;
   transform: perspective(950px) rotateY(var(--tilt,0deg)) rotateZ(3deg);
@@ -75,3 +75,6 @@
   .print { font-size: clamp(13px,3.5vw,17px); }
   .actions { gap: 4px 14px; }
 }
+
+.paper { color: #101828; --blue: #0647ed; }
+.plan select { background: var(--wp-raised); }

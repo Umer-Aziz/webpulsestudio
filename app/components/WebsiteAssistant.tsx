@@ -29,7 +29,7 @@ function footerApproaching(footer: Pick<DOMRect, "top" | "bottom"> | undefined, 
 export default function WebsiteAssistant(){
 const {format,currency}=useCurrency();
 const [open,setOpen]=useState(false),[input,setInput]=useState("");
-const [visible,setVisible]=useState(false),[dark,setDark]=useState(false),[room,setRoom]=useState(320);
+const [visible,setVisible]=useState(false),[room,setRoom]=useState(320);
 const [messages,setMessages]=useState<Message[]>([greeting]);
 const launcher=useRef<HTMLButtonElement>(null),close=useRef<HTMLButtonElement>(null),scroll=useRef<HTMLDivElement>(null);
 // A dynamic wave can mount just after hydration. Avoid creating an
@@ -56,15 +56,7 @@ useEffect(()=>{
  const side=window.innerWidth>=640;
  const bottom=side?(launcher.current?.getBoundingClientRect().bottom||height-76):(launcher.current?.getBoundingClientRect().top||height-180);
  setRoom(Math.max(0,Math.floor(Math.min(bottom,height-(side?76:180))-Math.max(12,header?.getBoundingClientRect().bottom??0)-20)));
- const y=Math.max(0,Math.min(window.innerHeight-1,launcher.current?.getBoundingClientRect().top??window.innerHeight-120));
- const x=window.innerWidth-30;
- const hero=document.getElementById("home")?.getBoundingClientRect();
- if(hero&&hero.top<=y&&hero.bottom>y){setDark(false);return}
- const matches=Array.from(document.querySelectorAll<HTMLElement>("main section, main > div, footer, [data-nav-theme]")).filter(el=>{const r=el.getBoundingClientRect();return r.top<=y&&r.bottom>y&&r.left<=x&&r.right>x});
- const section=matches.reduce<HTMLElement|undefined>((best,el)=>!best||best.contains(el)?el:best,undefined);
- let node:HTMLElement|null=section??null;
- while(node){if(node.id==="home"||node.classList.contains("pulse-hero")){setDark(false);return}if(node.dataset.navTheme){setDark(node.dataset.navTheme==="dark");return}const color=getComputedStyle(node).backgroundColor.match(/[\d.]+/g)?.map(Number);if(color&&color.length>=3&&(color[3]??1)>.1){setDark(color[0]*.2126+color[1]*.7152+color[2]*.0722<128);return}node=node.parentElement}
- setDark(header?.dataset.theme==="dark");
+
  };
  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(update)};
  const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});
@@ -76,14 +68,14 @@ useEffect(()=>{if(open){close.current?.focus()}},[open]);
 useEffect(()=>{if(open&&scroll.current)scroll.current.scrollTop=messages.length===1?0:scroll.current.scrollHeight},[messages,open]);
 function dismiss(){setOpen(false);launcher.current?.focus()}
 function ask(value:string){const q=value.trim().slice(0,300);if(!q)return;const exact=topics.find(t=>t.question===q);const found=exact||topics.find(t=>t.match.test(q));const answer=found?.answer||{text:"I’m a website guide and don’t have an answer to that yet. Our team can help with your specific question.",href:"/contact",label:"Ask our team"};setMessages(m=>[...m.slice(-38),{role:"user",text:q},{role:"assistant",...answer}]);setInput("")}
-return <aside data-assistant-theme={dark?"dark":"light"} hidden={!visible} aria-label="WebPulse website assistant" className="fixed right-3 sm:right-5 z-40 flex flex-col sm:flex-row items-end gap-3" style={{bottom:"calc(76px + env(safe-area-inset-bottom, 0px))",display:visible?"flex":"none"}} onKeyDown={e=>{if(e.key==="Escape"&&open)dismiss()}}>
-{open&&room>=150&&<section id="webpulse-assistant-chat" role="dialog" aria-label="WebPulse assistant chat" className="flex w-[min(340px,calc(100vw-24px))] sm:w-[min(340px,calc(100vw-140px))] flex-col overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#0d1728] text-white shadow-2xl" style={{height:Math.min(440,room)}}>
+return <aside data-assistant-theme="dark" hidden={!visible} aria-label="WebPulse website assistant" className="fixed right-3 sm:right-5 z-40 flex flex-col sm:flex-row items-end gap-3" style={{bottom:"calc(76px + env(safe-area-inset-bottom, 0px))",display:visible?"flex":"none"}} onKeyDown={e=>{if(e.key==="Escape"&&open)dismiss()}}>
+{open&&room>=150&&<section id="webpulse-assistant-chat" role="dialog" aria-label="WebPulse assistant chat" className="flex w-[min(340px,calc(100vw-24px))] sm:w-[min(340px,calc(100vw-140px))] flex-col overflow-hidden rounded-2xl border border-cyan-400/30 bg-wp-page text-white shadow-2xl" style={{height:Math.min(440,room)}}>
 <header className="assistant-header flex shrink-0 items-center justify-between border-b border-white/10 bg-[#14233a] px-4 py-3"><div><p className="text-sm font-bold">WebPulse Assistant</p><p className="text-xs text-cyan-300">Website guide</p></div><button ref={close} type="button" onClick={dismiss} aria-label="Close assistant" className="h-9 w-9 rounded-lg text-xl hover:bg-white/10">×</button></header>
 <div ref={scroll} role="log" aria-live="polite" className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3">
 {messages.map((m,i)=><div key={i} className={(m.role==="assistant"?"assistant-reply ":"")+"max-w-[92%] rounded-xl px-3 py-2 text-sm leading-relaxed "+(m.role==="user"?"ml-auto bg-blue-700 text-white":"mr-auto bg-[#1a2a40] text-slate-100")}><p>{m.role==="assistant"?format(m.text):m.text}</p>{m.role==="assistant"&&currency!=="GBP"&&m.text.includes("£")&&<p className="mt-1 text-xs text-slate-300">Converted estimates · final billing in GBP.</p>}{m.href&&<Link onClick={dismiss} href={m.href} className="mt-2 block text-xs font-semibold text-cyan-300 underline">{m.label} →</Link>}</div>)}
-{messages.length===1&&<div className="flex flex-wrap gap-1.5">{topics.map(t=><button type="button" key={t.question} onClick={()=>ask(t.question)} className="assistant-question rounded-lg border border-blue-300/25 px-2 py-1.5 text-xs text-blue-100 hover:bg-blue-500/20">{t.question}</button>)}</div>}
+{messages.length===1&&<div className="flex flex-wrap gap-1.5">{topics.map(t=><button type="button" key={t.question} onClick={()=>ask(t.question)} className="assistant-question rounded-lg border border-wp-line/25 px-2 py-1.5 text-xs text-blue-100 hover:bg-blue-500/20">{t.question}</button>)}</div>}
 </div><div className="flex shrink-0 gap-2 border-t border-white/10 px-3 py-2"><button type="button" onClick={()=>{setMessages([greeting]);setInput("")}} className="text-xs text-slate-300 underline">Suggested questions</button><button type="button" onClick={()=>{dismiss();openCalendly()}} className="ml-auto text-xs font-semibold text-cyan-300">Book a call ↗</button></div>
-<form className="flex shrink-0 gap-2 px-3 pb-3" onSubmit={e=>{e.preventDefault();ask(input)}}><input aria-label="Ask a question" value={input} onChange={e=>setInput(e.target.value)} maxLength={300} placeholder="Ask about WebPulse…" className="min-w-0 flex-1 rounded-lg border border-slate-600 bg-[#091426] px-3 py-2 text-base text-white placeholder:text-slate-400"/><button type="submit" disabled={!input.trim()} aria-label="Send question" className="w-10 rounded-lg bg-blue-600 text-xl disabled:opacity-40">→</button></form></section>}
+<form className="flex shrink-0 gap-2 px-3 pb-3" onSubmit={e=>{e.preventDefault();ask(input)}}><input aria-label="Ask a question" value={input} onChange={e=>setInput(e.target.value)} maxLength={300} placeholder="Ask about WebPulse…" className="min-w-0 flex-1 rounded-lg border border-slate-600 bg-wp-page px-3 py-2 text-base text-white placeholder:text-slate-400"/><button type="submit" disabled={!input.trim()} aria-label="Send question" className="w-10 rounded-lg bg-blue-600 text-xl disabled:opacity-40">→</button></form></section>}
 <button ref={launcher} type="button" aria-label={open?"Close WebPulse assistant":"Open WebPulse assistant"} aria-expanded={open} aria-controls={open?"webpulse-assistant-chat":undefined} onClick={()=>open?dismiss():setOpen(true)} className="relative shrink-0 flex h-[88px] w-[80px] flex-col items-center justify-end rounded-2xl bg-transparent pb-1 focus-visible:ring-2 focus-visible:ring-cyan-300 sm:h-[98px] sm:w-[88px]">
 <motion.div ref={gazeRef} animate={reduced?{}:{y:[0,-5,0]}} transition={{duration:3,repeat:reduced?0:Infinity}} className="absolute inset-x-0 top-0 h-[calc(100%-17px)] pointer-events-none">
 {ready&&visible&&createElement("model-viewer",{src:modelAsset("/ai/ai-premium-companion.glb"),alt:"WebPulse robot","camera-orbit":gaze.orbit,"interaction-prompt":"none","shadow-intensity":"0",loading:"eager",reveal:"auto",className:"webpulse-assistant-model",style:{width:"var(--scene-size,100%)",height:"var(--scene-size,100%)",transform:"scale(var(--scene-scale,1))",transformOrigin:"top left",pointerEvents:"none",background:"transparent"}})}

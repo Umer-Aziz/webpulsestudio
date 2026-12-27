@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 export const metadata: Metadata = { title: "Newsletter confirmation", alternates: { canonical: "https://www.webpulsestudio.co.uk/newsletter/confirmed" }, robots: { index: false, follow: false } };
 export default function NewsletterConfirmed(){
- return <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0b1220] px-5 py-24 text-white">
+ return <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-wp-page px-5 py-24 text-white">
  <div aria-hidden="true" className="absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-blue-500/20 blur-[100px]"/>
  <section className="relative w-full max-w-lg rounded-[2rem] border border-cyan-300/25 bg-[#111e30] p-8 text-center shadow-[0_0_50px_rgba(0,160,255,.12)] sm:p-12">
  <p className="text-sm font-bold tracking-widest text-blue-300">WEBPULSE STUDIO</p>

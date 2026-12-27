@@ -16,7 +16,7 @@ export default function InsightArticle({ guide }: { guide: InsightGuide }) {
   const readiness = guide.slug === "ai-automation-readiness-checklist";
   const next = insightGuides.find(item => item.slug !== guide.slug);
   return (
-    <main className={s.page} data-static-headings="true" data-nav-theme="light">
+    <main className={s.page} data-static-headings="true" data-nav-theme="dark">
       <article className={s.wrap}>
         <header className={s.hero}>
           <div className={s.heroCopy}>

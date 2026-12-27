@@ -53,7 +53,7 @@ export default function ExploreWebPulse({
   return (
     <section
       id="explore"
-      data-nav-theme="light"
+      data-nav-theme="dark"
       data-static-headings="true"
       data-tour="Explore WebPulse|Explore our services and practical guides."
       aria-labelledby="explore-title"

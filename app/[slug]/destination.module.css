@@ -1,10 +1,10 @@
 .page {
-  --ink: #020617;
-  --blue: #0647ed;
-  --muted: #334155;
-  --line: #d5dfee;
-  background: #fff;
-  color: var(--ink);
+  --ink:var(--wp-ink);
+  --blue:var(--wp-accent);
+  --muted:var(--wp-muted);
+  --line:var(--wp-line);
+  background:#111d32;
+  color:var(--ink);
 }
 .wrap {
   width: min(100%, 1280px);
@@ -12,7 +12,7 @@
   margin-inline: auto;
 }
 .page :is(button, a, summary, input):focus-visible {
-  outline: 3px solid #3895ff;
+  outline:3px solid #3895ff;
   outline-offset: 4px;
 }
 .page button,
@@ -30,9 +30,9 @@
   isolation: isolate;
   padding: 106px 0 48px;
   --accent: var(--blue);
-  --body: var(--muted);
-  --rule: #b9c9e3;
-  background: radial-gradient(ellipse at 78% 38%, #c9dcff 0%, #eef4ff 44%, #fff 80%);
+  --body:var(--wp-muted);
+  --rule:var(--wp-line);
+  background:radial-gradient(ellipse at 78% 38%, #172a44 0%, #111d32 44%, #111d32 80%);
 }
 .heroGrid {
   display: grid;
@@ -64,14 +64,14 @@
   text-transform: uppercase;
   font-weight: 740;
   letter-spacing: 0.12em;
-  color: var(--accent, var(--blue));
+  color:var(--accent, var(--blue));
 }
 .eyebrow span {
-  color: var(--body);
+  color:var(--body);
   opacity: 0.55;
 }
 .eyebrow a {
-  color: var(--body);
+  color:var(--body);
 }
 .eyebrow a:hover {
   text-decoration: underline;
@@ -86,11 +86,11 @@
 }
 .copy h1 span {
   display: block;
-  color: var(--accent);
+  color:var(--accent);
 }
 .copy p,
 .lead p {
-  color: var(--body, var(--muted));
+  color:var(--body, var(--muted));
   font-size: clamp(17px, 1.43vw, 20px);
   line-height: 1.6;
   max-width: 47ch;
@@ -125,15 +125,15 @@
 .primary {
   min-height: 54px;
   border-radius: 40px;
-  background: var(--blue);
-  color: white;
+  background:var(--wp-action);
+  color:white;
   padding: 14px 24px;
   box-shadow: 0 10px 25px #0647ed35;
 }
 .primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 28px #0645da33;
-  background: #1d4ed8;
+  background:#1d4ed8;
 }
 .textLink:hover {
   text-decoration: underline;
@@ -141,7 +141,7 @@
 }
 .textLink svg {
   display: inline-block;
-  color: var(--accent, var(--blue));
+  color:var(--accent, var(--blue));
   transition: transform 0.23s;
 }
 .textLink:hover svg {
@@ -149,7 +149,7 @@
 }
 .gallery {
   min-width: 0;
-  border-top: 1px solid var(--rule);
+  border-top:1px solid var(--rule);
 }
 .spread {
   display: grid;
@@ -168,7 +168,7 @@
 .photo {
   grid-area: 1 / 2;
   min-width: 0;
-  border: 4px solid white;
+  border:4px solid #344b68;
   border-radius: 16px;
   box-shadow: 0 14px 36px -16px #17233755;
   transform: translateX(var(--x, 0%)) scale(var(--size, 1)) rotate(var(--angle, 0deg));
@@ -233,7 +233,7 @@
 }
 .sector {
   display: block;
-  color: var(--body);
+  color:var(--body);
   font-size: 12px;
 }
 .controls {
@@ -244,7 +244,7 @@
 .controls button {
   display: grid;
   place-items: center;
-  border: 1px solid var(--rule);
+  border:1px solid var(--rule);
   border-radius: 50%;
   width: 41px;
   height: 41px;
@@ -254,9 +254,9 @@
     border-color 0.2s;
 }
 .controls button:hover {
-  color: white;
-  background: var(--blue);
-  border-color: var(--blue);
+  color:white;
+  background:var(--wp-action);
+  border-color:var(--blue);
 }
 .counter {
   margin-right: 8px;
@@ -270,19 +270,19 @@
   margin: 0 4px;
 }
 .viewer {
-  --body: #d6e1f7;
-  --rule: #63718c;
-  background: transparent;
-  color: white;
+  --body:var(--wp-muted);
+  --rule:var(--wp-line);
+  background:transparent;
+  color:white;
   padding: 0;
-  border: 0;
+  border:0;
   margin: auto;
   max-height: 94dvh;
   max-width: min(94vw, 1400px);
   overflow: auto;
 }
 .viewer::backdrop {
-  background: rgba(4, 10, 25, 0.92);
+  background:rgba(4, 10, 25, 0.92);
   backdrop-filter: blur(10px);
 }
 :global(body):has(.viewer[open]) {
@@ -302,7 +302,7 @@
   padding: 4px 4px 12px;
 }
 .toolbar button {
-  border: 1px solid var(--rule);
+  border:1px solid var(--rule);
   border-radius: 999px;
   padding: 0 16px;
   height: 44px;
@@ -310,7 +310,7 @@
   font-weight: 700;
 }
 .toolbar button:hover {
-  background: var(--blue);
+  background:var(--wp-action);
 }
 .toolbar .close {
   padding: 10px;
@@ -349,7 +349,7 @@
   content: "";
   height: 2px;
   width: 32px;
-  background: var(--blue);
+  background:var(--wp-action);
 }
 .lead h2,
 .related h2,
@@ -368,14 +368,14 @@
 }
 .lead .textLink {
   margin-top: 20px;
-  color: var(--blue);
+  color:var(--blue);
 }
 .notes details,
 .task {
-  border-bottom: 1px solid var(--line);
+  border-bottom:1px solid var(--line);
 }
 .notes details:first-child {
-  border-top: 1px solid var(--line);
+  border-top:1px solid var(--line);
 }
 .notes summary {
   display: grid;
@@ -394,14 +394,14 @@
   display: none;
 }
 .notes summary span {
-  color: var(--blue);
+  color:var(--blue);
   font-size: 13px;
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
 }
 .notes summary:hover,
 .notes svg {
-  color: var(--blue);
+  color:var(--blue);
 }
 .notes details[open] svg path:last-child {
   display: none;
@@ -409,7 +409,7 @@
 .notes p,
 .tip {
   display: block;
-  color: var(--muted);
+  color:var(--muted);
   font-size: 16px;
   line-height: 1.68;
   letter-spacing: -0.009em;
@@ -434,7 +434,7 @@
   justify-content: space-between;
 }
 .progressLine button {
-  color: var(--blue);
+  color:var(--blue);
   min-height: 40px;
 }
 .progressLine button:hover {
@@ -444,13 +444,13 @@
 .track {
   height: 5px;
   margin: 10px 0 3px;
-  background: #e3ebf8;
+  background:#172a44;
   border-radius: 8px;
   overflow: hidden;
 }
 .track div {
   height: 100%;
-  background: var(--blue);
+  background:var(--wp-action);
   transition: width 0.25s;
 }
 .task {
@@ -470,7 +470,7 @@
 }
 .task:hover strong,
 .task:has(:checked) strong {
-  color: var(--blue);
+  color:var(--blue);
 }
 .task input {
   width: 21px;
@@ -485,17 +485,17 @@
   padding-top: 12px;
 }
 .fallback textarea {
-  background: #f4f8fe;
+  background:#111d32;
   width: 100%;
   display: block;
-  border: 1px solid var(--line);
+  border:1px solid var(--line);
   padding: 12px;
   margin-top: 6px;
 }
 .invite {
-  color: white;
+  color:white;
   --accent: #a7c6ff;
-  background: #0b1220;
+  background:#070e1d;
 }
 .invite .wrap,
 .relatedHead {
@@ -511,36 +511,36 @@
   font-size: clamp(31px, 3vw, 41px);
 }
 .invite p {
-  color: #c8d7ec;
+  color:#c8d7ec;
   font-size: 15px;
   margin-top: 12px;
   line-height: 1.6;
 }
 .invite .primary {
-  background: white;
-  color: #102451;
+  background:#111d32;
+  color:#69aaff;
 }
 .invite .primary:hover {
-  background: #e2edff;
+  background:#172a44;
 }
 .invite .actions {
   flex-shrink: 0;
 }
 .related {
   padding: clamp(52px, 6vw, 84px) 0 clamp(68px, 7vw, 96px);
-  background: #f5f9ff;
+  background:#111d32;
 }
 .related h2 {
   font-size: clamp(34px, 3vw, 44px);
 }
 .related h2 span {
-  color: var(--blue);
+  color:var(--blue);
 }
 .relatedHead {
   margin-bottom: 34px;
 }
 .relatedHead .textLink {
-  color: var(--blue);
+  color:var(--blue);
   flex-shrink: 0;
 }
 .relatedGrid {
@@ -552,7 +552,7 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 15px;
-  background: #e6edf6;
+  background:#172a44;
   transition: transform 0.25s ease;
 }
 .thumbnail img {
@@ -576,7 +576,7 @@
 }
 .relatedLink:hover,
 .relatedLink svg {
-  color: var(--blue);
+  color:var(--blue);
 }
 
 @media (min-width: 901px) and (max-width: 1110px) {

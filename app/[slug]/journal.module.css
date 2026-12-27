@@ -183,7 +183,7 @@
   padding-inline: 4%;
 }
 .caption { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.caption > span { font-size: 10px; font-weight: 750; color: #315b91; font-variant-numeric: tabular-nums; }
+.caption > span { font-size: 10px; font-weight: 750; color: var(--wp-muted); font-variant-numeric: tabular-nums; }
 .guideLink {
   display: block;
   max-width: 100%;
@@ -238,3 +238,6 @@
 @media (prefers-reduced-motion: reduce) {
   .journal *, .journal *::before, .journal *::after { animation: none !important; transition: none !important; }
 }
+
+.caption { color: var(--wp-ink); }
+.buttons button:not(:last-child) { background: var(--wp-surface); color: var(--wp-accent); border-color: var(--wp-line); }

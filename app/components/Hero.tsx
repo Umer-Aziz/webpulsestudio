@@ -27,7 +27,7 @@ export default function Hero(){
  <div className="pulse-note" style={{paddingTop:"clamp(22px,2vw,32px)",fontSize:"clamp(15px,1.2vw,21px)"}}><span>Designed in detail.</span> Built for ambitious businesses worldwide.</div>
  </div>
  <div className="pulse-stage">
- <Image src="/robot.webp" alt="Futuristic silver and blue WebPulse robot presenting digital experiences" fill preload sizes="(max-width: 900px) 92vw, 54vw" unoptimized className="pulse-robot"/>
+ <Image src="/robot-midnight.webp" alt="Futuristic silver and blue WebPulse robot presenting digital experiences" fill preload sizes="(max-width: 900px) 92vw, 54vw" unoptimized className="pulse-robot"/>
  {panels.map(p=><div key={p.slug} className={`pulse-panel ${p.position}`}><div className="pulse-panel-float"><Image src={`/portfolio/${p.slug}.webp`} alt={`${p.name} fictional design concept`} width={768} height={512} sizes="(max-width: 900px) 36vw, (max-width: 1600px) 22vw, 352px"/><span>CONCEPT / {p.name}</span></div></div>)}
  <div className="pulse-stage-label">WEBPULSE / DIGITAL EXPERIENCES</div>
  </div></div>
