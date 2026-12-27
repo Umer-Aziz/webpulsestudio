@@ -244,7 +244,7 @@ export default function FAQ() {
   return (
     <section id="faq" data-nav-theme="dark" data-static-headings="true" className="relative overflow-clip bg-wp-page px-3 pb-16 pt-24 text-wp-ink sm:px-6 lg:pt-28">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
-      <div className="relative isolate mx-auto max-w-[1440px] rounded-[32px] border-[5px] border-wp-line/90 bg-wp-raised p-4 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
+      <div className="relative isolate mx-auto max-w-[1440px] wp-section-frame bg-wp-raised p-4 sm:p-9 lg:p-12">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-gradient-to-br from-wp-surface via-wp-raised to-wp-raised">
           <div className="absolute -right-[7%] top-6 h-[380px] w-[62%] -rotate-12 rounded-[46px] border border-wp-line/70 bg-gradient-to-br from-wp-surface/55 to-wp-raised/20 shadow-[0_30px_70px_#3469b820]"/>
           <div className="absolute -left-[16%] bottom-[4%] h-[350px] w-[55%] rotate-12 rounded-[40px] border border-wp-line/50 bg-white/20"/>

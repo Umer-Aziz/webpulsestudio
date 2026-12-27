@@ -176,7 +176,7 @@ export default function Services(){
   return()=>playback.stop();
  },[selected,autoplay,progress]);
  return <section id="services" data-nav-theme="dark" className="relative bg-wp-page px-3 pb-16 pt-24 text-wp-ink sm:px-6 lg:pt-28">
- <div className="relative isolate mx-auto max-w-[1440px] overflow-hidden rounded-[32px] border-[5px] border-wp-line/90 bg-wp-raised p-5 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
+ <div className="relative isolate mx-auto max-w-[1440px] overflow-hidden wp-section-frame bg-wp-raised p-5 sm:p-9 lg:p-12">
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
  <div className="absolute inset-0 bg-gradient-to-br from-wp-surface via-wp-raised to-wp-raised"/>
  <motion.div animate={reduced?{}:{rotate:[-24,-16,-24],y:[0,-18,0]}} transition={{duration:12,repeat:Infinity,ease:"easeInOut"}} className="absolute left-[35%] top-[24%] h-[420px] w-[420px] rounded-full border-[76px] border-[#2375f5] shadow-[inset_12px_18px_30px_#063c9d,20px_35px_65px_#2b64b36b] sm:h-[560px] sm:w-[560px] sm:border-[105px]" style={{background:"transparent",borderTopColor:"#78c7ff",borderRightColor:"#0752d5",borderBottomColor:"#123c9b"}}/>

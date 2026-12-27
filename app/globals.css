@@ -23,12 +23,25 @@
   --wp-surface: #111d32;
   --wp-raised: #172a44;
   --wp-line: #344b68;
+  --wp-section-radius: 26px;
+  --wp-section-shadow: 0 18px 44px -36px #315a90;
   --wp-ink: #f4f8ff;
   --wp-muted: #a7b7cd;
   --wp-accent: #69aaff;
   --wp-electric: #3987ff;
   --wp-action: #1858dc;
   --wp-cyan: #38ddf6;
+}
+
+/* Shared outer section frame, matching the Insights hub. */
+.wp-section-frame {
+  border: 1px solid var(--wp-line);
+  border-radius: var(--wp-section-radius);
+  box-shadow: var(--wp-section-shadow);
+}
+
+@media (max-width: 720px) {
+  :root { --wp-section-radius: 20px; }
 }
 
 /* ─── Base ─────────────────────────────────────────────────── */

@@ -97,7 +97,7 @@ function CinematicLens() {
 export default function Portfolio() {
   const reduced = useReducedMotion();
   return <section id="portfolio" data-nav-theme="dark" className="relative overflow-clip bg-wp-page px-3 pb-16 pt-24 text-wp-ink sm:px-6 lg:pt-28">
-    <div className="relative isolate mx-auto max-w-[1440px] rounded-[32px] border-[5px] border-wp-line/90 bg-wp-raised p-4 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
+    <div className="relative isolate mx-auto max-w-[1440px] wp-section-frame bg-wp-raised p-4 sm:p-9 lg:p-12">
       {/* Preserve the existing portfolio backdrop and feature gallery. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-gradient-to-br from-wp-surface via-wp-raised to-wp-raised">
         <div className="absolute right-0 top-0 h-[340px] w-[52%] bg-[radial-gradient(ellipse_at_top_right,#172a4470,transparent_72%)]"/>
