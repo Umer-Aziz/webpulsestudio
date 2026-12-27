@@ -8,7 +8,7 @@
 }
 .stage {
   position: relative;
-  /* Let the crystal multiply against the hero gradient. */
+  /* A quiet glow behind the sapphire crystal. */
   aspect-ratio: 1.24;
   background: radial-gradient(ellipse closest-side, #3987ff30, transparent);
 }
@@ -18,8 +18,14 @@
   height: auto;
   left: 12.5%;
   top: 4%;
-  mix-blend-mode: normal;
-  mask-image: linear-gradient(black 92%, transparent 100%);
+  filter: invert(1) hue-rotate(180deg) saturate(1.3) brightness(1.36);
+  mix-blend-mode: screen;
+  --shield-fade-x: linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);
+  --shield-fade-y: linear-gradient(to bottom,transparent,#000 4%,#000 88%,transparent);
+  -webkit-mask-image: var(--shield-fade-x), var(--shield-fade-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--shield-fade-x), var(--shield-fade-y);
+  mask-composite: intersect;
 }
 .pulse {
   position: absolute;
@@ -61,16 +67,13 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #0647ed;
-  border: 1px solid white;
+  color: #9de7ff;
+  border: 1px solid #4b84bd;
   cursor: pointer;
   touch-action: manipulation;
   background:
-    radial-gradient(ellipse at 26% 13%, white, transparent 29%),
-    radial-gradient(ellipse at 72% 88%, #fff9, transparent 28%),
-    linear-gradient(135deg,#a5cdff,#f6fcff 40%,#d6ecff 75%,#fff);
-  box-shadow: inset 1px 2px 4px #3e83d891, inset -3px -4px 5px #ffffff,
-    inset 0 -7px 9px #5e95da88, 0 2px 2px #235eac88, 0 10px 22px #005cdb25;
+    radial-gradient(ellipse at 25% 15%, #3b6490, transparent 60%),#142c4b;
+  box-shadow: inset 0 0 12px #4088ff44,0 0 12px #249dff40;
   transition: box-shadow .25s;
 }
 .node:nth-child(1) { left: 8%; top: 22.87%; }
@@ -117,9 +120,9 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: #ffffffad;
-      color: #0647ed;
-      border: 1px solid #ffffff;
+      background: #111d32e6;
+      color: var(--wp-accent);
+      border: 1px solid #486c9d;
       cursor: pointer;
     }
     /* Both the light and buttons follow the tilted ring in its local coordinates. */

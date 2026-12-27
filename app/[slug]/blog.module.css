@@ -21,3 +21,7 @@
 @media(max-width:360px){.resourceGrid{grid-template-columns:1fr}.resource[data-wide=true]{grid-column:span 1}.resourceVisual,.resource[data-wide=true] .resourceVisual{aspect-ratio:2}.heroActions{gap:6px}.heroActions .primary{padding-inline:12px}.plannerActions .primary,.plannerActions .secondary{padding-inline:10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.hub *,.hub *::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.resource:hover,.primary:hover,.secondary:hover,.primary:active,.secondary:active{transform:none!important}.confetti{display:none}}
 @media print{.plannerPanel,.planner,.task{background:#111d32!important;border:0!important;box-shadow:none!important}.plannerPanel{padding:0!important}.plannerTop,.plannerTrack,.plannerActions,.status,.confetti,.fallback{display:none!important}.task{break-inside:avoid}.tip[hidden]{display:block!important}.taskRow input{print-color-adjust:exact}.taskRow{padding:4px 0!important}.tip{padding:0 0 8px 28px!important}.plannerIntro p{color:#f4f8ff!important}}
+
+/* Match the two AI guide illustrations to the article's sapphire treatment.
+   Portfolio concept screenshots retain their original colours. */
+:is(.featurePicture,.resourceImage)[src*="insights"]{filter:invert(1) hue-rotate(180deg) saturate(1.3) brightness(1.36);mix-blend-mode:screen}

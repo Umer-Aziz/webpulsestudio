@@ -10,6 +10,8 @@
 .world .town {
   object-fit: cover;
   object-position: 50% 40%;
+  filter: brightness(.38) saturate(1.25) contrast(1.08);
+  opacity: .72;
   transform:scale(1.23,1.44);
   mask-image: linear-gradient(90deg, transparent, black 32%);
 }
@@ -21,7 +23,7 @@
   filter:drop-shadow(0 8px 9px #123f8538);
 }
 .pin { bottom:37%; width:22%; opacity:0; }
-.shop { bottom:32%; width:31%; }
+.shop { bottom:32%; width:31%; filter:brightness(.84) saturate(1.1) drop-shadow(0 8px 9px #123f8538); }
 .radar { top:63%; width:54%; aspect-ratio:3; translate:-50% -50%; }
 .radar i {
   position:absolute; inset:0; border-radius:50%; border:2px solid #ebffff;
@@ -31,15 +33,15 @@
 .query {
   top:6%; display:flex; align-items:center; gap:1.3cqw; white-space:nowrap;
   padding:1.1cqw 2.4cqw; border-radius:50px; font-size:clamp(13px,2.55cqw,22px);
-  font-weight:650; color:#112752; border:1px solid white;
-  background:linear-gradient(#fffffff5,#deedffed);
-  box-shadow:0 6px 16px #1047aa2b,inset 0 -2px 4px #72afff66;
+  font-weight:650; color:var(--wp-ink); border:1px solid #486c9d;
+  background:linear-gradient(#172a44,#111d32);
+  box-shadow:0 6px 16px #0005,inset 0 0 10px #3987ff30;
 }
-.query svg { width:3cqw; min-width:14px; height:auto; }
+.query svg { stroke: var(--wp-accent); width:3cqw; min-width:14px; height:auto; }
 .replay {
   position:absolute; bottom:4%; left:4%; width:44px; height:44px;
-  display:grid; place-items:center; color:#0647ed; background:#ffffffdc;
-  border-radius:50%; border:1px solid white; cursor:pointer;
+  display:grid; place-items:center; color:var(--wp-accent); background:#111d32e6;
+  border-radius:50%; border:1px solid #486c9d; cursor:pointer;
 }
 .replay svg { width:20px; height:20px; }
 @media(max-width:900px) {
