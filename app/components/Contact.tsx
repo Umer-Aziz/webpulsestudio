@@ -285,7 +285,7 @@ export default function Contact() {
   const reduceDuration=reduced?0:.26;
 
   return <section id="contact" data-nav-theme="dark" data-static-headings="true" className="relative overflow-clip bg-wp-page px-3 pb-16 pt-24 text-wp-ink sm:px-6 lg:pt-28">
-    <div className="relative isolate mx-auto max-w-[1440px] rounded-[32px] border-[5px] border-wp-line/90 bg-wp-raised p-4 shadow-[0_30px_80px_-40px_#64748b] sm:rounded-[44px] sm:p-9 lg:p-12">
+    <div className="relative isolate mx-auto max-w-[1440px] wp-section-frame bg-wp-raised p-4 sm:p-9 lg:p-12">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-gradient-to-br from-wp-surface via-wp-raised to-wp-raised"><div className="absolute -right-[12%] top-10 h-[400px] w-[60%] -rotate-12 rounded-[46px] border border-wp-line/65 bg-gradient-to-br from-wp-surface/55 to-wp-raised/20 shadow-[0_30px_70px_#3469b820]"/><div className="absolute -left-[13%] top-[54%] h-[300px] w-[55%] rotate-12 rounded-[40px] border border-wp-line/50 bg-white/20"/></div>
       <div className="grid items-center gap-6 lg:grid-cols-[.94fr_1.06fr] lg:gap-10">
         <header className="min-w-0">
