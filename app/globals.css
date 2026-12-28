@@ -841,15 +841,23 @@ model-viewer::part(default-progress-bar) { display: none !important; }
   box-shadow:inset 0 0 0 1px #a9d2ff12,0 22px 60px -38px #020711;
 }
 #contact > div::after {
-  /* One broad folded, ribbed sapphire sculpture. The edge never extends
-     beyond the stage, including when a long review question expands it. */
-  opacity:.94;
+  /* A single polished sapphire twist; no ribbed faces or separate blocks.
+     The silhouette is inset so the moving sculpture stays inside the stage. */
+  align-self:start;
+  height:clamp(360px,42vw,550px);
+  transform-origin:76% 49%;
+  opacity:.98;
   background:
-    repeating-linear-gradient(56deg,#c1e4ff4d 0 2px,transparent 3px 17px),
-    linear-gradient(145deg,#9ed7ff 7%,#428cff 25%,#1459cc 34%,#2e7ce9 47%,#142e66 52%,#317cf4 68%,#86cbff 82%,#1956b3 100%);
-  background-size:140% 140%,125% 125%;
-  background-position:12% 15%,82% 20%;
-  clip-path:polygon(79% 0%,95% 0%,99.8% 9%,99.8% 24%,calc(73% + var(--wp-contact-fold)) 55%,99.8% 74%,99.8% 90%,94% 100%,calc(66% + var(--wp-contact-fold)) 65%,calc(57% + var(--wp-contact-fold)) 43%,calc(49% + var(--wp-contact-fold)) 28%);
+    radial-gradient(ellipse at 77% 13%,#ecf7ffba,transparent 18%),
+    linear-gradient(134deg,transparent 35%,#badaff60 41%,transparent 46%,transparent 61%,#d0ebff55 67%,transparent 72%),
+    conic-gradient(from 34deg at 72% 51%,#d1eaff 0deg,#478ff8 23deg,#1451ae 62deg,#071e4b 108deg,#2563c5 148deg,#80bdff 183deg,#d4edff 200deg,#377ee4 215deg,#16458f 254deg,#0b2c65 289deg,#68a8ff 330deg,#d1eaff 360deg);
+  background-size:100% 100%,145% 145%,100% 100%;
+  background-position:center,45% 35%,center;
+  clip-path:polygon(
+    46% 34%,76% 7%,86% 5%,93% 10%,96% 21%,94% 29%,88% 36%,
+    calc(72% + var(--wp-contact-fold)) 51%,
+    85% 62%,93% 73%,95% 80%,91% 91%,84% 95%,77% 90%,
+    67% 78%,calc(54% + var(--wp-contact-fold)) 61%,47% 55%,43% 45%);
 }
 #contact > div:has([role="progressbar"][aria-valuenow="2"],[role="progressbar"][aria-valuenow="5"],[role="progressbar"][aria-valuenow="8"]) {--wp-contact-fold:3%;}
 #contact > div:has([role="progressbar"][aria-valuenow="3"],[role="progressbar"][aria-valuenow="6"],[role="progressbar"][aria-valuenow="9"]) {--wp-contact-fold:-3%;}
@@ -903,31 +911,42 @@ model-viewer::part(default-progress-bar) { display: none !important; }
 }
 @media(prefers-reduced-motion:no-preference){
   #contact > div::after {
-    transition:clip-path 1.1s cubic-bezier(.22,1,.36,1);
-    animation:wpContactSapphireLight 12s ease-in-out infinite alternate;
+    transition:clip-path 1.15s cubic-bezier(.22,1,.36,1);
+    animation:wpContactTwistFloat 7s ease-in-out infinite,
+              wpContactTwistReflection 9s ease-in-out infinite alternate;
   }
-  @keyframes wpContactSapphireLight {
-    0% {background-position:12% 15%,82% 20%;opacity:.84;}
-    100% {background-position:27% 38%,20% 80%;opacity:1;}
+  /* Actual continuous geometry movement, independent of questionnaire state. */
+  @keyframes wpContactTwistFloat {
+    0%,100% {transform:translate3d(-1.4%,8px,0) rotate(-5deg) scale(.98);}
+    25% {transform:translate3d(.4%,-14px,0) rotate(1deg) scale(1.015);}
+    50% {transform:translate3d(1.3%,-7px,0) rotate(5deg) scale(1.025);}
+    75% {transform:translate3d(-.6%,14px,0) rotate(-1deg) scale(.98);}
+  }
+  @keyframes wpContactTwistReflection {
+    from {background-position:center,17% 18%,center;}
+    to {background-position:center,83% 78%,center;}
   }
 }
 @media(max-width:640px){
   #contact > div {--wp-contact-pad:14px;}
   #contact > div::before,#contact > div::after {border-radius:20px;}
-  #contact > div::after {opacity:.52;}
+  #contact > div::after {
+    height:380px;
+    opacity:.6;
+    transform-origin:78% 50%;
+  }
   #contact > div > header {padding-top:22px;padding-bottom:20px;}
   #contact #project-enquiry .wp-aurora-glass {
     border-radius:17px;
-    background:linear-gradient(135deg,#101c30f0,#142640dd);
+    background:linear-gradient(135deg,#101c30ed,#142640d7);
     backdrop-filter:none;
     -webkit-backdrop-filter:none;
   }
-  /* Keep the geometry quiet behind small-screen controls. */
   @media(prefers-reduced-motion:no-preference){
-    #contact > div::after {animation-name:wpContactSapphireMobileLight;}
-    @keyframes wpContactSapphireMobileLight {
-      from {background-position:12% 15%,82% 20%;opacity:.46;}
-      to {background-position:20% 30%,20% 80%;opacity:.62;}
+    #contact > div::after {animation-name:wpContactTwistMobileFloat,wpContactTwistReflection;}
+    @keyframes wpContactTwistMobileFloat {
+      0%,100% {transform:translate3d(-1%,6px,0) rotate(-3deg);}
+      50% {transform:translate3d(1%,-9px,0) rotate(3deg);}
     }
   }
 }
