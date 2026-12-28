@@ -134,15 +134,15 @@ export default function FAQ() {
     <section id="faq" data-nav-theme="dark" data-static-headings="true" className="relative bg-wp-page px-3 pb-12 pt-24 text-wp-ink sm:px-6 lg:pt-28 lg:pb-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
       <div className="mx-auto max-w-[1440px]">
-        <header className="wp-section-frame relative isolate bg-wp-raised px-5 py-8 sm:p-10 lg:p-12">
+        <header className="wp-section-frame relative isolate bg-wp-raised px-5 py-5 sm:px-7 sm:py-6 lg:px-9 lg:py-7">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[radial-gradient(ellipse_at_88%_35%,#23477480,transparent_60%),linear-gradient(135deg,#111d32,#172a44)]"/>
-          <div className="grid items-end gap-6 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
+          <div className="grid items-center gap-5 lg:grid-cols-[1.25fr_.75fr] lg:gap-8">
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-[.19em] text-wp-accent">WebPulse Studio / FAQ</p>
-              <h1 className="mt-4 text-[clamp(2.5rem,5.2vw,5rem)] font-black leading-[1.02] tracking-[-.045em]">Questions.<span className="mt-1 block text-wp-accent">Answered clearly.</span></h1>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-wp-muted sm:text-lg">Straightforward answers about working with WebPulse Studio.</p>
+              <h1 className="mt-2 text-[clamp(1.8rem,3vw,2.85rem)] font-black leading-[1.12] tracking-[-.035em]">Questions. <span className="text-wp-accent">Answered clearly.</span></h1>
+              <p className="mt-3 text-sm leading-relaxed text-wp-muted sm:text-base">Straightforward answers about working with WebPulse Studio.</p>
             </div>
-            <div className="relative z-20 min-w-0 lg:pb-2" onFocus={()=>setSearchFocused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setSearchFocused(false);}} onKeyDown={e=>{if(e.key==="Escape")setSearchFocused(false);}}>
+            <div className="relative z-20 w-full min-w-0 lg:max-w-[440px] lg:justify-self-end" onFocus={()=>setSearchFocused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setSearchFocused(false);}} onKeyDown={e=>{if(e.key==="Escape")setSearchFocused(false);}}>
               <label htmlFor="faq-hero-search" className="mb-2 block text-sm font-semibold text-wp-ink">Find an answer</label>
               <form role="search" onSubmit={e=>{e.preventDefault();showResults();}} className="flex min-h-14 items-center gap-2 rounded-2xl border border-wp-line bg-wp-surface/90 p-2 pl-3 focus-within:border-wp-accent focus-within:ring-2 focus-within:ring-wp-line sm:pl-4">
                 <Icon name="search" className="h-5 w-5 shrink-0 text-wp-accent"/>
