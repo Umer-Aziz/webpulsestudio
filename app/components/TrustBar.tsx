@@ -16,7 +16,7 @@ const badges = [
     platform: "Yorkshire Studio",
     value: "Leeds, UK",
     sub: "Serving businesses worldwide",
-    accent: "#694ee8",
+    accent: "#4285F4",
   },
   {
     id: "delivery",
@@ -43,7 +43,7 @@ const badges = [
     platform: "UK Registered",
     value: "England & Wales",
     sub: "Aurapulse Ltd, trading as Webpulse",
-    accent: "#8a6de7",
+    accent: "#6366f1",
   },
   {
     id: "ssl",

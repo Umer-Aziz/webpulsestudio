@@ -30,7 +30,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.9 }}
           transition={{ duration: 0.2 }}
-          className="fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/18 bg-wp-page/85 text-white shadow-lg shadow-black/35 backdrop-blur-sm transition-colors duration-200 hover:bg-[#252138] focus:outline-none focus:ring-2 focus:ring-wp-line/60"
+          className="fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/18 bg-wp-page/85 text-white shadow-lg shadow-black/35 backdrop-blur-sm transition-colors duration-200 hover:bg-[#1e293b] focus:outline-none focus:ring-2 focus:ring-wp-line/60"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d="M5 15l7-7 7 7" />

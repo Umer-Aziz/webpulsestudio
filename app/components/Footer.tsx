@@ -54,7 +54,7 @@ const social = [
 ];
 
 const emailAddress = "hello@webpulsestudio.co.uk";
-const lightFocus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700";
+const lightFocus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700";
 type Glyph = "arrow" | "mail" | "pin" | "copy" | "check";
 function Icon({ name, className = "h-4 w-4" }: { name: Glyph; className?: string }) {
   const paths: Record<Glyph, string> = {
@@ -70,13 +70,13 @@ function Icon({ name, className = "h-4 w-4" }: { name: Glyph; className?: string
 function ClosingMessage() {
   return <div className="min-w-0">
     <Link href="/" aria-label="WebPulse Studio home" className={`inline-flex max-w-full items-center gap-2 rounded ${lightFocus}`}>
-      <svg aria-hidden="true" width="29" height="18" viewBox="0 0 46 28" fill="none" className="shrink-0"><path d="M2,14 L10,14 L13,4 L16.5,24 L19,10 L22,19 L25,14 L44,14" stroke="#8278f6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/><path className="wp-footer-heartbeat-signal" pathLength="100" d="M2,14 L10,14 L13,4 L16.5,24 L19,10 L22,19 L25,14 L44,14" stroke="#8c87ff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      <svg aria-hidden="true" width="29" height="18" viewBox="0 0 46 28" fill="none" className="shrink-0"><path d="M2,14 L10,14 L13,4 L16.5,24 L19,10 L22,19 L25,14 L44,14" stroke="#3678df" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/><path className="wp-footer-heartbeat-signal" pathLength="100" d="M2,14 L10,14 L13,4 L16.5,24 L19,10 L22,19 L25,14 L44,14" stroke="#0850ed" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
       <span className="flex flex-wrap items-center gap-1.5 leading-none"><span className="text-base font-black tracking-tight text-wp-accent">WebPulse</span><span className="rounded-full border border-wp-line bg-wp-raised/65 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[.1em] text-wp-accent">Studio</span></span>
     </Link>
     <p className="mt-5 text-[10px] font-bold uppercase tracking-[.16em] text-wp-accent">Your next move</p>
     <h2 className="mt-2 text-[clamp(1.85rem,3vw,2.65rem)] font-black leading-[1.1] tracking-[-.045em] text-wp-ink">Let’s build something <span className="text-wp-accent">amazing together.</span></h2>
     <p className="mt-3 max-w-sm text-sm leading-relaxed text-wp-muted">A digital studio helping businesses build modern websites, automate workflows and grow online.</p>
-    <button type="button" onClick={openCalendly} className={`wp-footer-action mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#5144c9] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#6759e6] ${lightFocus}`}>Book a Strategy Call <Icon name="arrow"/></button>
+    <button type="button" onClick={openCalendly} className={`wp-footer-action mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0647ed] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#1848c4] ${lightFocus}`}>Book a Strategy Call <Icon name="arrow"/></button>
   </div>;
 }
 
@@ -108,7 +108,7 @@ function ContactLine() {
         <a href={`mailto:${emailAddress}`} className={`min-w-0 break-all rounded text-xs font-bold text-wp-accent hover:underline sm:text-sm ${lightFocus}`}>{emailAddress}</a>
         <div className="relative shrink-0">
           <button type="button" onClick={copyEmail} aria-label={copyState==="copied"?"Email copied":"Copy email address"} className={`wp-footer-action flex h-10 w-10 items-center justify-center rounded-full text-wp-accent hover:bg-wp-surface/75 ${lightFocus}`}><Icon name={copyState==="copied"?"check":"copy"}/></button>
-          <span role="status" className={copyState==="idle"?"sr-only":"absolute bottom-full right-0 z-10 mb-1 w-max max-w-[180px] rounded-md bg-[#241b50] px-2 py-1 text-xs text-white shadow"}>{copyState==="copied"?"Copied":copyState==="error"?"Use the email link instead.":""}</span>
+          <span role="status" className={copyState==="idle"?"sr-only":"absolute bottom-full right-0 z-10 mb-1 w-max max-w-[180px] rounded-md bg-[#132b58] px-2 py-1 text-xs text-white shadow"}>{copyState==="copied"?"Copied":copyState==="error"?"Use the email link instead.":""}</span>
         </div>
       </div>
       <div className="flex items-center gap-2 text-xs font-medium text-wp-muted sm:text-sm"><Icon name="pin" className="h-4 w-4 shrink-0 text-wp-accent"/>Leeds, Yorkshire, UK · Serving worldwide</div>
@@ -126,8 +126,8 @@ export default function Footer() {
   const surfaceRef = useRef<HTMLDivElement>(null);
   const inView = useInView(surfaceRef, { amount: "some" });
 
-  return <footer data-nav-theme="dark" data-static-headings="true" className="relative overflow-hidden px-2 py-4 sm:px-6 sm:py-6" style={{background:"var(--wp-aurora-backdrop)"}}>
-    <div ref={surfaceRef} className={`wp-editorial-footer relative isolate mx-auto max-w-[1440px] min-w-0 overflow-hidden rounded-[24px] border border-wp-line/95 bg-wp-surface px-4 pb-2 pt-5 shadow-[0_16px_44px_-35px_#6652a4] sm:rounded-[30px] sm:px-7 sm:pt-7 lg:px-8 ${inView?"wp-editorial-visible":""}`}>
+  return <footer data-nav-theme="dark" data-static-headings="true" className="relative overflow-hidden px-2 py-4 sm:px-6 sm:py-6" style={{background:"var(--wp-page)"}}>
+    <div ref={surfaceRef} className={`wp-editorial-footer relative isolate mx-auto max-w-[1440px] min-w-0 overflow-hidden rounded-[24px] border border-wp-line/95 bg-wp-surface px-4 pb-2 pt-5 shadow-[0_16px_44px_-35px_#315a90] sm:rounded-[30px] sm:px-7 sm:pt-7 lg:px-8 ${inView?"wp-editorial-visible":""}`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-wp-surface/75 via-transparent to-wp-raised/65"/>
       <div aria-hidden="true" className="wp-footer-ambient pointer-events-none absolute -z-10"/>
       <div className="grid min-w-0 items-start gap-x-7 gap-y-5 md:grid-cols-[minmax(0,1fr)_minmax(0,.9fr)] xl:grid-cols-[minmax(0,1.08fr)_minmax(0,.95fr)_minmax(0,1fr)] xl:items-center">
@@ -150,9 +150,9 @@ export default function Footer() {
       </div>
     </div>
     <style>{`
-      .wp-footer-ambient{inset:0;background:radial-gradient(ellipse at 88% 24%,rgba(102,82,212,.35),transparent 43%),radial-gradient(ellipse at 32% 0%,rgba(57,33,214,.23),transparent 47%);transform-origin:75% 35%;animation:wpFooterAmbient 14s ease-in-out infinite alternate paused}
-      .wp-footer-light{background:linear-gradient(90deg,transparent 37%,rgba(84,60,201,.65) 48%,rgba(255,255,255,.9) 50%,rgba(84,60,201,.65) 52%,transparent 63%);animation:wpFooterLight 9s ease-in-out infinite paused;transform:translateX(-65%)}
-      .wp-footer-heartbeat-signal{stroke-dasharray:28 100;stroke-dashoffset:28;opacity:0;filter:drop-shadow(0 0 2px #b0b5ff);animation:wpFooterHeartbeat 3s linear infinite paused}
+      .wp-footer-ambient{inset:0;background:radial-gradient(ellipse at 88% 24%,rgba(57,135,255,.18),transparent 43%),radial-gradient(ellipse at 32% 0%,rgba(57,135,255,.13),transparent 47%);transform-origin:75% 35%;animation:wpFooterAmbient 14s ease-in-out infinite alternate paused}
+      .wp-footer-light{background:linear-gradient(90deg,transparent 37%,rgba(48,110,213,.65) 48%,rgba(255,255,255,.9) 50%,rgba(48,110,213,.65) 52%,transparent 63%);animation:wpFooterLight 9s ease-in-out infinite paused;transform:translateX(-65%)}
+      .wp-footer-heartbeat-signal{stroke-dasharray:28 100;stroke-dashoffset:28;opacity:0;filter:drop-shadow(0 0 2px #60a5fa);animation:wpFooterHeartbeat 3s linear infinite paused}
       .wp-editorial-visible .wp-footer-ambient,.wp-editorial-visible .wp-footer-light,.wp-editorial-visible .wp-footer-heartbeat-signal{animation-play-state:running}
       @keyframes wpFooterHeartbeat{0%{stroke-dashoffset:28;opacity:0}8%{opacity:1}55%{stroke-dashoffset:-100;opacity:1}62%,100%{stroke-dashoffset:-100;opacity:0}}
       .wp-footer-action{transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .25s,color .25s,box-shadow .25s}
@@ -160,7 +160,7 @@ export default function Footer() {
       .wp-footer-link svg{transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .25s ease}
       @keyframes wpFooterAmbient{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,1%,0) scale(1.08)}}
       @keyframes wpFooterLight{0%,10%{transform:translateX(-65%)}75%,100%{transform:translateX(65%)}}
-      @media(hover:hover) and (pointer:fine){.wp-footer-action:hover{transform:translateY(-2px);box-shadow:0 9px 18px -11px rgba(55,35,154,.4)}.wp-footer-link:hover span{text-decoration:underline;text-decoration-color:#b0b5ff}.wp-footer-link:hover svg{transform:translate(2px,-2px);opacity:1}}
+      @media(hover:hover) and (pointer:fine){.wp-footer-action:hover{transform:translateY(-2px);box-shadow:0 9px 18px -11px rgba(25,78,164,.4)}.wp-footer-link:hover span{text-decoration:underline;text-decoration-color:#60a5fa}.wp-footer-link:hover svg{transform:translate(2px,-2px);opacity:1}}
       .wp-footer-action:active{transform:scale(.97)}
       @media(prefers-reduced-motion:reduce){.wp-footer-heartbeat-signal{animation:none!important;opacity:0!important}.wp-footer-ambient,.wp-footer-light{animation:none!important;transform:none!important}.wp-footer-action,.wp-footer-link,.wp-footer-link svg{transition:none!important;transform:none!important}}
     `}</style>

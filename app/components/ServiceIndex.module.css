@@ -1,7 +1,7 @@
 .surface {
   --blue:var(--wp-accent);
-  color:#f8f7ff;
-  background:radial-gradient(ellipse at 78% 52%, #242047 0%, transparent 52%), #16142b;
+  color:#f4f8ff;
+  background:radial-gradient(ellipse at 78% 52%, #172a44 0%, transparent 52%), #111d32;
   padding: clamp(44px,5vw,80px) 0;
 }
 .layout {
@@ -29,8 +29,8 @@
 }
 .intro h2 span { color:var(--blue); }
 .index { grid-area: index; }
-.row { border-top:1px solid #403852; padding: 10px 0; }
-.row:last-child { border-bottom:1px solid #403852; }
+.row { border-top:1px solid #344b68; padding: 10px 0; }
+.row:last-child { border-bottom:1px solid #344b68; }
 .line { display: flex; align-items: center; }
 .line button {
   flex: 1;
@@ -67,7 +67,7 @@
 .row[data-active="true"] .arrow { background:var(--wp-action); color:white; }
 .cities, .links {
   padding: 0 0 6px clamp(32px,3.4vw,48px);
-  color:#b0b5ff;
+  color:#69aaff;
   font-size: clamp(13px,1.05vw,15px);
   font-weight: 500;
 }
@@ -102,12 +102,12 @@
   transition: opacity .38s ease;
 }
 .art img[data-current="true"] { opacity: 1; }
-.art svg { filter: drop-shadow(0 0 6px #3d28ef); }
+.art svg { filter: drop-shadow(0 0 6px #18ccff); }
 .art path { stroke-dasharray: 6 106; stroke-dashoffset: 6; animation: send 3s linear infinite; }
 .art path:nth-child(2) { animation-delay: 1.2s; }
 .art path:nth-child(3) { animation-delay: 1.6s; }
 @keyframes send { to { stroke-dashoffset: -106; } }
-.visual p { color:#b0b5ff; font-size: clamp(15px,1.25vw,18px); }
+.visual p { color:#69aaff; font-size: clamp(15px,1.25vw,18px); }
 .visual a { display: inline-block; padding: 10px; color:var(--blue); font-weight: 680; }
 @media (max-width: 900px) {
   .layout { width: min(89%,540px); grid-template-columns: 100%; grid-template-areas: "intro" "visual" "index"; }

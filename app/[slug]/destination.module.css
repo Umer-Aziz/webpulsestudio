@@ -3,7 +3,7 @@
   --blue:var(--wp-accent);
   --muted:var(--wp-muted);
   --line:var(--wp-line);
-  background:var(--wp-aurora-backdrop);
+  background:#111d32;
   color:var(--ink);
 }
 .wrap {
@@ -12,7 +12,7 @@
   margin-inline: auto;
 }
 .page :is(button, a, summary, input):focus-visible {
-  outline:3px solid #6146f1;
+  outline:3px solid #3895ff;
   outline-offset: 4px;
 }
 .page button,
@@ -32,7 +32,7 @@
   --accent: var(--blue);
   --body:var(--wp-muted);
   --rule:var(--wp-line);
-  background:radial-gradient(ellipse at 78% 38%, #242047 0%, #16142b 44%, #16142b 80%);
+  background:radial-gradient(ellipse at 78% 38%, #172a44 0%, #111d32 44%, #111d32 80%);
 }
 .heroGrid {
   display: grid;
@@ -128,12 +128,12 @@
   background:var(--wp-action);
   color:white;
   padding: 14px 24px;
-  box-shadow: 0 10px 25px #5144c935;
+  box-shadow: 0 10px 25px #0647ed35;
 }
 .primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px #3715cb33;
-  background:#5144c9;
+  box-shadow: 0 10px 28px #0645da33;
+  background:#1d4ed8;
 }
 .textLink:hover {
   text-decoration: underline;
@@ -168,9 +168,9 @@
 .photo {
   grid-area: 1 / 2;
   min-width: 0;
-  border:4px solid #403852;
+  border:4px solid #344b68;
   border-radius: 16px;
-  box-shadow: 0 14px 36px -16px #1f1b3355;
+  box-shadow: 0 14px 36px -16px #17233755;
   transform: translateX(var(--x, 0%)) scale(var(--size, 1)) rotate(var(--angle, 0deg));
   transition: transform var(--slide), box-shadow 0.3s;
 }
@@ -190,7 +190,7 @@
 .page .photo[data-position="centre"] {
   z-index: 2;
   cursor: zoom-in;
-  box-shadow: 0 18px 48px -16px #1f1b3388;
+  box-shadow: 0 18px 48px -16px #17233788;
 }
 /* The third card crosses behind the moving pair as the carousel loops. */
 .photo[data-wrap="true"] {
@@ -212,7 +212,7 @@
   object-fit: contain;
 }
 .photo:hover {
-  box-shadow: 0 22px 52px -16px #1f1b3366;
+  box-shadow: 0 22px 52px -16px #17233766;
 }
 .caption {
   display: flex;
@@ -282,7 +282,7 @@
   overflow: auto;
 }
 .viewer::backdrop {
-  background:rgba(9, 6, 23, 0.92);
+  background:rgba(4, 10, 25, 0.92);
   backdrop-filter: blur(10px);
 }
 :global(body):has(.viewer[open]) {
@@ -444,7 +444,7 @@
 .track {
   height: 5px;
   margin: 10px 0 3px;
-  background:#242047;
+  background:#172a44;
   border-radius: 8px;
   overflow: hidden;
 }
@@ -485,7 +485,7 @@
   padding-top: 12px;
 }
 .fallback textarea {
-  background:#16142b;
+  background:#111d32;
   width: 100%;
   display: block;
   border:1px solid var(--line);
@@ -494,8 +494,8 @@
 }
 .invite {
   color:white;
-  --accent: #b7a7ff;
-  background:#090810;
+  --accent: #a7c6ff;
+  background:#070e1d;
 }
 .invite .wrap,
 .relatedHead {
@@ -511,24 +511,24 @@
   font-size: clamp(31px, 3vw, 41px);
 }
 .invite p {
-  color:#cec8ec;
+  color:#c8d7ec;
   font-size: 15px;
   margin-top: 12px;
   line-height: 1.6;
 }
 .invite .primary {
-  background:#16142b;
-  color:#b0b5ff;
+  background:#111d32;
+  color:#69aaff;
 }
 .invite .primary:hover {
-  background:#242047;
+  background:#172a44;
 }
 .invite .actions {
   flex-shrink: 0;
 }
 .related {
   padding: clamp(52px, 6vw, 84px) 0 clamp(68px, 7vw, 96px);
-  background:#16142b;
+  background:#111d32;
 }
 .related h2 {
   font-size: clamp(34px, 3vw, 44px);
@@ -552,7 +552,7 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 15px;
-  background:#242047;
+  background:#172a44;
   transition: transform 0.25s ease;
 }
 .thumbnail img {

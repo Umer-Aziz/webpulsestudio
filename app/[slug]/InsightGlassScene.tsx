@@ -64,8 +64,8 @@ export default function InsightGlassScene({ readiness, src, alt }: { readiness: 
             <rect width="707" height="702" fill={url("floor-v")}/>
             {readiness ? <><path d={shield} fill="black"/><path d={panel} fill="black"/><path d={chart} fill="black"/><path d={ring} fill="black" fillRule="evenodd"/></> : <><path d={bubble} fill="black"/><path d={crystal} fill="black"/>{iconYs.map(y=><rect key={y} x="597" y={y} width="82" height="76" rx="17" fill="black"/>)}</>}
           </mask>
-          <radialGradient id={`${id}-readiness-glow`}><stop stopColor="#8c87ff" stopOpacity=".2"/><stop offset="1" stopColor="#8c87ff" stopOpacity="0"/></radialGradient>
-          <linearGradient id={`${id}-barlight`} x1="0" x2="0" y1="1" y2="0"><stop stopColor="#4833f0" stopOpacity=".15"/><stop offset="1" stopColor="#ebffff" stopOpacity=".8"/></linearGradient>
+          <radialGradient id={`${id}-readiness-glow`}><stop stopColor="#3987ff" stopOpacity=".2"/><stop offset="1" stopColor="#3987ff" stopOpacity="0"/></radialGradient>
+          <linearGradient id={`${id}-barlight`} x1="0" x2="0" y1="1" y2="0"><stop stopColor="#24c9ff" stopOpacity=".15"/><stop offset="1" stopColor="#ebffff" stopOpacity=".8"/></linearGradient>
         </defs>
         {/* The checklist uses a clean ambient glow instead of the old bright floor. */}
         {readiness ? <ellipse cx="355" cy="538" rx="335" ry="86" fill={url("readiness-glow")}/> : <g mask={url("ends")}><use href={refId("photo")} mask={url("floor")}/></g>}
@@ -76,13 +76,13 @@ export default function InsightGlassScene({ readiness, src, alt }: { readiness: 
             {[[539,262,19,22],[570,245,19,39],[601,227,19,57],[632,205,19,79]].map(([x,y,w,h],i)=><rect key={x} x={x} y={y} width={w} height={h} rx="2" fill={url("barlight")} className={s.glassBar} style={{animationDelay:`${i*.25}s`}}/>)}
           </g>
           <g mask={url("ends")} fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <path d={heartbeat} stroke="#7566f4" strokeWidth="8" opacity=".32"/>
+            <path d={heartbeat} stroke="#5bdfff" strokeWidth="8" opacity=".32"/>
             <path d={heartbeat} stroke="#e7ffff" strokeWidth="3" opacity=".8"/>
             <path className={s.glassSignal} d={heartbeat} pathLength="100" stroke="#fff" strokeWidth="5"/>
           </g>
         </> : <>
           <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-            {branches.map((d,i)=><g key={d}><path d={d} stroke="#7566f4" strokeWidth="11" opacity=".2"/><path d={d} stroke="#eaffff" strokeWidth="3" opacity=".88"/><path d={d} pathLength="100" stroke="white" strokeWidth="5" className={s.glassSignal} style={{animationDelay:`${i*.38}s`}}/></g>)}
+            {branches.map((d,i)=><g key={d}><path d={d} stroke="#5bdfff" strokeWidth="11" opacity=".2"/><path d={d} stroke="#eaffff" strokeWidth="3" opacity=".88"/><path d={d} pathLength="100" stroke="white" strokeWidth="5" className={s.glassSignal} style={{animationDelay:`${i*.38}s`}}/></g>)}
           </g>
           <g className={s.glassBubble}>{art("bubble")}{[116,164,206].map((x,i)=><circle key={x} cx={x} cy="333" r="13" fill="#eaffff" className={s.glassDot} style={{animationDelay:`${i*.26}s`}}/>)}</g>
           <g className={s.glassCrystal}>{art("crystal")}<circle cx="422" cy="336" r="14" fill="#dfffff" className={s.glassCore}/></g>

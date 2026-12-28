@@ -163,7 +163,7 @@ export default function TourCompanion({ children }: { children: ReactNode }) {
           <motion.div animate={reduced ? {} : { y: [0, -5, 0] }} transition={{ duration: 3, repeat: reduced ? 0 : Infinity }} ref={gazeRef} className="h-[72px] w-14 shrink-0 sm:h-24 sm:w-20">
             {createElement("model-viewer", { src: modelAsset("/ai/ai-premium-companion.glb"), alt: "WebPulse guide", "camera-orbit": gaze.orbit, "interaction-prompt": "none", "shadow-intensity": "0", style: { width: "100%", height: "100%", pointerEvents: "none" } })}
           </motion.div>
-          <div role="status" className="min-w-0 max-w-48 break-words rounded-xl border border-violet-300/30 bg-slate-900 p-2.5 text-xs leading-relaxed text-white shadow-xl sm:p-3">{current.tip}</div>
+          <div role="status" className="min-w-0 max-w-48 break-words rounded-xl border border-cyan-300/30 bg-slate-900 p-2.5 text-xs leading-relaxed text-white shadow-xl sm:p-3">{current.tip}</div>
         </motion.div>
       </div>,
       document.body

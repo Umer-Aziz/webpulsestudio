@@ -71,7 +71,7 @@ const faqSchema = {
 const categories = ["All", "Projects", "Pricing", "Design", "Support"] as const;
 type Filter = (typeof categories)[number];
 const ease = [0.22, 1, 0.36, 1] as const;
-const primary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-wp-action px-5 py-3 text-sm font-bold text-white shadow-[0_8px_22px_#5144c930] transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wp-accent";
+const primary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-wp-action px-5 py-3 text-sm font-bold text-white shadow-[0_8px_22px_#0647ed30] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wp-accent";
 
 function getMatchingFaqs(query: string, category: Filter) {
   const stopWords = new Set(["a","an","the","i","my","we","our","you","your","is","are","do","does","can","will","to","for","of","and","it","in","how","what","much","about"]);
@@ -135,7 +135,7 @@ export default function FAQ() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
       <div className="mx-auto max-w-[1440px]">
         <header className="wp-section-frame relative isolate bg-wp-raised px-5 py-5 sm:px-7 sm:py-6 lg:px-9 lg:py-7">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[radial-gradient(ellipse_at_88%_35%,#34296e80,transparent_60%),linear-gradient(135deg,#16142b,#242047)]"/>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[radial-gradient(ellipse_at_88%_35%,#23477480,transparent_60%),linear-gradient(135deg,#111d32,#172a44)]"/>
           <div className="grid items-center gap-5 lg:grid-cols-[1.25fr_.75fr] lg:gap-8">
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-[.19em] text-wp-accent">WebPulse Studio / FAQ</p>
@@ -148,7 +148,7 @@ export default function FAQ() {
                 <Icon name="search" className="h-5 w-5 shrink-0 text-wp-accent"/>
                 <input id="faq-hero-search" type="search" value={query} onChange={e=>updateQuery(e.target.value)} placeholder="Search questions..." autoComplete="off" className="min-w-0 flex-1 bg-transparent py-2 text-sm font-medium text-wp-ink outline-none placeholder:text-wp-muted sm:text-base"/>
                 {query&&<button type="button" onClick={()=>updateQuery("")} aria-label="Clear search" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-wp-muted hover:bg-wp-raised"><Icon name="close" className="h-4 w-4"/></button>}
-                <button type="submit" aria-label="Show matching questions" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-wp-action text-white hover:bg-indigo-700"><Icon name="arrow"/></button>
+                <button type="submit" aria-label="Show matching questions" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-wp-action text-white hover:bg-blue-700"><Icon name="arrow"/></button>
               </form>
               {searchFocused&&query.trim()&&<div className="absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-wp-line bg-wp-surface p-2 shadow-xl" aria-label="Matching questions">
                 {suggestions.length?suggestions.map(({faq,index})=><button key={index} type="button" onClick={()=>openQuestion(index)} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold hover:bg-wp-raised">{faq.question}<Icon name="arrow" className="h-4 w-4 shrink-0 text-wp-accent"/></button>):<p className="px-3 py-3 text-sm text-wp-muted">No matching questions. Try a different search.</p>}
