@@ -33,7 +33,7 @@ export function mountSapphireInteractions(layer: HTMLDivElement) {
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const contrast = matchMedia("(forced-colors: active)");
-  let x=0, y=0, rx=0, ry=0, active=false, raf=0;
+  let x=0, y=0, trailX=0, trailY=0, lastMotion=0, active=false, raf=0;
   let card: HTMLElement | null=null;
   let spotDirty=false;
   let magnet: HTMLElement | null=null, base: DOMRect | null=null;
@@ -61,7 +61,7 @@ export function mountSapphireInteractions(layer: HTMLDivElement) {
     card=null; clipParents=[]; spotDirty=false; spot!.removeAttribute("data-visible");
   }
   function deactivate(){
-    active=false;
+    active=false;trailX=0;trailY=0;lastMotion=0;
     html.removeAttribute("data-wp-halo");
     layer.removeAttribute("data-active");
     ring!.removeAttribute("data-pressed");
@@ -131,12 +131,16 @@ export function mountSapphireInteractions(layer: HTMLDivElement) {
       }
     }
   }
-  function frame(){
+  function placeRing(){
+    ring!.style.transform="translate3d("+(x-trailX)+"px,"+(y-trailY)+"px,0) translate(-50%,-50%)";
+  }
+  function frame(now:number){
     raf=0;
     if(!active)return;
-    rx+=(x-rx)*.8;ry+=(y-ry)*.8;
-    if(Math.abs(x-rx)+Math.abs(y-ry)<.5){rx=x;ry=y;}
-    ring!.style.transform="translate3d("+rx+"px,"+ry+"px,0) translate(-50%,-50%)";
+    // Retain a short directional trail during motion, then settle at rest.
+    if(now-lastMotion>34){trailX*=.62;trailY*=.62;}
+    if(Math.hypot(trailX,trailY)<.35){trailX=0;trailY=0;}
+    placeRing();
     // Repaint the spotlight only when its pointer or scroll position changes.
     if(spotDirty){spotDirty=false;updateSpot();}
     if(magnet?.isConnected && base){
@@ -146,22 +150,30 @@ export function mountSapphireInteractions(layer: HTMLDivElement) {
       magnet.style.setProperty("--wp-magnet-x",mx+"px");
       magnet.style.setProperty("--wp-magnet-y",my+"px");
     }else if(magnet)clearMagnet();
-    if(Math.abs(x-rx)+Math.abs(y-ry)>.5 || Math.abs(tx-mx)+Math.abs(ty-my)>.2)schedule();
+    if(Math.hypot(trailX,trailY)>.35 || Math.abs(tx-mx)+Math.abs(ty-my)>.2)schedule();
   }
   function move(event: PointerEvent){
     if(!enabled() || event.pointerType!=="mouse" || !(event.target instanceof Element) ||
       event.target.closest(nativeSelector)){deactivate();return;}
+    const now=performance.now();
+    const dx=event.clientX-x,dy=event.clientY-y;
+    if(active && (dx||dy)){
+      const dt=Math.max(4,Math.min(32,now-lastMotion));
+      const vx=dx*30/dt,vy=dy*30/dt;
+      const length=Math.hypot(vx,vy);
+      const cap=Math.min(1,12/length);
+      trailX=vx*cap;trailY=vy*cap;
+      lastMotion=now;
+    }
     x=event.clientX;y=event.clientY;
     if(!active){
-      active=true;rx=x;ry=y;
-      ring!.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";
+      active=true;trailX=0;trailY=0;lastMotion=now;
       layer.setAttribute("data-active","");
       html.setAttribute("data-wp-halo","on");
     }
     dot!.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";
-    // Respond on the pointer event itself, not a long trailing animation.
-    rx+=(x-rx)*.8;ry+=(y-ry)*.8;
-    ring!.style.transform="translate3d("+rx+"px,"+ry+"px,0) translate(-50%,-50%)";
+    // Dot stays at the true click position; the halo trails by at most 12px.
+    placeRing();
     updateTarget(event.target);
     spotDirty=true;
     schedule();
