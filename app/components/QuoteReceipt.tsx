@@ -45,25 +45,25 @@ export default function QuoteReceipt({ plans, selected, care, setCare, founding:
   const query = { quote: plan.name, founding: founding ? "1" : "0", care: care ? "1" : "0" };
 
   return (
-    <section id="testimonials" className="mt-7 scroll-mt-28 border-t border-white/15 pt-6" aria-labelledby="pricing-configurator-title">
+    <section id="testimonials" className="mt-7 scroll-mt-28 border-t border-wp-line/85 pt-6" aria-labelledby="pricing-configurator-title">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-12">
         <div>
           <h2 id="pricing-configurator-title" className="text-xl font-medium tracking-tight">Personalise your quote</h2>
           <div className="mt-4 divide-y divide-white/10">
             <label className="flex cursor-pointer items-start gap-3 py-3">
-              <input type="checkbox" checked={founding} onChange={e=>setFounding(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#8c87ff]"/>
+              <input type="checkbox" checked={founding} onChange={e=>setFounding(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#3987ff]"/>
               <span><strong className="block text-sm font-medium">Founding client discount · 20%</strong><span className="mt-1 block text-xs leading-relaxed text-wp-muted">For an honest review after launch. Limited places · Priority build if approved.</span></span>
             </label>
             <div id="care-plan" className="scroll-mt-28 py-3">
               <label className="flex cursor-pointer items-start gap-3">
-                <input type="checkbox" checked={care} onChange={e=>setCare(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#8c87ff]"/>
+                <input type="checkbox" checked={care} onChange={e=>setCare(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#3987ff]"/>
                 <span><strong className="block text-sm font-medium">Website care · {monthly}/mo</strong><span className="mt-1 block text-xs leading-relaxed text-wp-muted">Daily backups, updates and support. Cancel with 30 days’ written notice.</span></span>
               </label>
               <details className="ml-8 mt-2 text-xs text-wp-muted"><summary className="cursor-pointer text-wp-accent">See all 6 benefits</summary><ul className="mt-3 list-disc space-y-1 pl-4">{benefits.map(item=><li key={item}>{item}</li>)}</ul><button type="button" onClick={openCalendly} className="mt-3 text-wp-accent underline">Book standalone care ↗</button></details>
             </div>
           </div>
         </div>
-        <div className="min-w-0 lg:border-l lg:border-white/10 lg:pl-10" aria-live="polite" aria-atomic="true">
+        <div className="min-w-0 lg:border-l lg:border-wp-line/70 lg:pl-10" aria-live="polite" aria-atomic="true">
           <p className="text-sm text-wp-muted">Estimated one-time investment</p>
           <p key={total} className="wp-currency-value mt-2 text-[clamp(2.7rem,5vw,4.4rem)] font-medium leading-none tracking-[-.05em] text-white">{money(total)}</p>
           <p className="mt-3 text-sm text-wp-muted">{plan.name} build · {founding?"Includes "+money(discount)+" conditional discount":"Base price "+money(base)}</p>

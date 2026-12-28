@@ -626,36 +626,27 @@ model-viewer::part(default-progress-bar) { display: none !important; }
   .wp-legal-main { background: #fff !important; color-scheme: light; }
 }
 
-/* Contact and Pricing only: luminous indigo glass, without changing the shared site theme. */
+/* Contact and Pricing inherit Midnight Sapphire; retain the interactive glass and orbit styling. */
 :is(#contact,#pricing).wp-aurora {
-  --wp-page:#090810;
-  --wp-surface:#16142b;
-  --wp-raised:#242047;
-  --wp-line:#ffffff22;
-  --wp-ink:#f8f7ff;
-  --wp-muted:#bab7ce;
-  --wp-accent:#b0b5ff;
-  --wp-electric:#8c87ff;
-  --wp-action:#5144c9;
   background:
-    radial-gradient(ellipse at 15% 28%,#2b1b9d60 0%,transparent 43%),
-    radial-gradient(ellipse at 89% 42%,#3225b56b 0%,transparent 42%),
-    radial-gradient(ellipse at 54% 58%,#5140a328 0%,transparent 52%),
-    #08070e;
+    radial-gradient(ellipse at 15% 28%,#15386b60 0%,transparent 43%),
+    radial-gradient(ellipse at 89% 42%,#174b8a6b 0%,transparent 42%),
+    radial-gradient(ellipse at 54% 58%,#23477428 0%,transparent 52%),
+    var(--wp-page);
 }
 #contact.wp-aurora-contact { background:
-    radial-gradient(ellipse at 16% 28%,#3921d69c,transparent 38%),
-    radial-gradient(ellipse at 83% 46%,#3826d38a,transparent 43%),
-    radial-gradient(ellipse at 44% 60%,#6652d443,transparent 48%),#08070e;
+    radial-gradient(ellipse at 16% 28%,#1a41729c,transparent 38%),
+    radial-gradient(ellipse at 83% 46%,#174b8a8a,transparent 43%),
+    radial-gradient(ellipse at 44% 60%,#315a9043,transparent 48%),var(--wp-page);
 }
 .wp-aurora-glass {
   isolation:isolate;
-  border:1px solid #b8b4ff32;
+  border:1px solid var(--wp-line);
   border-radius:24px;
   background:
-    radial-gradient(ellipse at 15% 90%,#7864e94a 0%,transparent 56%),
-    radial-gradient(ellipse at 80% 8%,#c1bbff2e 0%,transparent 58%),
-    linear-gradient(132deg,#a39cf416,#302b552e 52%,#0e0c1b8c);
+    radial-gradient(ellipse at 15% 90%,#3987ff29 0%,transparent 56%),
+    radial-gradient(ellipse at 80% 8%,#69aaff20 0%,transparent 58%),
+    linear-gradient(132deg,#69aaff16,#233a592e 52%,#0b15258c);
   box-shadow:inset 0 1px 0 #fff1,0 28px 85px -35px #000a;
   backdrop-filter:blur(22px);
 }
@@ -664,17 +655,17 @@ model-viewer::part(default-progress-bar) { display: none !important; }
   position:absolute;
   inset:5% -10% 0;
   z-index:-1;
-  background:radial-gradient(ellipse at 25% 46%,#6d4eff45,transparent 45%),radial-gradient(ellipse at 80% 40%,#4058e64a,transparent 40%);
+  background:radial-gradient(ellipse at 25% 46%,#3987ff45,transparent 45%),radial-gradient(ellipse at 80% 40%,#1858dc4a,transparent 40%);
   filter:blur(24px);
 }
 .wp-aurora .wp-currency-picker {
-  background:#0d0b1a55;
-  border-color:#ffffff18;
+  background:#111d3280;
+  border-color:var(--wp-line);
   border-radius:12px;
   box-shadow:none;
 }
-.wp-aurora .wp-currency-label select {background:#17142b;border-color:#ffffff25;color:#f8f7ff;}
-.wp-aurora [class*="bg-wp-action"]:not(:disabled):hover {background-color:#6759e6;}
+.wp-aurora .wp-currency-label select {background:var(--wp-raised);border-color:var(--wp-line);color:var(--wp-ink);}
+.wp-aurora [class*="bg-wp-action"]:not(:disabled):hover {background-color:#1848c4;}
 @media(prefers-reduced-motion:no-preference){
   .wp-aurora-orbit {animation:wpAuroraDrift 16s ease-in-out infinite alternate;}
   @keyframes wpAuroraDrift {from{transform:translate3d(-2%,1%,0) scale(.98);opacity:.7}to{transform:translate3d(2%,-2%,0) scale(1.04);opacity:1}}

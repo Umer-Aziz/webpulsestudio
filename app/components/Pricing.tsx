@@ -118,7 +118,7 @@ const aiPreviews = [
 ];
 const primary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-wp-action px-5 py-3 text-sm font-bold text-white shadow-[0_6px_20px_#0647ed36] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wp-accent";
 const secondary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-wp-line/90 bg-wp-surface/80 px-4 py-2 text-sm font-bold text-wp-ink shadow-sm transition-colors hover:bg-wp-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wp-accent";
-const panel = "min-w-0 border-t border-white/10 py-5";
+const panel = "min-w-0 border-t border-wp-line/70 py-5";
 function PreviewCarousel({ items, ai }: { items: {src:string;name:string}[]; ai:boolean }) {
   const [index,setIndex]=useState(0);
   const [paused,setPaused]=useState(false);
@@ -135,7 +135,7 @@ function PreviewCarousel({ items, ai }: { items: {src:string;name:string}[]; ai:
   useEffect(()=>{if(!autoplay)return;const timer=window.setTimeout(()=>{if(!document.hidden)setIndex(v=>(v+1)%items.length);},AUTO_SLIDE_MS);return()=>window.clearTimeout(timer);},[index,autoplay,items.length]);
   function move(e:PointerEvent<HTMLDivElement>){if(reduced||e.pointerType!=="mouse")return;const bounds=e.currentTarget.getBoundingClientRect();rx.set((.5-(e.clientY-bounds.top)/bounds.height)*5);ry.set(((e.clientX-bounds.left)/bounds.width-.5)*5);}
   return <div ref={region} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocused(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}} className="relative flex min-w-0 flex-col overflow-hidden py-3 sm:py-5">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,#7469ff38,transparent_68%)]"/>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,#3987ff38,transparent_68%)]"/>
     <div className="relative mb-3 flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-bold uppercase tracking-widest text-wp-accent">{ai?"AI capability preview":"Design concept preview"}</span><span className="flex items-center gap-2 text-xs font-semibold text-wp-accent"><i className={`h-2 w-2 rounded-full bg-blue-600 ${autoplay?"wp-price-pulse":""}`}/>{autoplay?"Auto showcase":"Preview"}</span></div>
     <div onPointerMove={move} onPointerLeave={()=>{rx.set(0);ry.set(0);}} className="relative flex flex-1 items-center justify-center py-3" style={{perspective:1100}}>
       <motion.div style={{rotateX,rotateY}} className="w-full max-w-[620px] rounded-xl border border-wp-line bg-wp-surface p-1.5 shadow-[0_20px_35px_-15px_#193b687f] sm:p-2"><div className="flex h-6 items-center gap-1.5 px-1.5"><i className="h-1.5 w-1.5 rounded-full bg-wp-line"/><i className="h-1.5 w-1.5 rounded-full bg-wp-line"/><i className="h-1.5 w-1.5 rounded-full bg-wp-line"/><span className="mx-auto h-2 w-1/3 rounded-full bg-wp-surface"/></div><div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-wp-page"><AnimatePresence initial={false} mode="sync"><motion.div key={item.src} initial={reduced?false:{opacity:0,x:14}} animate={{opacity:1,x:0}} exit={{opacity:0,x:reduced?0:-14}} transition={{duration:reduced?0:.42,ease:[.22,1,.36,1]}} className="absolute inset-0"><Image src={item.src} alt={`${item.name} illustrative concept`} fill unoptimized sizes="(max-width: 768px) 90vw, 450px" className="object-contain"/></motion.div></AnimatePresence></div></motion.div>
@@ -174,22 +174,22 @@ export default function Pricing(){
       </header>
       <section className="wp-aurora-glass relative px-5 py-6 sm:p-9 lg:p-12" aria-label="Interactive pricing studio">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Pricing category">{["Website packages","AI & automation"].map((label,i)=><button key={label} type="button" aria-pressed={ai===(i===1)} onClick={()=>chooseCategory(i===1)} className={`min-h-11 rounded-full px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-wp-accent ${ai===(i===1)?"border border-[#c4b5fd]/50 bg-[#a5a0ff]/15 text-white":"border border-transparent text-wp-muted hover:text-wp-ink"}`}>{label}</button>)}</div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Pricing category">{["Website packages","AI & automation"].map((label,i)=><button key={label} type="button" aria-pressed={ai===(i===1)} onClick={()=>chooseCategory(i===1)} className={`min-h-11 rounded-full px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-wp-accent ${ai===(i===1)?"border border-[#69aaff]/50 bg-[#3987ff]/15 text-white":"border border-transparent text-wp-muted hover:text-wp-ink"}`}>{label}</button>)}</div>
           <button type="button" onClick={openCalendly} className="text-sm text-wp-accent hover:underline">Book a strategy call ↗</button>
         </div>
-        <div className="mt-7 border-y border-white/10">
+        <div className="mt-7 border-y border-wp-line/70">
           <div role="group" aria-label="Choose a package" className="grid grid-cols-1 sm:grid-cols-3">
             {list.map((plan,i)=><button type="button" key={plan.name} aria-pressed={selected===i} onClick={()=>setChoice(i)} className={`relative min-w-0 px-3 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-wp-accent sm:px-5 sm:py-6 ${selected===i?"bg-white/[.055] text-white":"text-wp-muted hover:bg-white/[.025]"}`}>
               <span className="block text-lg font-medium leading-tight sm:text-xl">{plan.name}</span>
               <span className="mt-1 block text-sm text-wp-accent"><PriceText text={plan.price}/>{plan.popular&&<span className="ml-2 text-xs text-wp-muted">· Most popular</span>}</span>
-              {selected===i&&<motion.span layoutId="wp-price-selected" transition={{duration:reduced?0:.35}} className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#776bff] to-[#c0bbff]"/>}
+              {selected===i&&<motion.span layoutId="wp-price-selected" transition={{duration:reduced?0:.35}} className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#3987ff] to-[#93c5fd]"/>}
             </button>)}
           </div>
         </div>
-        <details className="my-6 border-b border-white/10 pb-4">
+        <details className="my-6 border-b border-wp-line/70 pb-4">
           <summary className="cursor-pointer text-sm font-medium text-wp-accent">Need help choosing? Find your ideal package ↗</summary>
           <h2 className="mt-4 text-base font-medium">{ai?"What would you like to automate?":"What’s your main website goal?"}</h2>
-          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Project goals">{options.map((label,i)=><button key={label} type="button" aria-pressed={goal===i} onClick={()=>chooseGoal(i)} className={`min-h-11 rounded-full border px-4 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-wp-accent ${goal===i?"border-[#c4b5fd]/60 bg-white/10 text-white":"border-white/15 text-wp-muted hover:text-white"}`}>{goal===i?"✓ ":""}{label}</button>)}</div>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Project goals">{options.map((label,i)=><button key={label} type="button" aria-pressed={goal===i} onClick={()=>chooseGoal(i)} className={`min-h-11 rounded-full border px-4 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-wp-accent ${goal===i?"border-[#69aaff]/60 bg-white/10 text-white":"border-wp-line/85 text-wp-muted hover:text-white"}`}>{goal===i?"✓ ":""}{label}</button>)}</div>
           {goal!==null&&<p aria-live="polite" className="mt-3 text-sm text-wp-accent">{recommendation===null?"Tell us about your goals and we’ll suggest a tailored AI solution.":`Suggested starting point: ${list[recommendation].name}.`}</p>}
         </details>
         <AnimatePresence mode="wait" initial={false}><motion.div key={featured.name} initial={reduced?false:{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:reduced?0:-12}} transition={{duration:reduced?0:.24,ease:[.22,1,.36,1]}} className="grid min-w-0 items-center gap-5 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] lg:gap-12">
@@ -199,11 +199,11 @@ export default function Pricing(){
             <p className={`mt-5 font-medium leading-none tracking-[-.055em] text-wp-ink ${ai?"text-4xl sm:text-5xl":"text-[clamp(3.6rem,7vw,6.5rem)]"}`}><PriceText text={featured.price} animate/></p>
             <p className="mt-2 text-sm text-wp-muted">{ai?"Scope, hosting, API usage and ongoing support agreed separately.":"One-time project fee · Typical delivery "+featured.timeline}</p>
             <p className="mt-5 text-sm font-medium">{featured.idealFor}</p>
-            <ul className="mt-5 grid gap-x-5 gap-y-3 border-t border-white/10 pt-5 text-sm text-wp-muted sm:grid-cols-2">{featured.features.map(feature=><li key={feature} className="flex gap-2"><span className="shrink-0 text-wp-accent">✓</span>{feature}</li>)}</ul>
+            <ul className="mt-5 grid gap-x-5 gap-y-3 border-t border-wp-line/70 pt-5 text-sm text-wp-muted sm:grid-cols-2">{featured.features.map(feature=><li key={feature} className="flex gap-2"><span className="shrink-0 text-wp-accent">✓</span>{feature}</li>)}</ul>
           </div>
           <PreviewCarousel key={featured.name} items={previews} ai={ai}/>
         </motion.div></AnimatePresence>
-        {!ai?<QuoteReceipt plans={plans} selected={selected} select={setChoice} care={care} setCare={setCare} founding={founding} setFounding={setFounding}/>:<div id="testimonials" className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6"><p className="max-w-lg text-sm text-wp-muted">Founding clients get 20% off for an honest review after launch. Limited availability. <Link href="/contact" className="text-wp-accent underline">Ask about priority builds ↗</Link></p><Link href={{pathname:"/contact",query:{quote},hash:"project-enquiry"}} className={primary}>Build my project ↗</Link></div>}
+        {!ai?<QuoteReceipt plans={plans} selected={selected} select={setChoice} care={care} setCare={setCare} founding={founding} setFounding={setFounding}/>:<div id="testimonials" className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-wp-line/70 pt-6"><p className="max-w-lg text-sm text-wp-muted">Founding clients get 20% off for an honest review after launch. Limited availability. <Link href="/contact" className="text-wp-accent underline">Ask about priority builds ↗</Link></p><Link href={{pathname:"/contact",query:{quote},hash:"project-enquiry"}} className={primary}>Build my project ↗</Link></div>}
       </section>
       <PlanComparison list={list} selected={selected} ai={ai} expanded={expanded} onToggle={()=>setExpanded(v=>!v)} onSelect={setChoice}/>
       {!ai&&<div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-wp-muted">{[...trustPoints.map(t=>t.label),...includedForAll].map(label=><span key={label}>✓ {label}</span>)}</div>}
