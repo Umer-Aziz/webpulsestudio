@@ -173,6 +173,12 @@ export default function Pricing(){
         <div className="w-full max-w-sm"><CurrencyPicker compact/></div>
       </header>
       <section className="wp-aurora-glass relative px-5 py-6 sm:p-9 lg:p-12" aria-label="Interactive pricing studio">
+        <div className="wp-studio-scenery wp-pricing-scenery" aria-hidden="true">
+          <div className="wp-pricing-orbital"/>
+          <div className="wp-pricing-stack">
+            {[0,1,2].map(index=><i key={index} data-active={selected===index}/>)}
+          </div>
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Pricing category">{["Website packages","AI & automation"].map((label,i)=><button key={label} type="button" aria-pressed={ai===(i===1)} onClick={()=>chooseCategory(i===1)} className={`min-h-11 rounded-full px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-wp-accent ${ai===(i===1)?"border border-[#69aaff]/50 bg-[#3987ff]/15 text-white":"border border-transparent text-wp-muted hover:text-wp-ink"}`}>{label}</button>)}</div>
           <button type="button" onClick={openCalendly} className="text-sm text-wp-accent hover:underline">Book a strategy call ↗</button>

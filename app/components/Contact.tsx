@@ -148,6 +148,14 @@ export default function Contact(){
             <span className="shrink-0 text-xs font-medium tabular-nums text-wp-muted">{status==="success"?"Complete":`Question ${step+1} of ${questions.length}`}</span>
           </div>
           <div className="wp-aurora-glass relative">
+            <div className="wp-studio-scenery wp-contact-scenery" aria-hidden="true">
+              <div className="wp-contact-plates" style={{transform:`translate3d(${step*-4}px,${step*3}px,0) rotate(${step*.8}deg)`}}>
+                <i/><i/>
+              </div>
+              <div className="wp-contact-ribbon-track" style={{transform:`translate3d(${step*-3}px,0,0) rotate(${step*1.5}deg)`}}>
+                <i className="wp-contact-ribbon"/>
+              </div>
+            </div>
             <div className="absolute inset-x-0 top-0 h-[2px] overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Project enquiry progress" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={status==="success"?questions.length:step+1}><motion.div initial={false} animate={{scaleX:(step+1)/questions.length}} transition={{duration:reduced?0:.4,ease}} className="h-full origin-left rounded-full bg-gradient-to-r from-[#3987ff] to-[#93c5fd]"/></div>
             <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-6 sm:px-10 sm:pt-9 lg:px-14">
               <span className="text-xs font-medium uppercase tracking-[.15em] text-wp-muted">Project brief</span>
