@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { CurrencyPicker, PriceText, useCurrency } from "./CurrencyProvider";
 import { openCalendly } from "@/app/lib/calendly";
+import { mountContactRibbon } from "@/app/lib/contact-ribbon";
 
 const services = ["Website design", "AI & Automation", "Both", "Not sure yet"];
 const businessTypes = ["Trades & Construction","Health & Wellness","Restaurant & Hospitality","Professional Services","Retail & E-commerce","Beauty & Hair","Fitness & Sport","Education & Training","Other"];
@@ -41,6 +42,13 @@ export default function Contact(){
   const {format}=useCurrency();
   const reduced=useReducedMotion();
   const [step,setStep]=useState(0);
+  const ribbonCanvas=useRef<HTMLCanvasElement>(null);
+  const ribbonStep=useRef(0);
+  useEffect(()=>{ribbonStep.current=step;},[step]);
+  useEffect(()=>{
+    const canvas=ribbonCanvas.current;
+    if(canvas)return mountContactRibbon(canvas,()=>ribbonStep.current);
+  },[]);
   const [direction,setDirection]=useState(1);
   const [service,setService]=useState("");
   const [budget,setBudget]=useState("");
@@ -132,11 +140,11 @@ export default function Contact(){
   const review=[["Service",service,0],["Industry",fields.businessType,1],["Package",fields.plan,2],["Budget",format(budget),3],["Launch",timeline,4],["Project",fields.message,5],["Name",fields.name,6],["Email",fields.email,7],["Phone",fields.phone||"Not provided",8]] as const;
   return <section id="contact" data-nav-theme="dark" data-static-headings="true" className="wp-aurora wp-aurora-contact relative isolate overflow-clip px-4 pb-10 pt-24 text-wp-ink sm:px-8 lg:pt-28">
     <div className="mx-auto max-w-[1440px]">
+      <div className="wp-contact-liquid-art" aria-hidden="true"><canvas ref={ribbonCanvas}/></div>
       <header className="relative mx-auto mb-8 flex max-w-[1120px] flex-wrap items-center justify-between gap-4 lg:mb-12">
         <div><h1 className="text-2xl font-medium tracking-[-.035em] sm:text-3xl">Let’s build your next move.</h1><p className="mt-2 text-sm text-wp-muted">A few questions. A proposal tailored to your business.</p></div>
       </header>
       <section id="project-enquiry" aria-label="Interactive project builder" className="relative mx-auto max-w-[1120px]">
-        <div className="wp-aurora-orbit" aria-hidden="true" />
         <div className="relative mx-auto">
           <div className="mb-5 flex items-center justify-between gap-4 px-1">
             <div className="flex min-w-0 items-center gap-3">
@@ -148,14 +156,6 @@ export default function Contact(){
             <span className="shrink-0 text-xs font-medium tabular-nums text-wp-muted">{status==="success"?"Complete":`Question ${step+1} of ${questions.length}`}</span>
           </div>
           <div className="wp-aurora-glass relative">
-            <div className="wp-studio-scenery wp-contact-scenery" aria-hidden="true">
-              <div className="wp-contact-plates" style={{transform:`translate3d(${step*-4}px,${step*3}px,0) rotate(${step*.8}deg)`}}>
-                <i/><i/>
-              </div>
-              <div className="wp-contact-ribbon-track" style={{transform:`translate3d(${step*-3}px,0,0) rotate(${step*1.5}deg)`}}>
-                <i className="wp-contact-ribbon"/>
-              </div>
-            </div>
             <div className="absolute inset-x-0 top-0 h-[2px] overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Project enquiry progress" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={status==="success"?questions.length:step+1}><motion.div initial={false} animate={{scaleX:(step+1)/questions.length}} transition={{duration:reduced?0:.4,ease}} className="h-full origin-left rounded-full bg-gradient-to-r from-[#3987ff] to-[#93c5fd]"/></div>
             <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-6 sm:px-10 sm:pt-9 lg:px-14">
               <span className="text-xs font-medium uppercase tracking-[.15em] text-wp-muted">Project brief</span>
