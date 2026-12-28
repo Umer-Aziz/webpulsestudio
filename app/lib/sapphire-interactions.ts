@@ -161,7 +161,7 @@ export function mountSapphireInteractions(layer: HTMLDivElement) {
       const dt=Math.max(4,Math.min(32,now-lastMotion));
       const vx=dx*30/dt,vy=dy*30/dt;
       const length=Math.hypot(vx,vy);
-      const cap=Math.min(1,12/length);
+      const cap=Math.min(1,16/length);
       trailX=vx*cap;trailY=vy*cap;
       lastMotion=now;
     }
@@ -172,7 +172,7 @@ export function mountSapphireInteractions(layer: HTMLDivElement) {
       html.setAttribute("data-wp-halo","on");
     }
     dot!.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";
-    // Dot stays at the true click position; the halo trails by at most 12px.
+    // Dot stays at the true click position; the halo trails by at most 16px.
     placeRing();
     updateTarget(event.target);
     spotDirty=true;
