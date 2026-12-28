@@ -1,5 +1,7 @@
 "use client";
 
+import { AUTO_SLIDE_MS } from "../lib/autoSlide";
+
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import Link from "next/link";
@@ -70,7 +72,7 @@ const faqSchema = {
 
 const categories = ["All", "Projects", "Pricing", "Design", "Support"] as const;
 type Filter = (typeof categories)[number];
-const AUTO_MS = 3000;
+const AUTO_MS = AUTO_SLIDE_MS;
 const ease = [0.22, 1, 0.36, 1] as const;
 const panel = "rounded-[26px] border border-wp-line/90 bg-wp-surface/65 shadow-[0_16px_40px_-30px_#315a90] sm:rounded-[32px]";
 const primary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-wp-action px-5 py-3 text-sm font-bold text-white shadow-[0_8px_22px_#0647ed30] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wp-accent";
@@ -307,7 +309,7 @@ export default function FAQ() {
         @keyframes wpFaqBlink{0%,100%{opacity:1}50%{opacity:.4}}
         @keyframes wpFaqProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
         .wp-faq-blink{animation:wpFaqBlink 1.5s ease-in-out infinite}
-        .wp-faq-progress{animation:wpFaqProgress 3s linear both}
+        .wp-faq-progress{animation:wpFaqProgress ${AUTO_SLIDE_MS}ms linear both}
         @media(prefers-reduced-motion:reduce){.wp-faq-blink,.wp-faq-progress{animation:none!important}}
         #faq input[type=search]::-webkit-search-cancel-button{appearance:none}
       `}</style>

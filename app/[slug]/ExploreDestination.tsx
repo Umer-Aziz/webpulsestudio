@@ -147,7 +147,7 @@ export default function ExploreDestination({
             <p>Explore independent website concepts and their visual identities. Select a design to open the full preview.</p>
             <Link href="/portfolio" className={s.textLink}>Explore our portfolio <Arrow/></Link>
           </div>
-          <div className={f.galleryWrap}><ProjectGallery key={slug} projects={feature.gallery.map(projectFor)} intervalMs={3000} pauseOnHover={false}/></div>
+          <div className={f.galleryWrap}><ProjectGallery key={slug} projects={feature.gallery.map(projectFor)} pauseOnHover={false}/></div>
         </section>
 
         <section

@@ -1,5 +1,7 @@
 "use client";
 
+import { AUTO_SLIDE_MS } from "../lib/autoSlide";
+
 import Image from "next/image";
 import { MotionLink } from "./MotionLink";
 import ConceptCarousel from "./ConceptCarousel";
@@ -28,7 +30,7 @@ function CinematicLens() {
   const playing = visible && pageVisible && !reduced && !paused;
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setInterval(() => setIndex(i => (i + 1) % projectionProjects.length), 4000);
+    const timer = window.setInterval(() => setIndex(i => (i + 1) % projectionProjects.length), AUTO_SLIDE_MS);
     return () => window.clearInterval(timer);
   }, [playing]);
 

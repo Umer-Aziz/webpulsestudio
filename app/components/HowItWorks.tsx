@@ -1,5 +1,7 @@
 "use client";
 
+import { AUTO_SLIDE_MS } from "../lib/autoSlide";
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useInView, useReducedMotion } from "framer-motion";
@@ -51,7 +53,7 @@ export default function HowItWorks() {
     if (!playing || !visible) return;
     const interval = window.setInterval(() => {
       if (!document.hidden) setSelected(i => (i + 1) % stages.length);
-    }, 4000);
+    }, AUTO_SLIDE_MS);
     return () => window.clearInterval(interval);
   }, [playing, visible]);
 

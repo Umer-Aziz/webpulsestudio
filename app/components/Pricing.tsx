@@ -1,5 +1,7 @@
 "use client";
 
+import { AUTO_SLIDE_MS } from "../lib/autoSlide";
+
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import QuoteReceipt from "./QuoteReceipt";
 import Link from "next/link";
@@ -130,7 +132,7 @@ function PreviewCarousel({ items, ai }: { items: {src:string;name:string}[]; ai:
   const autoplay=visible&&pageVisible&&!paused&&!focused&&!reduced;
   const item=items[index];
   useEffect(()=>{const sync=()=>setPageVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync);},[]);
-  useEffect(()=>{if(!autoplay)return;const timer=window.setTimeout(()=>{if(!document.hidden)setIndex(v=>(v+1)%items.length);},3000);return()=>window.clearTimeout(timer);},[index,autoplay,items.length]);
+  useEffect(()=>{if(!autoplay)return;const timer=window.setTimeout(()=>{if(!document.hidden)setIndex(v=>(v+1)%items.length);},AUTO_SLIDE_MS);return()=>window.clearTimeout(timer);},[index,autoplay,items.length]);
   function move(e:PointerEvent<HTMLDivElement>){if(reduced||e.pointerType!=="mouse")return;const bounds=e.currentTarget.getBoundingClientRect();rx.set((.5-(e.clientY-bounds.top)/bounds.height)*5);ry.set(((e.clientX-bounds.left)/bounds.width-.5)*5);}
   return <div ref={region} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocused(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}} className="relative flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-wp-line/90 bg-gradient-to-br from-wp-surface via-wp-raised to-wp-raised p-4 sm:p-5">
     <div aria-hidden="true" className="pointer-events-none absolute -bottom-[35%] -right-[18%] h-[100%] w-[70%] -rotate-[25deg] rounded-[24px] border border-wp-line/50 bg-gradient-to-br from-wp-surface/45 to-blue-500/20"/>
@@ -139,7 +141,7 @@ function PreviewCarousel({ items, ai }: { items: {src:string;name:string}[]; ai:
       <motion.div style={{rotateX,rotateY}} className="w-full max-w-[490px] rounded-xl border border-wp-line bg-wp-surface p-1.5 shadow-[0_20px_35px_-15px_#193b687f] sm:p-2"><div className="flex h-6 items-center gap-1.5 px-1.5"><i className="h-1.5 w-1.5 rounded-full bg-wp-line"/><i className="h-1.5 w-1.5 rounded-full bg-wp-line"/><i className="h-1.5 w-1.5 rounded-full bg-wp-line"/><span className="mx-auto h-2 w-1/3 rounded-full bg-wp-surface"/></div><div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-wp-page"><AnimatePresence initial={false} mode="sync"><motion.div key={item.src} initial={reduced?false:{opacity:0,x:14}} animate={{opacity:1,x:0}} exit={{opacity:0,x:reduced?0:-14}} transition={{duration:reduced?0:.42,ease:[.22,1,.36,1]}} className="absolute inset-0"><Image src={item.src} alt={`${item.name} illustrative concept`} fill unoptimized sizes="(max-width: 768px) 90vw, 450px" className="object-contain"/></motion.div></AnimatePresence></div></motion.div>
     </div>
     <div className="relative mt-2 flex flex-wrap items-center justify-between gap-2"><div><p className="text-sm font-bold text-wp-ink">{item.name}</p><p className="text-xs text-wp-muted">Illustrative concept · {index+1} / {items.length}</p></div><div className="flex gap-1.5"><button type="button" aria-label="Previous preview" onClick={()=>setIndex(v=>(v+items.length-1)%items.length)} className={secondary}>←</button><button type="button" aria-label={reduced?"Autoplay disabled by reduced-motion preference":paused?"Resume previews":"Pause previews"} aria-pressed={paused||!!reduced} disabled={!!reduced} onClick={()=>setPaused(v=>!v)} className={`${secondary} disabled:opacity-50`}>{paused||reduced?"▶":"Ⅱ"}</button><button type="button" aria-label="Next preview" onClick={()=>setIndex(v=>(v+1)%items.length)} className={primary}>→</button></div></div>
-    <div className="relative mt-2 flex gap-1.5">{items.map((preview,i)=><button key={preview.src} type="button" aria-label={`Show ${preview.name}`} aria-current={i===index?"true":undefined} onClick={()=>setIndex(i)} className="flex-1 py-2 focus-visible:outline-2 focus-visible:outline-wp-accent"><span className="relative block h-1 overflow-hidden rounded-full bg-wp-surface/75">{i===index&&<motion.span key={`${index}-${autoplay}`} initial={{width:autoplay?"0%":"100%"}} animate={{width:"100%"}} transition={{duration:autoplay?3:0,ease:"linear"}} className="absolute inset-y-0 left-0 rounded-full bg-wp-action"/>}</span></button>)}</div>
+    <div className="relative mt-2 flex gap-1.5">{items.map((preview,i)=><button key={preview.src} type="button" aria-label={`Show ${preview.name}`} aria-current={i===index?"true":undefined} onClick={()=>setIndex(i)} className="flex-1 py-2 focus-visible:outline-2 focus-visible:outline-wp-accent"><span className="relative block h-1 overflow-hidden rounded-full bg-wp-surface/75">{i===index&&<motion.span key={`${index}-${autoplay}`} initial={{width:autoplay?"0%":"100%"}} animate={{width:"100%"}} transition={{duration:autoplay?AUTO_SLIDE_MS/1000:0,ease:"linear"}} className="absolute inset-y-0 left-0 rounded-full bg-wp-action"/>}</span></button>)}</div>
   </div>;
 }
 

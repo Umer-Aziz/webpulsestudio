@@ -1,4 +1,6 @@
 "use client";
+
+import { AUTO_SLIDE_MS } from "../lib/autoSlide";
 import HeroWelcome from "./HeroWelcome";
 import { useRef, useState, useEffect } from "react";
 
@@ -150,7 +152,7 @@ const services: Service[] = [
 ];
 
 
-const SERVICE_DURATION_SECONDS = 8;
+const SERVICE_DURATION_SECONDS = AUTO_SLIDE_MS / 1000;
 
 export default function Services(){
  const reduced=useReducedMotion();

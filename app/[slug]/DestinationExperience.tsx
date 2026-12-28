@@ -1,14 +1,16 @@
 "use client";
 
+import { AUTO_SLIDE_MS } from "../lib/autoSlide";
+
 import Image from "next/image";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type CSSProperties } from "react";
 import type { Project } from "./showcase";
 import m from "./LocalSearch.module.css";
 import c from "./CareOrbit.module.css";
 import f from "./family.module.css";
 
 type Step = { label: string; title: string; description: string; icon: "search" | "web" | "calendar" | "check" | "pin" | "phone" | "shield" | "refresh" | "backup" | "activity" };
-const ROTATION_MS = 3000;
+const ROTATION_MS = AUTO_SLIDE_MS;
 const wrapIndex = (index: number, delta: number, count: number) => (index + delta + count) % count;
 const cityArt: Record<string, {name: string; theme: string; focus: string}> = {
   "web-design-leeds": {name:"Leeds",theme:"leeds",focus:"Architecture & professional services"},
@@ -205,7 +207,7 @@ function InteractiveScene({slug,project}: {slug:string;project:Project}) {
   const move=(delta:number)=>setIndex(i=>wrapIndex(i,delta,steps.length));
   const keyNav=(e:KeyboardEvent<HTMLDivElement>)=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}};
 
-  return <div ref={root} className={f.interactive} data-playing={playing} role="region" aria-label="Illustrative customer journey" aria-roledescription="carousel" onKeyDown={keyNav} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocus(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}}>
+  return <div ref={root} style={{"--auto-slide-duration": `${ROTATION_MS}ms`} as CSSProperties} className={f.interactive} data-playing={playing} role="region" aria-label="Illustrative customer journey" aria-roledescription="carousel" onKeyDown={keyNav} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocus(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}}>
     <div className={f.sceneHeader}><span>Customer journey</span><span>Illustrative demo</span></div>
     <JourneyScene step={step} index={index} project={project}/>
     <div className={f.stepCopy}><div className={f.stepTextStack}>{steps.map((item,i)=><div key={item.label} data-active={i===index} aria-hidden={i!==index} className={f.stepText}><h3>{item.title}</h3><p>{item.description}</p></div>)}</div></div>

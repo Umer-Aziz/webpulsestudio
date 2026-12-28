@@ -1,5 +1,7 @@
 "use client";
 
+import { AUTO_SLIDE_MS } from "../lib/autoSlide";
+
 import {
   useCallback,
   useEffect,
@@ -33,7 +35,7 @@ function Arrow({ back = false }: { back?: boolean }) {
   );
 }
 
-export default function ProjectGallery({ projects, intervalMs = 5000, pauseOnHover = true }: { projects: Project[]; intervalMs?: number; pauseOnHover?: boolean }) {
+export default function ProjectGallery({ projects, intervalMs = AUTO_SLIDE_MS, pauseOnHover = false }: { projects: Project[]; intervalMs?: number; pauseOnHover?: boolean }) {
   const [{ index, direction }, setSlide] = useState({ index: 0, direction: 0 });
   const [paused, setPaused] = useState(false);
   const [touching, setTouching] = useState(false);

@@ -1,11 +1,13 @@
 "use client";
 
+import { AUTO_SLIDE_MS } from "../lib/autoSlide";
+
 import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { MotionLink } from "./MotionLink";
 
-const AUTO_MS = 3000;
+const AUTO_MS = AUTO_SLIDE_MS;
 const ease = [0.22, 1, 0.36, 1] as const;
 const surface = "rounded-[26px] border border-wp-line/90 bg-wp-surface/65 shadow-[0_12px_35px_-24px_#33557b] sm:rounded-[32px]";
 const primary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-wp-action px-5 py-3 text-sm font-bold text-white shadow-[0_8px_22px_#0647ed30] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wp-accent";
@@ -232,7 +234,7 @@ export default function About() {
       @keyframes wpAboutProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
       @keyframes wpAboutSignal{0%,100%{opacity:.45}50%{opacity:1}}
       .wp-about-pulse{animation:wpAboutPulse 1.8s ease-in-out infinite}
-      .wp-about-progress{animation:wpAboutProgress 3s linear both}
+      .wp-about-progress{animation:wpAboutProgress ${AUTO_SLIDE_MS}ms linear both}
       .wp-about-signal{animation:wpAboutSignal 1.3s ease-in-out infinite}
       @media(prefers-reduced-motion:reduce){.wp-about-pulse,.wp-about-progress,.wp-about-signal{animation:none!important}}
     `}</style>

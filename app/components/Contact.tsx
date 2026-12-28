@@ -1,5 +1,7 @@
 "use client";
 
+import { AUTO_SLIDE_MS } from "../lib/autoSlide";
+
 import { useEffect, useRef, useState, type FormEvent, type RefObject } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { CurrencyPicker, PriceText, useCurrency } from "./CurrencyProvider";
@@ -64,7 +66,7 @@ const services: {value:string;description:string;icon:Glyph}[] = [
 const budgets = ["£499–£999","£1,000–£2,000","£2,000+","Not sure yet"];
 const titles = ["What are we building?","What is your estimated budget?","Let’s get to know you."];
 const stepNames = ["Project","Budget","Your details"];
-const AUTO_MS = 3000;
+const AUTO_MS = AUTO_SLIDE_MS;
 const ease = [0.22,1,0.36,1] as const;
 const surface = "rounded-[26px] border border-wp-line/90 bg-wp-surface/70 shadow-[0_16px_40px_-28px_#315a90] sm:rounded-[32px]";
 const primary = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-wp-action px-5 py-3 text-sm font-bold text-white shadow-[0_8px_22px_#0647ed30] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wp-accent disabled:cursor-not-allowed disabled:opacity-60";
@@ -368,7 +370,7 @@ export default function Contact() {
       @keyframes wpContactPulse{0%,100%{opacity:1}50%{opacity:.4}}
       @keyframes wpContactProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
       .wp-contact-pulse{animation:wpContactPulse 1.5s ease-in-out infinite}
-      .wp-contact-progress{animation:wpContactProgress 3s linear both}
+      .wp-contact-progress{animation:wpContactProgress ${AUTO_SLIDE_MS}ms linear both}
       @media(prefers-reduced-motion:reduce){.wp-contact-pulse,.wp-contact-progress{animation:none!important}}
     `}</style>
   </section>;

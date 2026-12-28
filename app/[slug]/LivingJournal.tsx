@@ -1,12 +1,14 @@
 "use client";
 
+import { AUTO_SLIDE_MS } from "../lib/autoSlide";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Resource } from "./BlogHub";
 import s from "./journal.module.css";
 
-const TURN_INTERVAL = 3000;
+const TURN_INTERVAL = AUTO_SLIDE_MS;
 const TURN_DURATION = 720;
 const wrapIndex = (index: number, direction: number, count: number) => (index + direction + count) % count;
 type Turn = { from: number; to: number; direction: 1 | -1 };
@@ -78,7 +80,7 @@ export default function LivingJournal({ guides }: { guides: Resource[] }) {
   },[count,motion]);
   useEffect(()=>{
     if(!playing)return;
-    // Fixed start-to-start cadence, rather than adding the page animation to the three seconds.
+    // Fixed start-to-start cadence, rather than adding the page animation to the rotation interval.
     const interval=window.setInterval(()=>begin(1),TURN_INTERVAL);
     return()=>window.clearInterval(interval);
   },[playing,begin,clock]);

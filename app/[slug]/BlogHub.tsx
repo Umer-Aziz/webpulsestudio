@@ -1,8 +1,10 @@
 "use client";
 
+import { AUTO_SLIDE_MS } from "../lib/autoSlide";
+
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent, type CSSProperties } from "react";
 import type { Project } from "./showcase";
 import ProjectGallery from "./ProjectGallery";
 import LivingJournal from "./LivingJournal";
@@ -10,7 +12,7 @@ import legacy from "./destination.module.css";
 import s from "./blog.module.css";
 
 export type Resource = { id: string; title: string; description: string; category: string; href: string; image?: Project; featured?: boolean; kind: "Guide" | "Service overview" };
-const ROTATION_MS = 3000;
+const ROTATION_MS = AUTO_SLIDE_MS;
 const nextIndex = (current: number, delta: number, count: number) => (current + delta + count) % count;
 const matchesResource = (resource: Resource, query: string, category: string) => (category === "All" || resource.category === category) && `${resource.title} ${resource.description} ${resource.category} ${resource.kind}`.toLowerCase().includes(query.trim().toLowerCase());
 
@@ -65,7 +67,7 @@ function Featured({ resources }: { resources: Resource[] }) {
   function keyNav(event: KeyboardEvent<HTMLDivElement>) { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); step(event.key === "ArrowRight" ? 1 : -1); } }
   function touchEnd(event: TouchEvent<HTMLDivElement>) { const start = touch.current; touch.current = null; if (!start) return; const point = event.changedTouches[0]; if (!point) return; const dx = point.clientX-start.x, dy=point.clientY-start.y; if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.4) step(dx<0?1:-1); }
   if (!count) return null;
-  return <div ref={root} className={s.showcase} role="region" aria-roledescription="carousel" aria-label="Featured guides" onKeyDown={keyNav}>
+  return <div ref={root} style={{"--auto-slide-duration": `${ROTATION_MS}ms`} as CSSProperties} className={s.showcase} role="region" aria-roledescription="carousel" aria-label="Featured guides" onKeyDown={keyNav}>
     <div className={s.showcaseHeader}><h2>Featured guides</h2><span className={s.live}><i data-playing={playing} />{playing?"Auto showcase":paused?"Paused":"Featured collection"}</span></div>
     <div className={s.slides} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setKeyboardFocus(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setKeyboardFocus(false);}} onTouchStart={e=>{const p=e.touches[0]; touch.current=p?{x:p.clientX,y:p.clientY}:null;}} onTouchEnd={touchEnd} onTouchCancel={()=>{touch.current=null;}}>
       {resources.map((item,i)=><div key={item.id} className={s.slide} data-active={index===i} inert={index!==i} aria-hidden={index!==i} role="group" aria-roledescription="slide" aria-label={`${i+1} of ${count}`}>
