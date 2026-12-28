@@ -150,7 +150,7 @@ export default function Contact(){
           <div className="wp-aurora-glass relative">
             <div className="wp-studio-scenery wp-contact-scenery" aria-hidden="true">
               <div className="wp-contact-plates" style={{transform:`translate3d(${step*-4}px,${step*3}px,0) rotate(${step*.8}deg)`}}>
-                <i/>
+                <i/><i/>
               </div>
               <div className="wp-contact-ribbon-track" style={{transform:`translate3d(${step*-3}px,0,0) rotate(${step*1.5}deg)`}}>
                 <i className="wp-contact-ribbon"/>

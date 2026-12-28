@@ -688,8 +688,9 @@ model-viewer::part(default-progress-bar) { display: none !important; }
   .wp-aurora-orbit{filter:blur(14px);}
 }
 
-/* Original crystal glass artwork, isolated behind the existing interactive
-   content. Transparent WebP sprites are composited with transform-only motion. */
+/* Editorial sapphire geometry: a paint-only layer inside each isolated glass panel.
+   It never participates in layout or captures clicks; the gradient mask keeps
+   the left-hand text and controls readable. No models, images or extra JS. */
 .wp-studio-scenery {
   position:absolute;
   inset:1px;
@@ -697,94 +698,113 @@ model-viewer::part(default-progress-bar) { display: none !important; }
   border-radius:inherit;
   z-index:-1;
   pointer-events:none;
-  mask-image:linear-gradient(90deg,transparent 20%,#000 64%);
+  mask-image:linear-gradient(90deg,transparent 12%,#000 62%);
 }
 .wp-pricing-scenery {max-height:720px;}
 .wp-pricing-orbital {
   position:absolute;
-  top:-46px;
-  right:-42px;
-  width:clamp(290px,35vw,470px);
-  aspect-ratio:548/503;
-  background:url('/studio/price-rings.webp') center/contain no-repeat;
-  opacity:.52;
-  transform-origin:50% 48%;
+  top:-150px;
+  right:-140px;
+  width:clamp(330px,51vw,660px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:conic-gradient(from 14deg,#69aaffb3 0deg 68deg,#1858dc9c 68deg 178deg,#183c677a 178deg 260deg,#3987ff99 260deg 360deg);
+  mask-image:radial-gradient(circle,transparent 53%,#000 53.5% 70%,transparent 70.5%);
+  opacity:.48;
 }
 .wp-pricing-stack {
   position:absolute;
-  top:146px;
-  right:clamp(100px,17vw,230px);
-  width:clamp(195px,25vw,345px);
-  height:350px;
+  top:205px;
+  right:-52px;
+  width:clamp(210px,30vw,400px);
+  height:250px;
+  transform:rotate(-24deg) skewX(-13deg);
+  opacity:.8;
 }
 .wp-pricing-stack i {
   position:absolute;
   left:0;
   right:0;
   top:var(--wp-layer-top);
-  aspect-ratio:548/388;
-  background:url('/studio/price-plate.webp') center/contain no-repeat;
-  opacity:.55;
-  transform:translate3d(0,0,0);
+  height:122px;
+  border:1px solid #69aaff65;
+  border-radius:24px;
+  background:linear-gradient(150deg,#69aaff28,#3987ff12 43%,#111d3250 68%,#1858dc32);
+  box-shadow:inset 0 1px 0 #b9d9ff35,inset 0 -2px 0 #3987ff38,0 9px 24px #070e1d42;
+  opacity:.62;
+  transform:translateY(0);
   transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .55s ease;
 }
-.wp-pricing-stack i:nth-child(1){--wp-layer-top:104px;}
-.wp-pricing-stack i:nth-child(2){--wp-layer-top:52px;}
-.wp-pricing-stack i:nth-child(3){--wp-layer-top:0px;}
+.wp-pricing-stack i:nth-child(1){--wp-layer-top:106px;}
+.wp-pricing-stack i:nth-child(2){--wp-layer-top:58px;}
+.wp-pricing-stack i:nth-child(3){--wp-layer-top:10px;}
 .wp-pricing-stack i[data-active="true"] {
-  transform:translate3d(-19px,-13px,0);
-  opacity:.92;
-  filter:brightness(1.14) drop-shadow(0 0 10px #3987ff48);
+  transform:translateY(-18px);
+  opacity:1;
+  border-color:#93c5fdad;
+  background:linear-gradient(150deg,#69aaff60,#3987ff35 44%,#172a4480 72%,#1858dc4d);
 }
 .wp-contact-scenery {
-  mask-image:linear-gradient(90deg,transparent 26%,#000 73%);
-  opacity:.92;
+  mask-image:linear-gradient(90deg,transparent 22%,#000 74%);
+  opacity:.85;
 }
 .wp-contact-plates {
   position:absolute;
-  top:14px;
-  right:9px;
-  width:clamp(230px,32vw,375px);
-  aspect-ratio:502/551;
+  top:-100px;
+  right:-80px;
+  width:clamp(310px,45vw,530px);
+  height:560px;
   transition:transform .75s cubic-bezier(.22,1,.36,1);
 }
 .wp-contact-plates i {
   position:absolute;
-  inset:0;
-  background:url('/studio/contact-panels.webp') center/contain no-repeat;
-  opacity:.58;
-  transform:rotate(-12deg);
+  width:84%;
+  height:78%;
+  top:36px;
+  right:0;
+  border:1px solid #69aaff60;
+  border-radius:38px;
+  background:linear-gradient(142deg,#3987ff38,#69aaff13 45%,#172a4438 65%,#1858dc36);
+  box-shadow:inset 1px 1px 0 #93c5fd34,0 12px 32px #070e1d50;
+  transform:rotate(-25deg);
+}
+.wp-contact-plates i:nth-child(2) {
+  top:106px;
+  right:22%;
+  transform:rotate(-38deg);
+  background:linear-gradient(155deg,#69aaff30,#3987ff12 40%,#172a4438 62%,#1858dc25);
+  opacity:.75;
 }
 .wp-contact-ribbon-track {
   position:absolute;
-  top:116px;
-  right:-62px;
-  width:clamp(270px,39vw,440px);
-  aspect-ratio:513/558;
+  top:120px;
+  right:-180px;
+  width:clamp(400px,58vw,740px);
+  height:clamp(260px,36vw,440px);
   transition:transform .85s cubic-bezier(.22,1,.36,1);
 }
 .wp-contact-ribbon {
   position:absolute;
   inset:0;
-  background:url('/studio/contact-ribbon.webp') center/contain no-repeat;
-  transform:rotate(62deg);
-  opacity:.62;
+  border-radius:49% 51% 48% 52%;
+  background:linear-gradient(155deg,#69aaff14 10%,#3987ff82 27%,#93c5fd77 44%,#1858dc60 65%,#69aaff15 90%);
+  mask-image:radial-gradient(ellipse at 50% 50%,transparent 52%,#000 53% 70%,transparent 71%);
+  transform:rotate(-33deg);
+  opacity:.56;
 }
 @media(prefers-reduced-motion:no-preference){
-  .wp-pricing-orbital {animation:wpStudioOrbit 55s linear infinite;}
+  .wp-pricing-orbital {animation:wpStudioOrbit 42s linear infinite;}
   @keyframes wpStudioOrbit {to{transform:rotate(360deg);}}
 }
 @media(prefers-reduced-motion:reduce){
   .wp-pricing-stack i,.wp-contact-plates,.wp-contact-ribbon-track{transition:none;}
 }
 @media(max-width:640px){
-  .wp-studio-scenery {mask-image:linear-gradient(90deg,transparent 24%,#000 94%);opacity:.73;}
-  .wp-pricing-orbital {top:-52px;right:-60px;width:230px;opacity:.46;}
-  .wp-pricing-stack {top:164px;right:-24px;width:186px;height:240px;}
-  .wp-pricing-stack i:nth-child(1){--wp-layer-top:66px;}
-  .wp-pricing-stack i:nth-child(2){--wp-layer-top:33px;}
-  .wp-pricing-stack i[data-active="true"]{transform:translate3d(-12px,-9px,0);}
-  .wp-contact-plates {top:45px;right:-76px;width:216px;}
-  .wp-contact-ribbon-track {top:130px;right:-104px;width:236px;}
+  .wp-studio-scenery {mask-image:linear-gradient(90deg,transparent 18%,#000 94%);opacity:.57;}
+  .wp-pricing-orbital {top:-95px;right:-190px;width:360px;}
+  .wp-pricing-stack {top:205px;right:-115px;height:210px;}
+  .wp-pricing-stack i {height:96px;border-radius:18px;}
+  .wp-contact-plates {top:-92px;right:-165px;height:430px;}
+  .wp-contact-ribbon-track {top:142px;right:-240px;}
 }
 @media(forced-colors:active){.wp-studio-scenery{display:none;}}
