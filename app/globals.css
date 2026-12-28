@@ -634,11 +634,24 @@ model-viewer::part(default-progress-bar) { display: none !important; }
     radial-gradient(ellipse at 54% 58%,#23477428 0%,transparent 52%),
     var(--wp-page);
 }
+/* Contact only: mute the spotlights with a dark overlay behind the form. */
 #contact.wp-aurora-contact { background:
+    linear-gradient(135deg,#070e1d9e,#070e1dd9),
     radial-gradient(ellipse at 16% 28%,#1a41729c,transparent 38%),
     radial-gradient(ellipse at 83% 46%,#174b8a8a,transparent 43%),
     radial-gradient(ellipse at 44% 60%,#315a9043,transparent 48%),var(--wp-page);
 }
+#contact .wp-aurora-glass {
+  background:
+    linear-gradient(145deg,#070e1d70,#070e1dae),
+    radial-gradient(ellipse at 90% 10%,#3987ff20,transparent 60%),
+    var(--wp-surface);
+}
+#contact .wp-aurora-orbit {
+  background:radial-gradient(ellipse at 25% 46%,#3987ff12,transparent 45%),radial-gradient(ellipse at 80% 40%,#1858dc18,transparent 40%);
+}
+#contact .wp-contact-select { color-scheme:dark; background-color:#0c1526; }
+#contact .wp-contact-select option { background:var(--wp-surface); color:var(--wp-ink); }
 .wp-aurora-glass {
   isolation:isolate;
   border:1px solid var(--wp-line);
