@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type TouchEvent } from "react";
-import { siteUrl } from "../lib/navigation";
-import type { Feature, Project } from "./showcase";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import type { Project } from "./showcase";
 import ProjectGallery from "./ProjectGallery";
 import LivingJournal from "./LivingJournal";
 import legacy from "./destination.module.css";
@@ -12,9 +11,7 @@ import s from "./blog.module.css";
 
 export type Resource = { id: string; title: string; description: string; category: string; href: string; image?: Project; featured?: boolean; kind: "Guide" | "Service overview" };
 const ROTATION_MS = 3000;
-const STORAGE_KEY = "webpulse-planner-v1";
 const nextIndex = (current: number, delta: number, count: number) => (current + delta + count) % count;
-const validDone = (value: unknown, count: number): number[] => Array.isArray(value) ? [...new Set(value.filter((item): item is number => Number.isInteger(item) && item >= 0 && item < count))] : [];
 const matchesResource = (resource: Resource, query: string, category: string) => (category === "All" || resource.category === category) && `${resource.title} ${resource.description} ${resource.category} ${resource.kind}`.toLowerCase().includes(query.trim().toLowerCase());
 
 function Icon({ name, className }: { name: "arrow" | "left" | "right" | "pause" | "play" | "search" | "check" | "chevron" | "copy" | "print" | "close"; className?: string }) {
@@ -73,35 +70,11 @@ function Featured({ resources }: { resources: Resource[] }) {
     <div className={s.slides} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setKeyboardFocus(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setKeyboardFocus(false);}} onTouchStart={e=>{const p=e.touches[0]; touch.current=p?{x:p.clientX,y:p.clientY}:null;}} onTouchEnd={touchEnd} onTouchCancel={()=>{touch.current=null;}}>
       {resources.map((item,i)=><div key={item.id} className={s.slide} data-active={index===i} inert={index!==i} aria-hidden={index!==i} role="group" aria-roledescription="slide" aria-label={`${i+1} of ${count}`}>
         <div className={s.featureImage}>{item.image&&<Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 720px) 92vw, 55vw" loading={i===0?"eager":"lazy"} className={s.featurePicture}/>}</div>
-        <div className={s.featureCopy}><span>{item.category} · {item.kind}</span><h3>{item.title}</h3><p>{item.description}</p><Link href={item.href} prefetch={false} className={s.featureLink}>{item.id==="blog"?"Use the planning guide":"Explore the guide"}<Icon name="arrow"/></Link></div>
+        <div className={s.featureCopy}><span>{item.category} · {item.kind}</span><h3>{item.title}</h3><p>{item.description}</p><Link href={item.href} prefetch={false} className={s.featureLink}>{item.id==="website-planning-guide"?"Use the planning guide":"Explore the guide"}<Icon name="arrow"/></Link></div>
       </div>)}
     </div>
     <div className={s.showcaseFooter}><div className={s.segments} aria-label="Choose a featured guide">{resources.map((item,i)=><button key={item.id} type="button" aria-label={`Show ${item.title}`} aria-current={index===i?"true":undefined} onClick={()=>setIndex(i)} className={s.segment} data-active={index===i}><i key={index===i?`${i}-active`:`${i}-idle`} data-playing={index===i&&playing}/></button>)}</div><div className={s.controls}><span className={s.count} aria-live={playing?"off":"polite"}>{String(index+1).padStart(2,"0")}<small> / {String(count).padStart(2,"0")}</small></span><button type="button" aria-label="Previous guide" onClick={()=>step(-1)}><Icon name="left"/></button><button type="button" aria-label={paused?"Play featured guides":"Pause featured guides"} aria-pressed={paused} onClick={()=>setPaused(!paused)}><Icon name={paused?"play":"pause"}/></button><button type="button" aria-label="Next guide" onClick={()=>step(1)} className={s.next}><Icon name="right"/></button></div></div>
   </div>;
-}
-
-function Planner({ feature, title }: { feature: Feature; title: string }) {
-  const [done, setDone] = useState<number[]>([]);
-  const [expanded, setExpanded] = useState<number[]>([0]);
-  const [status, setStatus] = useState<"idle"|"copied"|"select">("idle");
-  const [saved, setSaved] = useState(false);
-  const [burst, setBurst] = useState(0);
-  const count = feature.notes.length;
-  useEffect(()=>{try{const raw=window.localStorage.getItem(STORAGE_KEY);if(raw){setDone(validDone(JSON.parse(raw),count));setSaved(true);}}catch{/* Private browsing or corrupt storage must not disable the checklist. */}},[count]);
-  const text = [title, ...feature.notes.map(([name,tip],i)=>(done.includes(i)?"[x] ":"[ ] ")+name+"\n"+tip),siteUrl+"/blog"].join("\n\n");
-  function update(next: number[]) { setDone(next); setStatus("idle"); if(next.length===count&&done.length!==count)setBurst(n=>n+1); try{localStorage.setItem(STORAGE_KEY,JSON.stringify(next));setSaved(true);}catch{setSaved(false);} }
-  async function copy(){try{await navigator.clipboard.writeText(text);setStatus("copied");}catch{setStatus("select");}}
-  return <section id="checklist" data-blog-planner className={s.planner} data-nav-theme="dark">
-    <div className={s.plannerIntro}><span className={s.eyebrow}>Website planning guide</span><h2>{feature.heading}</h2><p>{feature.lead}</p><p>{feature.intro}</p><Link className={s.textLink} href="/contact">Discuss your project <Icon name="arrow"/></Link></div>
-    <div className={s.plannerPanel}><div className={s.plannerTop}><div><h3>Build your project brief</h3><span aria-live="polite">{done.length} of {count} decisions completed</span></div><strong>{Math.round(done.length/count*100)}%</strong></div>
-      <div className={s.plannerTrack} role="progressbar" aria-label="Planning progress" aria-valuenow={Math.round(done.length/count*100)} aria-valuemin={0} aria-valuemax={100}><i style={{width:`${done.length/count*100}%`}}/></div>
-      {burst>0&&done.length===count&&<div key={burst} aria-hidden="true" className={s.confetti}>{Array.from({length:14},(_,i)=><i key={i} style={{"--x":`${(i-6.5)*23}px`,"--y":`${-20-(i%4)*19}px`,"--r":`${i*41}deg`,"--delay":`${(i%3)*40}ms`} as CSSProperties}/>)}</div>}
-      <div className={s.taskList}>{feature.notes.map(([name,tip],i)=>{const isDone=done.includes(i),open=expanded.includes(i);return <div key={name} className={s.task} data-done={isDone}><div className={s.taskRow}><label><input type="checkbox" checked={isDone} onChange={e=>update(e.target.checked?[...done,i]:done.filter(n=>n!==i))}/><span>{name}</span></label><button type="button" aria-label={`${open?"Hide":"Show"} guidance for ${name}`} aria-expanded={open} aria-controls={`planner-tip-${i}`} onClick={()=>setExpanded(v=>v.includes(i)?v.filter(n=>n!==i):[...v,i])}><Icon name="chevron"/></button></div><p className={s.tip} id={`planner-tip-${i}`} hidden={!open}>{tip}</p></div>;})}</div>
-      <div className={s.plannerActions}><button type="button" className={s.primary} onClick={copy}><Icon name={status==="copied"?"check":"copy"}/>{status==="copied"?"Copied":"Copy checklist"}</button><button type="button" className={s.secondary} onClick={()=>window.print()}><Icon name="print"/>Print brief</button><button type="button" className={s.reset} onClick={()=>update([])} disabled={!done.length}>Reset</button></div>
-      <p className={s.status} role="status">{done.length===count?"Your brief is ready to share.":saved?"Progress saved on this device.":"Tick each decision as you complete it."}</p>
-      {status==="select"&&<label className={s.fallback}>Select the text below to copy your brief.<textarea value={text} readOnly rows={5} onFocus={e=>e.currentTarget.select()}/></label>}
-    </div>
-  </section>;
 }
 
 function ResourceCollection({ resources }: { resources: Resource[] }) {
@@ -118,12 +91,11 @@ function ResourceCollection({ resources }: { resources: Resource[] }) {
 
 import { PriceText } from "../components/CurrencyProvider";
 
-export default function BlogHub({ feature,title,resources,projects }: {feature:Feature;title:string;resources:Resource[];projects:Project[]}) {
+export default function BlogHub({resources,projects}: {resources:Resource[];projects:Project[]}) {
   return <main data-blog-hub data-static-headings="true" data-nav-theme="dark" className={s.hub}><div className={s.wrap}>
-    <section className={s.hero} data-nav-theme="dark"><div className={s.heroIntro}><div><span className={s.eyebrow}>WebPulse / Insights & resources</span><h1>Ideas worth <span>building on.</span></h1><p>Practical guidance for small businesses planning a new website, improving their online presence and growing digitally.</p><div className={s.heroActions}><Link href="#checklist" className={s.primary}>Use the checklist <Icon name="arrow"/></Link><Link href="#resources" className={s.textLink}>Explore resources <Icon name="arrow"/></Link></div></div><LivingJournal guides={resources.filter(item=>item.kind==="Guide" && item.image && item.featured !== false)}/></div><Featured resources={resources.filter(item=>item.kind==="Guide" && item.image && item.featured !== false)}/></section>
-    <Planner feature={feature} title={title}/>
+    <section className={s.hero} data-nav-theme="dark"><div className={s.heroIntro}><div><span className={s.eyebrow}>WebPulse / Insights & resources</span><h1>Ideas worth <span>building on.</span></h1><p>Practical guidance for small businesses planning a new website, improving their online presence and growing digitally.</p><div className={s.heroActions}><Link href="#resources" className={s.primary}>Explore insights <Icon name="arrow"/></Link></div></div><LivingJournal guides={resources.filter(item=>item.kind==="Guide" && item.image && item.featured !== false)}/></div><Featured resources={resources.filter(item=>item.kind==="Guide" && item.image && item.featured !== false)}/></section>
     <section className={s.examples} data-nav-theme="dark"><div className={s.examplesIntro}><span className={s.eyebrow}>Design references</span><h2>See ideas take shape.</h2><p>Browse three fictional website concepts for your planning inspiration. Open a design to explore the details.</p></div><div className={`${legacy.page} ${s.gallery}`}><ProjectGallery projects={projects}/></div></section>
     <ResourceCollection resources={resources}/>
     <aside className={s.invite} data-nav-theme="dark"><div><h2>What are you planning?</h2><p>Website packages start at <PriceText text="£499"/>. We quote separately for specialist work.</p></div><div><Link href="/pricing" className={s.inviteLink}>View packages <Icon name="arrow"/></Link><Link href="/contact" className={s.primary}>Get a quote <Icon name="arrow"/></Link></div></aside>
-  </div><style>{`@media print{body:has([data-blog-hub])> :not([data-blog-hub]):not(:has([data-blog-hub])){display:none!important}[data-blog-hub]{padding:0!important;background:white!important;color:#111!important}[data-blog-hub]>div> :not([data-blog-planner]){display:none!important}[data-blog-planner]{display:block!important;background:white!important;color:#111!important;border:0!important;padding:0!important}[data-blog-planner] button,[data-blog-planner] a{display:none!important}[data-blog-planner] p[hidden]{display:block!important}}`}</style></main>;
+  </div></main>;
 }

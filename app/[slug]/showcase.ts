@@ -216,7 +216,7 @@ const features: Record<string, Feature> = {
         "Give installations and refurbishments a short quote form. Ask for the postcode, type of work and preferred dates, with an optional photo of the space.",
       ],
     ],
-    related: ["local-seo", "website-maintenance", "blog"],
+    related: ["local-seo", "website-maintenance", "website-planning-guide"],
   },
   "websites-for-restaurants": {
     kind: "guide",
@@ -245,7 +245,7 @@ const features: Record<string, Feature> = {
         "Make sure it shows the date, time, party size and address. Include a way to change the booking without starting again.",
       ],
     ],
-    related: ["local-seo", "web-design-york", "blog"],
+    related: ["local-seo", "web-design-york", "website-planning-guide"],
   },
   "websites-for-dentists": {
     kind: "guide",
@@ -274,7 +274,7 @@ const features: Record<string, Feature> = {
         "Keep the general enquiry form to contact details and preferred times. Direct clinical questions to the practice’s designated channel and explain when reception will respond.",
       ],
     ],
-    related: ["local-seo", "blog", "website-maintenance"],
+    related: ["local-seo", "website-planning-guide", "website-maintenance"],
   },
   "local-seo": {
     kind: "guide",
@@ -336,9 +336,9 @@ const features: Record<string, Feature> = {
         "Review seasonal banners, prices and delivery estimates. Open each prominent link and remove promotions that have ended.",
       ],
     ],
-    related: ["blog", "local-seo", "websites-for-plumbers"],
+    related: ["website-planning-guide", "local-seo", "websites-for-plumbers"],
   },
-  blog: {
+  "website-planning-guide": {
     kind: "guide",
     category: "Planning guide",
     title: ["Website", "planning guide"],

@@ -8,6 +8,7 @@ import { PageSchema } from "../components/StructuredData";
 import { aiServiceContent } from "../lib/aiServiceContent";
 import ExploreDestination from "./ExploreDestination";
 import InsightArticle from "./InsightArticle";
+import WebsitePlanningGuide from "./WebsitePlanningGuide";
 import { destinationMetadata } from "./destinationMetadata";
 import { featureFor } from "./showcase";
 
@@ -28,8 +29,10 @@ export default async function Landing({ params }: Props) {
   const feature = featureFor(slug);
   const city = slug.startsWith("web-design-") ? slug.replace("web-design-", "").replace(/^./, c => c.toUpperCase()) : undefined;
   const guide = insightGuides.find(item => item.slug === slug);
-  const parent = guide ? { path: "/blog", name: "Insights" } : aiServiceContent[slug] ? { path: "/ai-automation", name: "AI & Automation" } : { path: "/services", name: "Services" };
-  const schema = <PageSchema path={"/" + slug} title={p.title} description={feature?.intro ?? p.intro} parent={parent} service={guide ? undefined : { name: p.title, area: city }} article={guide ? { datePublished: guide.datePublished, image: guide.cover.src } : undefined}/>;
+  const isPlanningGuide = slug === "website-planning-guide";
+  const parent = guide || isPlanningGuide ? { path: "/blog", name: "Insights" } : aiServiceContent[slug] ? { path: "/ai-automation", name: "AI & Automation" } : { path: "/services", name: "Services" };
+  const schema = <PageSchema path={"/" + slug} title={p.title} description={feature?.intro ?? p.intro} parent={parent} service={guide || isPlanningGuide ? undefined : { name: p.title, area: city }} article={guide ? { datePublished: guide.datePublished, image: guide.cover.src } : undefined}/>;
+  if (isPlanningGuide && feature) return <>{schema}<WebsitePlanningGuide feature={feature} title={p.title}/><Footer/></>;
   if (guide) return <>{schema}<InsightArticle guide={guide}/><Footer/></>;
   if (feature)
     return <>{schema}<ExploreDestination feature={feature} title={p.title} slug={slug}/></>;

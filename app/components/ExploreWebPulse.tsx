@@ -39,7 +39,7 @@ export default function ExploreWebPulse({
         "websites-for-dentists",
         "local-seo",
         "website-maintenance",
-        "blog",
+        "website-planning-guide",
         "ai-agent-vs-chatbot",
         "ai-automation-readiness-checklist",
       ],

@@ -9,7 +9,7 @@ export const metadata = destinationMetadata("blog");
 
 export default function BlogPage() {
   const page = seoPages.find(item => item.slug === "blog");
-  const feature = featureFor("blog");
+  const feature = featureFor("website-planning-guide");
   if (!page || !feature) notFound();
-  return <><PageSchema path="/blog" title="Website Planning Guide for Small Businesses" description={feature.intro} pageType="CollectionPage"/><BlogDestination feature={feature} title={page.title}/></>;
+  return <><PageSchema path="/blog" title={page.title} description={page.intro} pageType="CollectionPage"/><BlogDestination feature={feature}/></>;
 }

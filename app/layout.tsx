@@ -21,6 +21,7 @@ const legacySections = {
   ...Object.fromEntries(navLinks.map(({ href }) => ["/#" + href.slice(1), href])),
   "/#testimonials": "/pricing#testimonials",
   "/services#process": "/#process",
+  "/blog#checklist": "/website-planning-guide#checklist",
 };
 
 export const metadata: Metadata = {
