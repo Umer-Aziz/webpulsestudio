@@ -150,97 +150,66 @@ function PlanComparison({ list,selected,ai,expanded,onToggle,onSelect }: { list:
   return <section className={`${panel} mt-3`} aria-labelledby="pricing-comparison-title"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 id="pricing-comparison-title" className="text-xl font-black tracking-tight">Compare all package details</h2><p className="mt-1 text-sm text-wp-muted">See the full scope of each option before booking.</p></div><button type="button" aria-expanded={expanded} aria-controls="pricing-comparison" onClick={onToggle} className={secondary}>{expanded?"Hide comparison −":"Compare packages +"}</button></div><AnimatePresence initial={false}>{expanded&&<motion.div id="pricing-comparison" initial={reduced?false:{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:reduced?"auto":0,opacity:0}} transition={{duration:reduced?0:.3,ease:"easeInOut"}} className="overflow-hidden"><div className="mt-5 hidden overflow-x-auto md:block"><table className="w-full table-fixed border-separate border-spacing-0 text-left text-sm"><thead><tr><th scope="col" className="w-[17%] border-b border-wp-line px-3 py-4 text-wp-muted">Package</th>{list.map((p,i)=><th scope="col" key={p.name} className={`border-b border-wp-line p-4 align-top ${i===selected?"rounded-t-xl bg-wp-raised/80":""}`}><span className="block text-lg font-black">{p.name}</span><span className="mt-1 block text-base font-bold text-wp-accent"><PriceText text={p.price} animate/></span>{i===selected&&<span className="mt-1 block text-xs font-semibold text-wp-accent">Selected package</span>}</th>)}</tr></thead><tbody><tr><th scope="row" className="border-b border-wp-line p-3 align-top text-wp-muted">Best for</th>{list.map((p,i)=><td key={p.name} className={`border-b border-wp-line p-4 align-top ${i===selected?"bg-wp-raised/80":""}`}>{p.idealFor}</td>)}</tr><tr><th scope="row" className="border-b border-wp-line p-3 align-top text-wp-muted">Included features</th>{list.map((p,i)=><td key={p.name} className={`border-b border-wp-line p-4 align-top ${i===selected?"bg-wp-raised/80":""}`}><ul className="space-y-2">{p.features.map(feature=><li key={feature} className="flex items-start gap-2"><span className="font-bold text-wp-accent">✓</span>{feature}</li>)}</ul></td>)}</tr><tr><th scope="row" className="p-3 align-top text-wp-muted">{ai?"Project scope":"Typical delivery"}</th>{list.map((p,i)=><td key={p.name} className={`p-4 align-top ${i===selected?"bg-wp-raised/80":""}`}>{p.timeline}<div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>onSelect(i)} className={secondary}>Select</button><button type="button" onClick={openCalendly} className={primary}>{p.cta}</button></div></td>)}</tr></tbody></table></div><div className="mt-4 grid gap-3 md:hidden">{list.map((p,i)=><article key={p.name} className={`rounded-xl border p-4 ${selected===i?"border-wp-electric bg-wp-raised/70":"border-wp-line bg-wp-surface/70"}`}><h3 className="text-lg font-black">{p.name}</h3><p className="mt-1 font-bold text-wp-accent"><PriceText text={p.price} animate/></p><p className="mt-2 text-sm text-wp-muted">{p.idealFor}</p><ul className="mt-3 space-y-2 text-sm">{p.features.map(feature=><li key={feature} className="flex items-start gap-2"><span className="text-wp-accent">✓</span>{feature}</li>)}</ul><p className="mt-3 text-sm font-semibold">{p.timeline}</p><div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>onSelect(i)} className={secondary}>Select</button><button type="button" onClick={openCalendly} className={primary}>{p.cta}</button></div></article>)}</div></motion.div>}</AnimatePresence></section>;
 }
 
-type CubeBlock = {id:string;x:number;y:number;z:number;tone:"silver"|"blue"|"ice"};
-const cubeBlocks:CubeBlock[] = [
-  {id:"base-back",x:0,y:0,z:0,tone:"silver"},
-  {id:"base-right",x:1,y:0,z:0,tone:"ice"},
-  {id:"base-left",x:0,y:1,z:0,tone:"silver"},
-  {id:"base-front",x:1,y:1,z:0,tone:"ice"},
-  {id:"upper-back",x:0,y:0,z:1,tone:"blue"},
-  {id:"upper-right",x:1,y:0,z:1,tone:"ice"},
-  {id:"upper-left",x:0,y:1,z:1,tone:"silver"},
-  {id:"upper-front",x:1,y:1,z:1,tone:"blue"},
-];
-const careBlock:CubeBlock = {id:"care",x:1,y:1,z:2,tone:"ice"};
-// A gentle assembly/disassembly cycle with a short hold at both ends.
-const cubeSequence=[2,2,3,4,5,6,7,8,8,7,6,5,4,3];
-const initialCubePhase=[0,4,7];
-
-function ModularCubes({ selected, care }: {selected:number;care:boolean}) {
-  const reduced=useReducedMotion();
-  const stage=useRef<HTMLDivElement>(null);
-  const visible=useInView(stage,{amount:"some"});
-  const [phase,setPhase]=useState(()=>initialCubePhase[selected]);
-  const [pageVisible,setPageVisible]=useState(true);
-  const playing=visible&&pageVisible&&!reduced;
-  useEffect(()=>{const sync=()=>setPageVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync);},[]);
-  useEffect(()=>{if(!playing)return;const timer=window.setTimeout(()=>{if(!document.hidden)setPhase(value=>(value+1)%cubeSequence.length);},1150);return()=>window.clearTimeout(timer);},[phase,playing]);
-  const count=reduced?[2,5,8][selected]:cubeSequence[phase];
-  const visibleBlocks=cubeBlocks.slice(0,count);
-  // The optional care cube always rests on an occupied block, even mid-cycle.
-  const addOn=count<4?{...careBlock,x:1,y:0,z:1}:count<8?{...careBlock,z:1}:careBlock;
-  const blocks=care?[...visibleBlocks,addOn]:visibleBlocks;
-  return <div ref={stage} aria-hidden="true" className="wp-cube-stage absolute -right-[2%] top-0 aspect-[1.4] w-[42%] opacity-30 sm:right-[1%] sm:top-2 sm:w-[34%] sm:opacity-75 lg:opacity-100" style={{maskImage:"linear-gradient(to right,transparent 0%,black 13%)"}}>
-    <div className="absolute bottom-[5%] left-[13%] h-[12%] w-[74%] rounded-full bg-[#224b96]/30 blur-xl"/>
-    <motion.div animate={playing?{y:[0,-3,0]}:{y:0}} transition={{duration:6,repeat:playing?Infinity:0,ease:"easeInOut"}} className="absolute inset-0">
-      <AnimatePresence initial={false}>{blocks.map((block,index)=>{
-        const left=49+(block.x-block.y)*14.5-14.5;
-        const top=29+(block.x+block.y)*10.15-block.z*20.3;
-        const palette=block.tone==="blue"?["linear-gradient(145deg,#b1e1ff,#438af6)","linear-gradient(150deg,#80c4ff,#1855d8)","linear-gradient(155deg,#2b70ef,#103b9a)"]:block.tone==="ice"?["linear-gradient(145deg,#f2fbff,#9ed0ff)","linear-gradient(150deg,#d8ecff,#77b2ef)","linear-gradient(155deg,#8fbdf0,#3c78c2)"]:["linear-gradient(145deg,#ffffff,#d4e6f7)","linear-gradient(150deg,#f4faff,#a6c5e3)","linear-gradient(155deg,#b3cee7,#779ac6)"];
-        return <motion.div key={block.id} initial={reduced?false:{opacity:0,y:-20,scale:.78}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:reduced?0:-15,scale:reduced?1:.78}} transition={{duration:reduced?0:.45,delay:reduced?0:index*.025,ease:[.22,1,.36,1]}} className={`absolute aspect-square w-[29%] drop-shadow-[0_8px_8px_#1e429930] ${block.id==="care"&&!reduced?"transition-[left,top] duration-500 ease-out":""}`} style={{left:`${left}%`,top:`${top}%`,zIndex:block.x+block.y+block.z*3+1}}>
-          <div className="absolute inset-0" style={{clipPath:"polygon(50% 0,100% 25%,50% 50%,0 25%)",background:palette[0]}}/><div className="absolute inset-0" style={{clipPath:"polygon(0 25%,50% 50%,50% 100%,0 75%)",background:palette[1]}}/><div className="absolute inset-0" style={{clipPath:"polygon(50% 50%,100% 25%,100% 75%,50% 100%)",background:palette[2]}}/>
-          <div className="absolute inset-0 opacity-80" style={{clipPath:"polygon(50% 0,100% 25%,98.5% 26%,50% 2%,1.5% 26%,0 25%)",background:"linear-gradient(90deg,#ffffff,#d9f4ff)"}}/><div className="absolute inset-0 opacity-55" style={{clipPath:"polygon(0 25%,50% 49%,100% 25%,100% 27%,51% 51%,51% 100%,49% 99%,49% 51%,0 27%)",background:"linear-gradient(135deg,#ffffff,#94caff)"}}/>
-          {block.id==="care"&&<span className="absolute left-[56%] top-[53%] w-[34%] -skew-y-[25deg] text-center text-[clamp(8px,1.5vw,18px)] font-black text-white/95">+</span>}
-        </motion.div>;
-      })}</AnimatePresence>
-    </motion.div>
-  </div>;
-}
-
 export default function Pricing(){
   const [ai,setAi]=useState(false);
-  const [choice,setChoice]=useState(1);
+  const [selected,setChoice]=useState(1);
+  const [goal,setGoal]=useState<number|null>(null);
   const [expanded,setExpanded]=useState(false);
   const [care,setCare]=useState(false);
+  const [founding,setFounding]=useState(false);
   const reduced=useReducedMotion();
   const options=ai?aiGoals:websiteGoals;
   const list:Plan[]=ai?aiPlans:plans;
-  const selected=choice===3?(ai?1:2):choice;
   const featured=list[selected];
   const previews=(ai?aiPreviews:websitePreviews)[selected];
-  function chooseCategory(value:boolean){if(value!==ai){setAi(value);setChoice(1);setExpanded(false);}}
+  const recommendation=goal===null||ai&&goal===3?null:goal===3?2:goal;
+  const quote=featured.name;
+  function chooseCategory(value:boolean){if(value!==ai){setAi(value);setChoice(1);setGoal(null);setExpanded(false);}}
+  function chooseGoal(index:number){setGoal(index);if(!ai||index<3)setChoice(Math.min(index,2));}
   return <section id="pricing" data-static-headings="true" data-nav-theme="dark" className="relative overflow-clip bg-wp-page px-3 pb-8 pt-24 text-wp-ink sm:px-6 lg:pt-28">
-    <div className="relative isolate mx-auto max-w-[1440px] wp-section-frame bg-wp-raised p-4 sm:p-9 lg:p-12">
-      {/* The modular illustration runs independently; package selection only sets its starting configuration. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-gradient-to-br from-wp-surface via-wp-raised to-wp-raised">
-        <div className="absolute right-0 top-0 h-[340px] w-[55%] bg-[radial-gradient(ellipse_at_top_right,#172a4470,transparent_72%)]"/>
-        <ModularCubes key={`${ai}-${selected}`} selected={selected} care={!ai&&care}/>
-        <div className="absolute left-[27%] top-[42%] h-[300px] w-[85%] -rotate-12 rounded-[32px] border border-wp-line/45 bg-gradient-to-br from-wp-surface/55 to-wp-raised/25 shadow-[0_30px_70px_#3469b820]"/>
+    <div className="mx-auto max-w-[1440px]">
+      <header className="mb-5 flex flex-wrap items-end justify-between gap-4 px-2 sm:px-4">
+        <div><p className="text-xs font-bold uppercase tracking-[.16em] text-wp-accent">WebPulse Studio / Pricing</p><h1 className="mt-2 text-3xl font-black tracking-tight sm:text-5xl">Build what’s next. <span className="text-wp-accent">Invest smart.</span></h1><p className="mt-2 text-sm text-wp-muted">Discover the right website package or intelligent automation for your business.</p></div>
+        <div className="w-full max-w-md"><CurrencyPicker compact/></div>
+      </header>
+      <div className="wp-section-frame relative isolate overflow-hidden bg-wp-surface p-4 sm:p-7 lg:p-9">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#1d4a8655,transparent_58%),radial-gradient(ellipse_at_bottom_left,#144dc73a,transparent_60%)]"/>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-wp-line bg-wp-page/50 p-1" role="group" aria-label="Pricing category">{["Website packages","AI & automation"].map((label,i)=><button key={label} type="button" aria-pressed={ai===(i===1)} onClick={()=>chooseCategory(i===1)} className={`min-h-11 rounded-xl px-4 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-wp-accent ${ai===(i===1)?"bg-wp-action text-white":"text-wp-muted hover:text-wp-ink"}`}>{label}</button>)}</div>
+          <button type="button" onClick={openCalendly} className={secondary}>Book a strategy call ↗</button>
+        </div>
+        <div className="mt-6 border-y border-wp-line/70 py-5">
+          <h2 className="text-lg font-black tracking-tight sm:text-xl">{ai?"What would you like to automate?":"What’s your main website goal?"}</h2>
+          <p className="mt-1 text-sm text-wp-muted">Choose a goal for a suggested starting package, or explore the options yourself.</p>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Project goals">{options.map((label,i)=><button key={label} type="button" aria-pressed={goal===i} onClick={()=>chooseGoal(i)} className={`min-h-11 rounded-full border px-4 py-2 text-left text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-wp-accent ${goal===i?"border-wp-accent bg-blue-500/20 text-wp-ink":"border-wp-line bg-wp-page/35 text-wp-muted hover:text-wp-ink"}`}>{goal===i?"✓ ":""}{label}</button>)}</div>
+          {goal!==null&&<p aria-live="polite" className="mt-3 text-sm font-semibold text-wp-accent">{recommendation===null?"Tell us about your goals and we’ll suggest a tailored AI solution.":`Suggested starting point: ${list[recommendation].name}. You can choose any package below.`}</p>}
+        </div>
+        <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,.65fr)_minmax(0,1.65fr)]">
+          <div role="group" aria-label="Choose a package" className="grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
+            {list.map((plan,i)=><button type="button" key={plan.name} aria-pressed={selected===i} onClick={()=>setChoice(i)} className={`relative min-w-0 rounded-2xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-wp-accent ${selected===i?"border-wp-accent bg-blue-500/15":"border-wp-line/70 bg-wp-page/30 hover:bg-wp-raised"}`}>
+              <span className="flex items-center justify-between gap-2"><span className="font-black leading-tight">{plan.name}</span><span className="text-wp-accent" aria-hidden="true">{selected===i?"✓":"→"}</span></span><span className="mt-1 block text-sm font-bold text-wp-accent"><PriceText text={plan.price} animate/></span>{plan.popular&&<span className="mt-1 block text-xs text-wp-muted">Most popular</span>}
+            </button>)}
+          </div>
+          <div className="min-w-0 overflow-hidden rounded-[24px] border border-wp-line bg-gradient-to-br from-wp-raised via-wp-surface to-wp-page p-4 sm:p-6 lg:p-7">
+            <AnimatePresence mode="wait" initial={false}><motion.div key={featured.name} initial={reduced?false:{opacity:0,x:12}} animate={{opacity:1,x:0}} exit={{opacity:0,x:reduced?0:-12}} transition={{duration:reduced?0:.2,ease:[.22,1,.36,1]}} className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <div className="min-w-0">
+                <p className="text-xs font-bold uppercase tracking-widest text-wp-accent">{ai?"Tailored solution":"Your selected package"}</p>
+                <h2 className="mt-2 text-3xl font-black leading-tight tracking-tight sm:text-4xl">{featured.name}</h2>
+                <p className="mt-2 text-sm text-wp-muted">{featured.tagline}</p>
+                <p className="mt-4 text-4xl font-black tracking-tight text-wp-accent sm:text-5xl"><PriceText text={featured.price} animate/></p>
+                <p className="mt-1 text-xs text-wp-muted">{ai?"Scope, hosting, API usage and ongoing support agreed separately.":"One-time project fee · Typical delivery "+featured.timeline}</p>
+                <p className="mt-4 text-sm font-semibold">{featured.idealFor}</p>
+                <ul className="mt-4 space-y-2 border-t border-wp-line/70 pt-4 text-sm">{featured.features.map(feature=><li key={feature} className="flex gap-2"><span className="shrink-0 font-bold text-wp-accent">✓</span>{feature}</li>)}</ul>
+              </div>
+              <div className="flex min-w-0 flex-col gap-3"><PreviewCarousel items={previews} ai={ai}/><Link href={{pathname:"/contact",query:{quote,care:!ai&&care?"1":"0",founding:!ai&&founding?"1":"0"},hash:"project-enquiry"}} className={primary+" w-full"}>Build my project ↗</Link>{!ai&&<a href="#testimonials" className={secondary+" w-full"}>Configure quote &amp; add-ons ↓</a>}{ai&&<button type="button" onClick={openCalendly} className={secondary}>{featured.cta} ↗</button>}</div>
+            </motion.div></AnimatePresence>
+          </div>
+        </div>
       </div>
-      <header className="relative mb-7 max-w-4xl"><span className="inline-flex rounded-full bg-wp-surface/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em]">WebPulse Studio / Packages &amp; solutions</span><h1 className="mt-6 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl lg:text-5xl xl:text-6xl">Website Packages.<span className="block text-wp-accent">Intelligent Automations.</span></h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-wp-muted sm:text-base">Choose a package, or tell us your goals and we’ll recommend the right fit.</p></header>
-      <div className="relative mb-4 max-w-2xl"><CurrencyPicker /></div>
-      <div className="mb-4 inline-grid w-full max-w-xl grid-cols-2 gap-1 rounded-2xl border border-wp-line/90 bg-wp-surface/55 p-1.5 shadow-sm" role="group" aria-label="Pricing category">{["Website Packages","AI & Automation"].map((label,i)=><button key={label} type="button" aria-pressed={ai===(i===1)} onClick={()=>chooseCategory(i===1)} className={`min-h-11 rounded-xl px-2 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-wp-accent ${ai===(i===1)?"bg-wp-action text-white shadow-sm":"text-wp-muted hover:bg-wp-surface/80"}`}>{label}</button>)}</div>
-      <div className="mb-3 min-w-0 rounded-[24px] border border-wp-line/90 bg-wp-surface p-4 shadow-sm sm:p-6"><div><h2 className="text-xl font-black tracking-tight sm:text-2xl">{ai?"What would you like to automate?":"What do you need from your website?"}</h2><p className="mt-1 text-sm text-wp-muted">Select your main goal to find the best starting point.</p></div><div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Project goals">{options.map((label,i)=><button key={label} type="button" aria-pressed={choice===i} onClick={()=>{setChoice(i);setExpanded(false);}} className={`flex min-h-12 items-center gap-2 rounded-xl border p-3 text-left text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-wp-accent ${choice===i?"border-wp-electric bg-wp-action text-white shadow-sm":"border-wp-line/90 bg-wp-surface/75 text-wp-muted hover:bg-wp-surface"}`}><span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${choice===i?"border-wp-line bg-wp-surface text-wp-accent":"border-slate-400 text-slate-400"}`}>{choice===i?"✓":""}</span>{label}</button>)}</div></div>
-      <div className="grid gap-3 md:grid-cols-3" role="group" aria-label="Choose a package">{list.map((plan,i)=>{const isSelected=selected===i;return <motion.article key={plan.name} initial={false} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.25,delay:reduced?0:i*.045}} className={`relative isolate flex min-w-0 flex-col overflow-hidden rounded-[24px] border p-5 sm:p-6 ${isSelected?"border-blue-400 bg-wp-action text-white shadow-[0_12px_28px_-12px_#0647ed75]":i===2?"border-wp-line/90 bg-wp-page text-white":"border-wp-line/90 bg-wp-surface/75 text-wp-ink"}`}>
-        {isSelected&&<span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 -z-10 h-44 w-44 rounded-full border-[32px] border-white/15"/>}<div className="flex min-h-6 items-start justify-between gap-2"><span className={`text-xs font-bold uppercase tracking-wider ${isSelected||i===2?"text-blue-100":"text-wp-accent"}`}>{ai?"Tailored solution":"Website package"}</span>{plan.popular&&<span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${isSelected?"bg-wp-surface text-wp-accent":"bg-wp-raised text-wp-accent"}`}>★ Most Popular</span>}</div><h3 className="mt-3 text-2xl font-black leading-tight tracking-tight">{plan.name}</h3><p className={`mt-2 text-sm leading-relaxed ${isSelected||i===2?"text-blue-100":"text-wp-muted"}`}>{plan.tagline}</p><p className="mt-4 text-3xl font-black tracking-tight sm:text-4xl"><PriceText text={plan.price} animate/></p><p className={`mt-1 text-xs ${isSelected||i===2?"text-blue-100":"text-wp-muted"}`}>{ai?"Tailored quotation":"One-time project fee"}</p><ul className={`mt-4 flex-1 space-y-2 border-t pt-4 text-sm ${isSelected||i===2?"border-white/25":"border-wp-line"}`}>{plan.features.slice(0,3).map(feature=><li key={feature} className="flex gap-2"><span className={isSelected||i===2?"text-blue-200":"text-wp-accent"}>✓</span>{feature}</li>)}</ul><button type="button" aria-pressed={isSelected} aria-label={`Select ${plan.name}`} onClick={()=>setChoice(i)} className={`mt-5 min-h-11 w-full rounded-full px-4 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${isSelected?"bg-wp-surface text-wp-accent":"bg-wp-action text-white hover:bg-blue-700"}`}>{isSelected?"✓ Selected package":"Select package →"}</button>
-      </motion.article>})}</div>
-      {!ai && <QuoteReceipt plans={plans} selected={selected} select={setChoice} care={care} setCare={setCare} />}
-      <details key={ai ? "ai" : "web"} open={ai} className="mt-3">
-        <summary className="cursor-pointer rounded-2xl bg-wp-surface/85 px-5 py-4 text-sm font-bold text-wp-accent">
-          {featured.name} · Package details and examples
-        </summary>
-      <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"><section className={panel} aria-labelledby="package-details-title"><span className="text-xs font-bold uppercase tracking-widest text-wp-accent">Your estimate</span><h2 id="package-details-title" className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">{featured.name}</h2><AnimatePresence mode="wait" initial={false}><motion.div key={featured.name} initial={reduced?false:{opacity:0,x:10}} animate={{opacity:1,x:0}} exit={{opacity:0,x:reduced?0:-10}} transition={{duration:reduced?0:.22,ease:"easeInOut"}} className="mt-4 rounded-2xl border border-wp-line bg-wp-surface/70 p-4"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-sm font-bold text-wp-accent">{featured.name}</p><p className="mt-1 text-xs text-wp-muted">{featured.idealFor}</p></div><span className="rounded-full bg-wp-raised px-3 py-1 text-xs font-bold text-wp-accent">{ai?"Custom scope":featured.timeline}</span></div><ul className="mt-4 grid gap-2 sm:grid-cols-2">{featured.features.map(feature=><li key={feature} className="flex items-start gap-2 text-sm text-wp-muted"><span className="font-bold text-wp-accent">✓</span>{feature}</li>)}</ul></motion.div></AnimatePresence> 
-
-      {ai && <div className="mt-4 rounded-2xl border border-wp-line/90 bg-wp-raised/65 p-4"><p className="text-xs font-bold uppercase tracking-wider text-wp-accent">{ai?"Tailored quotation":"Estimated investment"}</p><div className="mt-2 flex flex-wrap items-end justify-between gap-2" aria-live="polite"><div><motion.p key={featured.price} initial={reduced?false:{opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.25}} className="text-3xl font-black tabular-nums sm:text-4xl"><PriceText text={featured.price} animate/></motion.p><p className="mt-1 text-xs text-wp-muted">{ai?"Scope, hosting, API usage and ongoing support agreed separately.":"One-time project fee"}</p></div></div><button type="button" onClick={openCalendly} className={`${primary} mt-4 w-full sm:w-auto`}>{featured.cta} →</button></div>}
-      </section><PreviewCarousel key={`${ai}-${selected}`} items={previews} ai={ai}/></div>
-      </details>
-      {ai && <div id="testimonials" className="mt-4 scroll-mt-28 text-sm text-wp-muted">
-        Founding clients get 20% off for an honest review after launch. Limited availability.{" "}
-        <Link href="/contact" className="font-semibold text-wp-accent underline">Ask about priority builds ↗</Link>
-      </div>}
+      {!ai&&<QuoteReceipt plans={plans} selected={selected} select={setChoice} care={care} setCare={setCare} founding={founding} setFounding={setFounding}/>}
+      {ai&&<p id="testimonials" className="mt-5 scroll-mt-28 px-3 text-sm text-wp-muted">Founding clients get 20% off for an honest review after launch. Limited availability. <Link href="/contact" className="font-semibold text-wp-accent underline">Ask about priority builds ↗</Link></p>}
       <PlanComparison list={list} selected={selected} ai={ai} expanded={expanded} onToggle={()=>setExpanded(v=>!v)} onSelect={setChoice}/>
-      {!ai&&<div className="mt-3 flex flex-wrap gap-2">{[...trustPoints.map(t=>t.label),...includedForAll].map(label=><span key={label} className="rounded-full border border-wp-line/90 bg-wp-surface/65 px-3 py-2 text-xs font-semibold text-wp-muted">✓ {label}</span>)}</div>}
-
+      {!ai&&<div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 px-3 text-xs font-semibold text-wp-muted">{[...trustPoints.map(t=>t.label),...includedForAll].map(label=><span key={label}>✓ {label}</span>)}</div>}
     </div><style>{`#pricing .pulse-heading-reveal{animation:none!important;opacity:1!important;transform:none!important}.wp-price-pulse{animation:wpPricePulse 2s ease-in-out infinite}@keyframes wpPricePulse{0%,100%{opacity:1}50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.wp-price-pulse{animation:none!important}}`}</style>
   </section>;
 }

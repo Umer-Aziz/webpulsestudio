@@ -22,14 +22,18 @@ function Amount({ text }: { text: string }) {
   return <span className={s.amount}><span key={text}>{text}</span></span>;
 }
 
-export default function QuoteReceipt({ plans, selected, select, care, setCare }: {
+export default function QuoteReceipt({ plans, selected, select, care, setCare, founding: controlledFounding, setFounding: onFounding }: {
   plans: { name: string; price: string }[];
   selected: number;
   select: (index: number) => void;
   care: boolean;
   setCare: (checked: boolean) => void;
+  founding?: boolean;
+  setFounding?: (checked: boolean) => void;
 }) {
-  const [founding, setFounding] = useState(false);
+  const [localFounding, setLocalFounding] = useState(false);
+  const founding = controlledFounding ?? localFounding;
+  const setFounding = onFounding ?? setLocalFounding;
   const region = useRef<HTMLElement>(null);
   const printed = useInView(region, { once: true, amount: "some" });
   const reduced = useReducedMotion();
@@ -83,7 +87,7 @@ export default function QuoteReceipt({ plans, selected, select, care, setCare }:
           </details>
         </div>
         <div className={s.actions}>
-          <Link href={{ pathname: "/contact", query }}>Request quote ↗</Link>
+          <Link href={{ pathname: "/contact", query, hash: "project-enquiry" }}>Request quote ↗</Link>
           <button type="button" onClick={openCalendly}>Book strategy call ↗</button>
         </div>
       </div>
