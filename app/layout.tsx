@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import WebsiteAssistant from "@/app/components/WebsiteAssistant";
 import Navbar from "@/app/components/Navbar";
 import BackToTop from "@/app/components/BackToTop";
+import SapphireInteractions from "@/app/components/SapphireInteractions";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { navLinks, siteUrl, brandName, homeTitle, homeDescription } from "./lib/navigation";
@@ -126,6 +127,7 @@ export default function RootLayout({
         {children}
         <BackToTop />
         <WebsiteAssistant />
+        <SapphireInteractions />
         </CurrencyProvider>
       </body>
     </html>
