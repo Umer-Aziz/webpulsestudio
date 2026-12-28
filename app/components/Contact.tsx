@@ -134,7 +134,6 @@ export default function Contact(){
     <div className="mx-auto max-w-[1440px]">
       <header className="relative mx-auto mb-8 flex max-w-[1120px] flex-wrap items-center justify-between gap-4 lg:mb-12">
         <div><h1 className="text-2xl font-medium tracking-[-.035em] sm:text-3xl">Let’s build your next move.</h1><p className="mt-2 text-sm text-wp-muted">A few questions. A proposal tailored to your business.</p></div>
-        <button type="button" onClick={openCalendly} className={secondary}>Book a strategy call ↗</button>
       </header>
       <section id="project-enquiry" aria-label="Interactive project builder" className="relative mx-auto max-w-[1120px]">
         <div className="wp-aurora-orbit" aria-hidden="true" />
