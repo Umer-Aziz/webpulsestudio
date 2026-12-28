@@ -35,6 +35,7 @@ export function mountSapphireInteractions(layer: HTMLDivElement) {
   const contrast = matchMedia("(forced-colors: active)");
   let x=0, y=0, rx=0, ry=0, active=false, raf=0;
   let card: HTMLElement | null=null;
+  let spotDirty=false;
   let magnet: HTMLElement | null=null, base: DOMRect | null=null;
   let mx=0, my=0, tx=0, ty=0;
   let targetElement: Element | null=null;
@@ -57,7 +58,7 @@ export function mountSapphireInteractions(layer: HTMLDivElement) {
     magnet=null; base=null; mx=0; my=0; tx=0; ty=0;
   }
   function clearSpot(){
-    card=null; clipParents=[]; spot!.removeAttribute("data-visible");
+    card=null; clipParents=[]; spotDirty=false; spot!.removeAttribute("data-visible");
   }
   function deactivate(){
     active=false;
@@ -133,16 +134,19 @@ export function mountSapphireInteractions(layer: HTMLDivElement) {
   function frame(){
     raf=0;
     if(!active)return;
-    rx+=(x-rx)*.22;ry+=(y-ry)*.22;
+    rx+=(x-rx)*.8;ry+=(y-ry)*.8;
+    if(Math.abs(x-rx)+Math.abs(y-ry)<.5){rx=x;ry=y;}
     ring!.style.transform="translate3d("+rx+"px,"+ry+"px,0) translate(-50%,-50%)";
+    // Repaint the spotlight only when its pointer or scroll position changes.
+    if(spotDirty){spotDirty=false;updateSpot();}
     if(magnet?.isConnected && base){
       ({x:tx,y:ty}=magneticOffset(x,y,base));
-      mx+=(tx-mx)*.25;my+=(ty-my)*.25;
+      mx+=(tx-mx)*.58;my+=(ty-my)*.58;
+      if(Math.abs(tx-mx)+Math.abs(ty-my)<.2){mx=tx;my=ty;}
       magnet.style.setProperty("--wp-magnet-x",mx+"px");
       magnet.style.setProperty("--wp-magnet-y",my+"px");
     }else if(magnet)clearMagnet();
-    updateSpot();
-    if(Math.abs(x-rx)+Math.abs(y-ry)>.08 || Math.abs(tx-mx)+Math.abs(ty-my)>.08)schedule();
+    if(Math.abs(x-rx)+Math.abs(y-ry)>.5 || Math.abs(tx-mx)+Math.abs(ty-my)>.2)schedule();
   }
   function move(event: PointerEvent){
     if(!enabled() || event.pointerType!=="mouse" || !(event.target instanceof Element) ||
@@ -155,7 +159,11 @@ export function mountSapphireInteractions(layer: HTMLDivElement) {
       html.setAttribute("data-wp-halo","on");
     }
     dot!.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";
+    // Respond on the pointer event itself, not a long trailing animation.
+    rx+=(x-rx)*.8;ry+=(y-ry)*.8;
+    ring!.style.transform="translate3d("+rx+"px,"+ry+"px,0) translate(-50%,-50%)";
     updateTarget(event.target);
+    spotDirty=true;
     schedule();
   }
   function onDown(event:PointerEvent){if(event.pointerType!=="mouse"){deactivate();return;}if(active)ring!.setAttribute("data-pressed","");}
@@ -166,7 +174,7 @@ export function mountSapphireInteractions(layer: HTMLDivElement) {
     clearMagnet();clearSpot();targetElement=null;
     const target=document.elementFromPoint(x,y);
     if(!target || target.closest(nativeSelector))deactivate();
-    else {updateTarget(target);schedule();}
+    else {updateTarget(target);spotDirty=true;schedule();}
   }
   function onKey(event:KeyboardEvent){if(event.key==="Tab"||event.key==="Escape")deactivate();}
   function onFocus(event:FocusEvent){if(event.target instanceof Element && event.target.closest(nativeSelector))deactivate();}
