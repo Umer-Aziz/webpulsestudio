@@ -56,6 +56,21 @@ export default function About() {
             <p className="max-w-xl text-base leading-relaxed text-wp-muted sm:text-lg">WebPulse Studio, a trading name of Aurapulse Ltd, is an independent digital studio based in Leeds, UK. We work directly with businesses worldwide, combining web design, development and AI automation with a clear, collaborative approach.</p>
           </section>
 
+          <section aria-labelledby="about-founder" className="grid items-start gap-4 border-b border-wp-line/70 py-9 sm:py-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-12">
+            <div><p className="text-xs font-bold uppercase tracking-[.16em] text-wp-accent">Meet the founder</p><h2 id="about-founder" className="mt-3 text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl">Umer Aziz.</h2></div>
+            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+              <Image src="/founder-umer-aziz.webp" alt="Illustrated profile of Umer Aziz" width={144} height={144} className="h-28 w-28 shrink-0 rounded-2xl border border-wp-line object-cover sm:h-36 sm:w-36"/>
+              <div className="max-w-xl">
+                <p className="text-base font-semibold text-wp-ink">Founder · Software Engineer &amp; Web Developer</p>
+                <p className="mt-2 text-sm leading-relaxed text-wp-muted sm:text-base">MSc Cybersecurity · BSc Software Engineering. Bringing together web development, AI and a security-conscious approach to building practical digital solutions.</p>
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-wp-accent">
+                  <a href="https://www.linkedin.com/in/umer-aziz-b13b841b2/" target="_blank" rel="noopener noreferrer" className="min-h-11 inline-flex items-center gap-1 hover:underline">LinkedIn <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/Umer-Aziz" target="_blank" rel="noopener noreferrer" className="min-h-11 inline-flex items-center gap-1 hover:underline">GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section aria-labelledby="about-values" className="border-b border-wp-line/70 py-9 sm:py-12">
             <h2 id="about-values" className="text-3xl font-black tracking-[-.035em] sm:text-4xl">What makes us <span className="text-wp-accent">different.</span></h2>
             <div className="mt-6 grid divide-y divide-wp-line/70 sm:grid-cols-3 sm:divide-x sm:divide-y-0">

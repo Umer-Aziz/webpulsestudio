@@ -14,28 +14,21 @@ const aiPlans = ["Agentic AI","AI Chatbot","RAG Assistant","Workflow Automation"
 const aiBundles = ["AI Chatbots & RAG","Agentic AI & Integrations","Business & Workflow Automation"].map(value=>({value,price:"Custom quote"}));
 const allPlans = [...webPlans,...aiPlans,...aiBundles,{value:"Not sure",price:"Advise me"}];
 const budgets = ["£499–£999","£1,000–£2,000","£2,000+","Not sure yet"];
-const timelines = ["As soon as possible","Within a month","In 1–3 months","Just exploring"];
 const questions = [
   ["What are we building?","Choose the solution that best fits your business."],
-  ["What kind of business do you run?","This helps us tailor the recommendation to your industry."],
-  ["Which package feels right?","Choose a starting point, or let us recommend one."],
-  ["What’s your estimated budget?","AI projects are quoted individually; this is just a starting point."],
-  ["When would you like to launch?","A rough timeline is all we need."],
-  ["Tell us about your idea.","What should your website or automation help you achieve?"],
-  ["What should we call you?","We’ll use your name when we get in touch."],
-  ["Where can we email you?","We’ll send your personalised proposal here."],
-  ["Would you like to share a phone number?","Optional — you can skip this question."],
-  ["Ready to send your brief?","Review your answers before sending them to our team."],
+  ["What kind of business do you run?","This helps us tailor your proposal."],
+  ["Tell us about your project.","A few sentences about your goals are enough."],
+  ["Where should we send your quote?","Your name and email are all we need to get in touch."],
 ];
-const tips = ["Let’s find the right solution together.","Every business is different.","You can always change your package later.","No pressure — we’ll work with you on scope.","We’ll confirm delivery dates together.","A few sentences are plenty.","Nice to meet you!","Your email is only used to respond to your enquiry.","Prefer email? That’s completely fine.","Everything stays private until you submit."];
+const tips = ["Let’s find the right solution together.","Every business is different.","No pressure — we can discuss the budget together.","Everything stays private until you submit."];
 const primary="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-wp-action px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wp-accent disabled:opacity-50";
 const secondary="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-wp-line bg-wp-surface/70 px-5 py-3 text-sm font-bold text-wp-accent hover:bg-wp-raised focus-visible:outline-2 focus-visible:outline-wp-accent disabled:opacity-40";
 const inputClass="w-full min-w-0 rounded-xl border border-wp-line bg-wp-page/65 px-4 py-4 text-base text-wp-ink placeholder:text-wp-muted outline-none focus:border-wp-accent focus:ring-2 focus:ring-wp-accent/30";
 const ease=[.22,1,.36,1] as const;
 const draftKey="wp-project-selections-v2";
-type Fields={name:string;email:string;phone:string;businessType:string;plan:string;message:string};
+type Fields={name:string;email:string;businessType:string;plan:string;message:string};
 type Status="idle"|"submitting"|"success"|"error";
-const blank:Fields={name:"",email:"",phone:"",businessType:"",plan:"",message:""};
+const blank:Fields={name:"",email:"",businessType:"",plan:"",message:""};
 const emailValid=(v:string)=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
 export default function Contact(){
@@ -52,7 +45,6 @@ export default function Contact(){
   const [direction,setDirection]=useState(1);
   const [service,setService]=useState("");
   const [budget,setBudget]=useState("");
-  const [timeline,setTimeline]=useState("");
   const [fields,setFields]=useState<Fields>(blank);
   const [status,setStatus]=useState<Status>("idle");
   const [offer,setOffer]=useState({founding:false,care:false});
@@ -61,10 +53,7 @@ export default function Contact(){
   const lock=useRef(false);
   const heading=useRef<HTMLHeadingElement>(null);
   const moved=useRef(false);
-  const editReturn=useRef(false);
   const selected=allPlans.find(p=>p.value===fields.plan);
-  const relevantAi=[...aiPlans,...aiBundles.filter(p=>p.value===fields.plan)];
-  const options=service==="Website design"?webPlans:service==="AI & Automation"?relevantAi:[...webPlans,...relevantAi];
   const field=(name:keyof Fields,value:string)=>setFields(prev=>({...prev,[name]:value}));
 
   useEffect(()=>{
@@ -75,8 +64,7 @@ export default function Contact(){
       const savedPlan=allPlans.find(p=>p.value===draft.plan)?.value||"";
       const industry=businessTypes.find(t=>t===draft.businessType)||"";
       setService(savedService);
-      setBudget(budgets.find(b=>b===draft.budget)||"");
-      setTimeline(timelines.find(t=>t===draft.timeline)||"");
+      setBudget(budgets.find(b=>b===draft.budget&&b!=="Not sure yet")||"");
       setFields(prev=>({...prev,businessType:industry,plan:savedPlan}));
       const params=new URLSearchParams(window.location.search);
       const quote=allPlans.find(p=>p.value===params.get("quote"));
@@ -84,7 +72,7 @@ export default function Contact(){
         const website=webPlans.some(p=>p.value===quote.value);
         setService(website?"Website design":"AI & Automation");
         setFields(prev=>({...prev,plan:quote.value}));
-        setBudget(quote.value==="Starter"?"£499–£999":quote.value==="Business"?"£499–£999":quote.value==="Pro"?"£1,000–£2,000":"Not sure yet");
+        setBudget(quote.value==="Starter"?"£499–£999":quote.value==="Business"?"£499–£999":quote.value==="Pro"?"£1,000–£2,000":"");
         setOffer({founding:website&&params.get("founding")==="1",care:website&&params.get("care")==="1"});
       }
       setReady(true);
@@ -94,8 +82,8 @@ export default function Contact(){
   // Save only non-personal choices for this tab. Names, email and free-text aren't persisted.
   useEffect(()=>{
     if(!ready||status==="success")return;
-    try{sessionStorage.setItem(draftKey,JSON.stringify({service,budget,timeline,businessType:fields.businessType,plan:fields.plan}));}catch{}
-  },[ready,service,budget,timeline,fields.businessType,fields.plan,status]);
+    try{sessionStorage.setItem(draftKey,JSON.stringify({service,budget,businessType:fields.businessType,plan:fields.plan}));}catch{}
+  },[ready,service,budget,fields.businessType,fields.plan,status]);
 
   function go(next:number){
     if(lock.current||next<0||next>=questions.length)return;
@@ -112,37 +100,36 @@ export default function Contact(){
     },reduced?0:230);
     return ()=>clearTimeout(timer);
   },[step,reduced,status]);
-  const valid=[!!service,!!fields.businessType,!!fields.plan,!!budget,!!timeline,!!fields.message.trim(),!!fields.name.trim(),emailValid(fields.email),true,true][step];
-  const complete=!!service&&!!fields.businessType&&!!fields.plan&&!!budget&&!!timeline&&!!fields.message.trim()&&!!fields.name.trim()&&emailValid(fields.email);
+  const valid=[!!service,!!fields.businessType,!!fields.message.trim(),!!fields.name.trim()&&emailValid(fields.email)][step];
+  const complete=!!service&&!!fields.businessType&&!!fields.message.trim()&&!!fields.name.trim()&&emailValid(fields.email);
 
   async function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault();
     if(lock.current||status==="success"||!valid)return;
-    if(step<questions.length-1){if(editReturn.current&&complete){editReturn.current=false;go(9);}else{go(step+1);}return;}
+    if(step<questions.length-1){go(step+1);return;}
     if(!complete)return;
     lock.current=true;setStatus("submitting");
-    const message=[fields.message.trim(),"Preferred launch: "+timeline,offer.founding?"Please check eligibility for the 20% founding client offer.":"",offer.care?"Please include monthly website care.":""].filter(Boolean).join("\n\n");
+    const message=[fields.message.trim(),offer.founding?"Please check eligibility for the 20% founding client offer.":"",offer.care?"Please include monthly website care.":""].filter(Boolean).join("\n\n");
     try{
-      const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...fields,message,service,budget,website:new FormData(e.currentTarget).get("website")})});
+      const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...fields,message,service,budget:budget||"Not sure yet",website:new FormData(e.currentTarget).get("website")})});
       const data=await response.json();
       if(!response.ok||data.success!==true)throw new Error("Enquiry failed");
       try{sessionStorage.removeItem(draftKey);}catch{}
       moved.current=true;setStatus("success");
     }catch{setStatus("error");}finally{lock.current=false;}
   }
-  const choices=(items:{value:string;label?:string;price?:string}[],value:string,onChange:(v:string)=>void)=><div className="relative w-full max-w-2xl">
-    <select aria-label={questions[step][0]} required value={value} onChange={event=>onChange(event.target.value)} className={`${inputClass} min-h-14 appearance-none pr-12 cursor-pointer ${value?"":"text-wp-muted"} wp-contact-select`}>
-      <option value="" disabled>Select an option</option>
+  const choices=(items:{value:string;label?:string;price?:string}[],value:string,onChange:(v:string)=>void,label=questions[step][0],required=true)=><div className="relative w-full max-w-2xl">
+    <select aria-label={label} required={required} value={value} onChange={event=>onChange(event.target.value)} className={`${inputClass} min-h-14 appearance-none pr-12 cursor-pointer ${value?"":"text-wp-muted"} wp-contact-select`}>
+      <option value="" disabled={required}>{required?"Select an option":"Not sure yet"}</option>
       {items.map(item=><option key={item.value} value={item.value}>{(item.label||item.value)+(item.price?" · "+format(item.price):"")}</option>)}
     </select>
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-wp-accent"><path d="m6 9 6 6 6-6"/></svg>
   </div>;
-  const review=[["Service",service,0],["Industry",fields.businessType,1],["Package",fields.plan,2],["Budget",format(budget),3],["Launch",timeline,4],["Project",fields.message,5],["Name",fields.name,6],["Email",fields.email,7],["Phone",fields.phone||"Not provided",8]] as const;
   return <section id="contact" data-nav-theme="dark" data-static-headings="true" className="wp-aurora wp-aurora-contact relative isolate overflow-clip px-4 pb-10 pt-24 text-wp-ink sm:px-8 lg:pt-28">
     <div className="mx-auto max-w-[1440px]">
       <div className="wp-contact-liquid-art" aria-hidden="true"><canvas ref={ribbonCanvas}/></div>
       <header className="relative mx-auto mb-8 flex max-w-[1120px] flex-wrap items-center justify-between gap-4 lg:mb-12">
-        <div><h1 className="text-2xl font-medium tracking-[-.035em] sm:text-3xl">Let’s build your next move.</h1><p className="mt-2 text-sm text-wp-muted">A few questions. A proposal tailored to your business.</p></div>
+        <div><h1 className="text-2xl font-medium tracking-[-.035em] sm:text-3xl">Let’s build your next move.</h1><p className="mt-2 text-sm text-wp-muted">Four quick steps. Get a free, tailored quote.</p></div>
       </header>
       <section id="project-enquiry" aria-label="Interactive project builder" className="relative mx-auto max-w-[1120px]">
         <div className="relative mx-auto">
@@ -169,17 +156,18 @@ export default function Contact(){
                   <h2 ref={heading} tabIndex={-1} className="max-w-[780px] text-[clamp(2rem,4vw,4rem)] font-medium leading-[1.06] tracking-[-.045em] outline-none">{questions[step][0]}</h2><p className="mb-7 mt-4 max-w-2xl text-sm leading-relaxed text-wp-muted sm:mb-9 sm:text-base">{questions[step][1]}</p>
                   {step===0&&choices(services.map(value=>({value})),service,value=>{setService(value);if(value!==service){const compatible=value==="Both"||value==="Not sure yet"||fields.plan==="Not sure"||(value==="Website design"?webPlans:[...aiPlans,...aiBundles]).some(p=>p.value===fields.plan);if(!compatible)field("plan","");if(value==="AI & Automation")setOffer({founding:false,care:false});}})}
                   {step===1&&choices(businessTypes.map(value=>({value})),fields.businessType,value=>field("businessType",value))}
-                  {step===2&&<>{choices([...options,{value:"Not sure",price:"Advise me"}],fields.plan,value=>{field("plan",value);if(!webPlans.some(p=>p.value===value))setOffer({founding:false,care:false});})}<div className="mt-3 max-w-2xl"><CurrencyPicker compact/></div></>}
-                  {step===3&&<>{choices(budgets.map(value=>({value,label:format(value)})),budget,setBudget)}<div className="mt-3 max-w-2xl"><CurrencyPicker compact/></div></>}
-                  {step===4&&choices(timelines.map(value=>({value})),timeline,setTimeline)}
-                  {step===5&&<textarea aria-label="Project details" required maxLength={4600} rows={5} value={fields.message} onChange={e=>field("message",e.target.value)} placeholder={service==="AI & Automation"?"e.g. Automate bookings and connect our CRM…":"e.g. A website that generates more enquiries…"} className={inputClass+" resize-y"}/>}
-                  {step===6&&<input aria-label="Full name" required maxLength={150} autoComplete="name" value={fields.name} onChange={e=>field("name",e.target.value)} placeholder="Your full name" className={inputClass}/>}
-                  {step===7&&<input aria-label="Email address" required type="email" maxLength={254} autoComplete="email" value={fields.email} onChange={e=>field("email",e.target.value)} placeholder="you@example.com" className={inputClass}/>}
-                  {step===8&&<input aria-label="Phone number (optional)" type="tel" maxLength={254} autoComplete="tel" value={fields.phone} onChange={e=>field("phone",e.target.value)} placeholder="+44 …" className={inputClass}/>}
-                  {step===9&&<div className="divide-y divide-wp-line/55">{review.map(([label,value,index])=><div key={label} className="grid grid-cols-[70px_minmax(0,1fr)_auto] items-start gap-2 py-2.5 text-sm"><span className="text-wp-muted">{label}</span><span className="whitespace-pre-wrap break-words font-semibold">{value}</span><button type="button" disabled={status==="submitting"} onClick={()=>{editReturn.current=true;go(index);}} aria-label={`Edit ${label}`} className="text-wp-accent underline underline-offset-2">Edit</button></div>)}{(offer.founding||offer.care)&&<p className="py-3 text-sm text-wp-accent">{offer.founding?"20% founding offer requested. ":""}{offer.care?"Monthly website care requested.":""}</p>}</div>}
+                  {step===2&&<div className="max-w-2xl space-y-4">
+                    <textarea aria-label="Project details" required maxLength={4600} rows={4} value={fields.message} onChange={e=>field("message",e.target.value)} placeholder={service==="AI & Automation"?"e.g. Automate bookings and connect our CRM…":"e.g. A website that generates more enquiries…"} className={inputClass+" resize-y"}/>
+                    <div><span className="mb-2 block text-sm text-wp-muted">Estimated budget (optional)</span>{choices(budgets.filter(value=>value!=="Not sure yet").map(value=>({value,label:format(value)})),budget,setBudget,"Estimated budget (optional)",false)}<div className="mt-2"><CurrencyPicker compact/></div></div>
+                  </div>}
+                  {step===3&&<div className="grid max-w-2xl gap-4 sm:grid-cols-2">
+                    <label className="min-w-0"><span className="mb-2 block text-sm text-wp-muted">Full name</span><input aria-label="Full name" required maxLength={150} autoComplete="name" value={fields.name} onChange={e=>field("name",e.target.value)} placeholder="Your full name" className={inputClass}/></label>
+                    <label className="min-w-0"><span className="mb-2 block text-sm text-wp-muted">Email address</span><input aria-label="Email address" required type="email" maxLength={254} autoComplete="email" value={fields.email} onChange={e=>field("email",e.target.value)} placeholder="you@example.com" className={inputClass}/></label>
+                    {(offer.founding||offer.care)&&<p className="sm:col-span-2 text-sm text-wp-accent">{offer.founding?"20% founding offer requested. ":""}{offer.care?"Monthly website care requested.":""}</p>}
+                  </div>}
                 </motion.div>}
               </AnimatePresence>
-              {status!=="success"&&<><div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-wp-line/70 pt-5"><button type="button" onClick={()=>{editReturn.current=false;go(step-1);}} disabled={step===0||status==="submitting"} className={secondary}>← Back</button><button type="submit" disabled={!ready||!valid||(step===9&&!complete)||status==="submitting"} className={primary}>{status==="submitting"?"Sending…":step===9?"Send my project brief":step===8&&!fields.phone?"Skip for now":"Continue"} <span aria-hidden="true">→</span></button></div>{status==="error"&&<p role="alert" className="mt-4 text-sm text-rose-300">We couldn’t send your enquiry. Please try again or email <a href="mailto:hello@webpulsestudio.co.uk" className="underline">hello@webpulsestudio.co.uk</a>.</p>}</>}
+              {status!=="success"&&<><div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-wp-line/70 pt-5"><button type="button" onClick={()=>go(step-1)} disabled={step===0||status==="submitting"} className={secondary}>← Back</button><button type="submit" disabled={!ready||!valid||(step===questions.length-1&&!complete)||status==="submitting"} className={primary}>{status==="submitting"?"Sending…":step===questions.length-1?"Get my free quote":"Continue"} <span aria-hidden="true">→</span></button></div>{status==="error"&&<p role="alert" className="mt-4 text-sm text-rose-300">We couldn’t send your enquiry. Please try again or email <a href="mailto:hello@webpulsestudio.co.uk" className="underline">hello@webpulsestudio.co.uk</a>.</p>}</>}
             </form>
           </div>
           <p className="mt-5 text-center text-xs text-wp-muted">Nothing is sent until you submit. No spam. No commitment.</p>

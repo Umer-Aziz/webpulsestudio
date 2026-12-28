@@ -22,12 +22,38 @@ export function openCalendly() {
   const url = new URL(CALENDLY_URL);
   url.searchParams.set("hide_event_type_details", "1");
   const iframe = document.createElement("iframe");
-  iframe.src = url.toString();
   iframe.title = "Choose your strategy call date and time";
-  dialog.querySelector(".pulse-booking-calendar")!.appendChild(iframe);
+  const calendar = dialog.querySelector<HTMLElement>(".pulse-booking-calendar")!;
+  const loader = document.createElement("div");
+  loader.className = "pulse-booking-loading";
+  const loadingText = document.createElement("p");
+  loadingText.setAttribute("role", "status");
+  loadingText.textContent = "Loading available times…";
+  const direct = document.createElement("a");
+  direct.href = CALENDLY_URL;
+  direct.target = "_blank";
+  direct.rel = "noopener noreferrer";
+  direct.textContent = "Open Calendly directly ↗";
+  loader.append(loadingText, direct);
+  calendar.appendChild(loader);
+  iframe.style.visibility = "hidden";
+  const timer = window.setTimeout(() => {
+    loadingText.textContent = "Calendly is taking a little longer to load…";
+  }, 12000);
+  iframe.addEventListener("load", () => {
+    window.clearTimeout(timer);
+    iframe.style.visibility = "visible";
+    loader.remove();
+  }, {once:true});
+  iframe.addEventListener("error", () => {
+    window.clearTimeout(timer);
+    loadingText.textContent = "Could not load the calendar. Open Calendly directly to book.";
+  }, {once:true});
+  iframe.src = url.toString();
+  calendar.appendChild(iframe);
   dialog.querySelector("button")!.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener("close", () => { dialog.remove(); previous?.focus({preventScroll:true}); }, {once:true});
+  dialog.addEventListener("close", () => { window.clearTimeout(timer); dialog.remove(); previous?.focus({preventScroll:true}); }, {once:true});
   document.body.appendChild(dialog);
   dialog.showModal();
 }
