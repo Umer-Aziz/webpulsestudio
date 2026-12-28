@@ -2,7 +2,7 @@
   width: min(100%, 440px);
   margin-inline: auto;
   min-width: 0;
-  color: #142b50;
+  color: #231b49;
 }
 .stage {
   position: relative;
@@ -14,7 +14,7 @@
   position: absolute;
   inset: 23% 1% 0;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, #4e81c74d 0%, #4e81c721 38%, transparent 72%);
+  background: radial-gradient(ellipse at center, #6856bf4d 0%, #6856bf21 38%, transparent 72%);
   transform: translateY(8%);
   pointer-events: none;
 }
@@ -29,15 +29,15 @@
   position: absolute;
   inset: -3px -5px -7px;
   border-radius: 12px;
-  background: linear-gradient(115deg, #1246ad, #286bdf 48%, #133a85 52%, #0e337c);
-  box-shadow: 0 13px 27px #26589a40, 0 2px 2px #123f8b55;
+  background: linear-gradient(115deg, #351da2, #5035d2 48%, #2d1b7d 52%, #271674);
+  box-shadow: 0 13px 27px #3f2e9240, 0 2px 2px #2d1a8355;
   transform: translateZ(-3px);
 }
 .pageStack {
   position: absolute;
   inset: 2px -2px -4px;
   border-radius: 9px;
-  background: repeating-linear-gradient(0deg, #b1c6df 0 1px, #eaf4ff 1px 3px);
+  background: repeating-linear-gradient(0deg, #b8b1df 0 1px, #edeaff 1px 3px);
   transform: translateZ(-1px);
 }
 .basePage {
@@ -57,15 +57,15 @@
   overflow: hidden;
   padding: clamp(8px, 1.2vw, 14px);
   border: 1px solid #fff;
-  color: #142b50;
+  color: #231b49;
 }
 .leftFace {
   border-radius: 9px 0 0 9px;
-  background: linear-gradient(90deg,#fafcff 0%,#eff6ff 86%,#cbddf2 100%);
+  background: linear-gradient(90deg,#fbfaff 0%,#f2efff 86%,#d1cbf2 100%);
 }
 .rightFace {
   border-radius: 0 9px 9px 0;
-  background: linear-gradient(90deg,#cbdff4 0%,#f2f8ff 12%,#fafcff 100%);
+  background: linear-gradient(90deg,#d1cbf4 0%,#f4f2ff 12%,#fbfaff 100%);
 }
 .pageMasthead {
   display: flex;
@@ -74,12 +74,12 @@
   font-size: clamp(6px, .66vw, 9px);
   font-weight: 750;
   letter-spacing: .035em;
-  border-bottom: 1px solid #a9c1de;
+  border-bottom: 1px solid #b2a9de;
   padding-bottom: 4px;
   white-space: nowrap;
 }
 .pageCategory {
-  color: #1c56a9;
+  color: #3a269f;
   font-size: clamp(7px, .65vw, 9px);
   font-weight: 750;
 }
@@ -108,10 +108,10 @@
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  border: 1px solid #b5cee8;
+  border: 1px solid #bdb5e8;
   border-radius: 5px;
   overflow: hidden;
-  background: #d1e4fa;
+  background: #d8d1fa;
 }
 .artwork { object-fit: cover; object-position: top center; }
 .imageCaption {
@@ -126,14 +126,14 @@
   display: block;
   height: 2px;
   border-radius: 2px;
-  background: #adc6e1;
+  background: #b5ade1;
 }
 .pageRules i:nth-child(2) { width: 82%; }
 .pageRules i:nth-child(3) { width: 61%; }
 .pageNumber {
   font-size: 8px;
   font-weight: 700;
-  color: #315b91;
+  color: #45388a;
   line-height: 1;
 }
 .rightFace .pageNumber { text-align: right; }
@@ -143,7 +143,7 @@
   position: absolute;
   inset: 0 auto 0 50%;
   width: 2px;
-  background: #829fbe;
+  background: #8e86ba;
   z-index: 4;
   transform: translateX(-50%);
   pointer-events: none;
@@ -190,7 +190,7 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #174b9e;
+  color: #342095;
   font-size: 12px;
   font-weight: 750;
   text-decoration: none;
@@ -204,18 +204,18 @@
   width: 36px;
   border-radius: 50%;
   border: 1px solid #ffffffd9;
-  background: #f7fbffbd;
-  color: #184b9d;
+  background: #f8f7ffbd;
+  color: #352194;
   cursor: pointer;
   transition: background .2s, transform .2s;
   touch-action: manipulation;
 }
-.buttons button:last-child { background: #0848e7; color: white; border-color: transparent; }
+.buttons button:last-child { background: #3c18d7; color: white; border-color: transparent; }
 .buttons button[aria-disabled="true"] { cursor: default; }
-.buttons button:focus-visible, .guideLink:focus-visible { outline: 2px solid #174b9e; outline-offset: 3px; }
+.buttons button:focus-visible, .guideLink:focus-visible { outline: 2px solid #342095; outline-offset: 3px; }
 @media (hover:hover) {
   .buttons button:hover { transform: translateY(-2px); background: white; }
-  .buttons button:last-child:hover { background: #063ab8; }
+  .buttons button:last-child:hover { background: #2f12ac; }
 }
 @keyframes journalFloat {
   0%, 100% { transform: translateY(0) rotateX(10deg) rotateZ(-2deg); }

@@ -116,14 +116,14 @@ function SeoScene() {
             <path d="M70 402L212 365L232 342L255 377L285 266L316 390L337 334L360 331L448 315"
               pathLength="1" stroke="white" strokeWidth="13"/>
             <path d="M70 402L212 365L232 342L255 377L285 266L316 390L337 334L360 331L448 315"
-              pathLength="1" stroke="#0756ff" strokeWidth="8"/>
+              pathLength="1" stroke="#3f18ee" strokeWidth="8"/>
             <circle cx="70" cy="402" r="10" fill="#0af" stroke="white" strokeWidth="4"/>
           </svg>
           <div className={m.radar}><i/><i/><i/></div>
           <Image className={m.pin} src="/local/pin.webp" alt="Blue glass WebPulse location pin" width={422} height={606} priority unoptimized/>
           <Image className={m.shop} src="/local/cafe.webp" alt="Miniature coffee shop illustrating a local search result" width={626} height={605} priority unoptimized/>
           <span className={m.query}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0647ed" strokeWidth="2.5">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5144c9" strokeWidth="2.5">
               <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
             </svg>
             Coffee near me

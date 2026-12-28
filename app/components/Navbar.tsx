@@ -45,7 +45,7 @@ function PulseLogo({
         >
           <path
             d="M2,14 L10,14 L13,4 L16.5,24 L19,10 L22,19 L25,14 L44,14"
-            stroke="#3b82f6"
+            stroke="#8278f6"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -70,7 +70,7 @@ function PulseLogo({
         >
           <path
             d="M2,14 L10,14 L13,4 L16.5,24 L19,10 L22,19 L25,14 L44,14"
-            stroke="#3b82f6"
+            stroke="#8278f6"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -81,7 +81,7 @@ function PulseLogo({
         <span className="text-[1.08rem] font-black tracking-[-0.015em] text-wp-ink">
           WebPulse
         </span>
-        <span className="rounded-full border border-wp-line/35 bg-[#3b82f6]/10 px-2 py-[2px] text-[0.52rem] font-bold uppercase tracking-[0.16em] text-wp-accent transition-all duration-300 group-hover:border-wp-line/60 group-hover:bg-[#3b82f6]/20 group-hover:text-wp-accent">
+        <span className="rounded-full border border-wp-line/35 bg-[#8278f6]/10 px-2 py-[2px] text-[0.52rem] font-bold uppercase tracking-[0.16em] text-wp-accent transition-all duration-300 group-hover:border-wp-line/60 group-hover:bg-[#8278f6]/20 group-hover:text-wp-accent">
           Studio
         </span>
       </span>
@@ -145,7 +145,7 @@ export default function Navbar() {
                 className="text-wp-muted hover:text-wp-accent text-sm font-medium transition-colors duration-200 relative group cursor-pointer whitespace-nowrap"
               >
                 {link.label}
-                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-[#3b82f6] transition-all duration-200 group-hover:w-full" />
+                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-[#8278f6] transition-all duration-200 group-hover:w-full" />
               </Link>
             ))}
           </nav>
@@ -155,7 +155,7 @@ export default function Navbar() {
             <motion.button
               type="button"
               onClick={openCalendly}
-              className="inline-flex items-center gap-2 whitespace-nowrap bg-[#1d4ed8] hover:bg-[#1e40af] text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 shadow-lg shadow-blue-500/20 cursor-pointer"
+              className="inline-flex items-center gap-2 whitespace-nowrap bg-[#5144c9] hover:bg-[#4335aa] text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 shadow-lg shadow-indigo-500/20 cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
             >
@@ -232,7 +232,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="mt-4 bg-[#1d4ed8] hover:bg-[#1e40af] text-white px-5 py-3 rounded-full font-semibold text-sm cursor-pointer"
+                className="mt-4 bg-[#5144c9] hover:bg-[#4335aa] text-white px-5 py-3 rounded-full font-semibold text-sm cursor-pointer"
               >
                 Book Strategy Call
               </motion.button>

@@ -32,7 +32,7 @@ export default function OgImage() {
             height: 600,
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(59,130,246,0.35), transparent 65%)",
+              "radial-gradient(circle, rgba(130,120,246,0.35), transparent 65%)",
           }}
         />
         {/* Cyan glow right */}
@@ -45,7 +45,7 @@ export default function OgImage() {
             height: 480,
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(6,182,212,0.22), transparent 65%)",
+              "radial-gradient(circle, rgba(37,20,198,0.22), transparent 65%)",
           }}
         />
         {/* Bottom glow */}
@@ -58,7 +58,7 @@ export default function OgImage() {
             height: 400,
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(59,130,246,0.15), transparent 65%)",
+              "radial-gradient(circle, rgba(130,120,246,0.15), transparent 65%)",
           }}
         />
 
@@ -76,8 +76,8 @@ export default function OgImage() {
               width: 10,
               height: 10,
               borderRadius: "50%",
-              background: "#3b82f6",
-              boxShadow: "0 0 20px rgba(59,130,246,0.8)",
+              background: "#8278f6",
+              boxShadow: "0 0 20px rgba(130,120,246,0.8)",
             }}
           />
           <span
@@ -94,11 +94,11 @@ export default function OgImage() {
             style={{
               padding: "3px 10px",
               borderRadius: 20,
-              border: "1px solid rgba(96,165,250,0.35)",
-              background: "rgba(59,130,246,0.12)",
+              border: "1px solid rgba(176,181,255,0.35)",
+              background: "rgba(130,120,246,0.12)",
               fontSize: 11,
               fontWeight: 700,
-              color: "#bfdbfe",
+              color: "#c9bffe",
               letterSpacing: "0.16em",
               textTransform: "uppercase",
             }}
@@ -127,7 +127,7 @@ export default function OgImage() {
             textAlign: "center",
             lineHeight: 1.1,
             marginBottom: 28,
-            color: "#3b82f6",
+            color: "#8278f6",
           }}
         >
           Serving Businesses Worldwide
@@ -180,7 +180,7 @@ export default function OgImage() {
                 style={{
                   fontSize: 26,
                   fontWeight: 900,
-                  color: "#3b82f6",
+                  color: "#8278f6",
                   lineHeight: 1,
                 }}
               >

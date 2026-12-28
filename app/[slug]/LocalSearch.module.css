@@ -15,33 +15,33 @@
   transform:scale(1.23,1.44);
   mask-image: linear-gradient(90deg, transparent, black 32%);
 }
-.route { filter:drop-shadow(0 2px 4px #008cff88); }
+.route { filter:drop-shadow(0 2px 4px #3112ed88); }
 .pin, .shop, .radar, .query { position:absolute; left:56%; translate:-50% 0; }
 .pin, .shop {
   height:auto;
   transform-origin:50% 100%;
-  filter:drop-shadow(0 8px 9px #123f8538);
+  filter:drop-shadow(0 8px 9px #2b1a7d38);
 }
 .pin { bottom:37%; width:22%; opacity:0; }
-.shop { bottom:32%; width:31%; filter:brightness(.84) saturate(1.1) drop-shadow(0 8px 9px #123f8538); }
+.shop { bottom:32%; width:31%; filter:brightness(.84) saturate(1.1) drop-shadow(0 8px 9px #2b1a7d38); }
 .radar { top:63%; width:54%; aspect-ratio:3; translate:-50% -50%; }
 .radar i {
   position:absolute; inset:0; border-radius:50%; border:2px solid #ebffff;
-  box-shadow:0 0 8px #00eaff, inset 0 0 8px #00c3ff;
+  box-shadow:0 0 8px #00eaff, inset 0 0 8px #2912ed;
   opacity:0;
 }
 .query {
   top:6%; display:flex; align-items:center; gap:1.3cqw; white-space:nowrap;
   padding:1.1cqw 2.4cqw; border-radius:50px; font-size:clamp(13px,2.55cqw,22px);
-  font-weight:650; color:var(--wp-ink); border:1px solid #486c9d;
-  background:linear-gradient(#172a44,#111d32);
-  box-shadow:0 6px 16px #0005,inset 0 0 10px #3987ff30;
+  font-weight:650; color:var(--wp-ink); border:1px solid #5a4e97;
+  background:linear-gradient(#242047,#16142b);
+  box-shadow:0 6px 16px #0005,inset 0 0 10px #8c87ff30;
 }
 .query svg { stroke: var(--wp-accent); width:3cqw; min-width:14px; height:auto; }
 .replay {
   position:absolute; bottom:4%; left:4%; width:44px; height:44px;
-  display:grid; place-items:center; color:var(--wp-accent); background:#111d32e6;
-  border-radius:50%; border:1px solid #486c9d; cursor:pointer;
+  display:grid; place-items:center; color:var(--wp-accent); background:#16142be6;
+  border-radius:50%; border:1px solid #5a4e97; cursor:pointer;
 }
 .replay svg { width:20px; height:20px; }
 @media(max-width:900px) {

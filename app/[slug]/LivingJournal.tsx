@@ -16,13 +16,13 @@ const sizes = "(max-width: 720px) 140px, 230px";
 
 function Blueprint({ id }: { id: string }) {
   return <svg viewBox="0 0 150 76" fill="none" className={s.blueprint} aria-hidden="true">
-    <path d="M4 17H146M4 38H146M4 59H146M27 4V72M52 4V72M77 4V72M102 4V72M127 4V72" stroke="#b6cce6" strokeWidth=".6" strokeDasharray="2 3"/>
-    <g className={s.drawing} stroke="#2266cc" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 17H146M4 38H146M4 59H146M27 4V72M52 4V72M77 4V72M102 4V72M127 4V72" stroke="#beb6e6" strokeWidth=".6" strokeDasharray="2 3"/>
+    <g className={s.drawing} stroke="#472ec0" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
       <path pathLength="100" d="M11 9H139V67H11V9ZM11 18H139M16 13h2m3 0h2m3 0h2M19 26H67V48H19V26ZM19 55h48M19 61h32"/>
       {id === "local-seo" ? <><path pathLength="100" d="M82 30h45m-45 8h32m-32 8h39m-39 8h26"/><circle cx="124" cy="26" r="4"/></> : id === "website-maintenance" ? <path pathLength="100" d="M79 43h12l6-12 8 26 7-15h17M81 61h46"/> : <><path pathLength="100" d="M81 27H131V51H81V27ZM81 27l50 24m0-24L81 51M81 58h28"/><path pathLength="100" d="M119 61h12"/></>}
     </g>
-    <rect x="19" y="26" width="48" height="22" rx="2" fill="#a8cafa" fillOpacity=".3" className={s.drawingFill}/>
-    <path d="M5 5h7M5 5v7M145 71h-7m7 0v-7" stroke="#4a8bea" strokeWidth="1.5" strokeLinecap="round"/>
+    <rect x="19" y="26" width="48" height="22" rx="2" fill="#b6a8fa" fillOpacity=".3" className={s.drawingFill}/>
+    <path d="M5 5h7M5 5v7M145 71h-7m7 0v-7" stroke="#6c55df" strokeWidth="1.5" strokeLinecap="round"/>
   </svg>;
 }
 

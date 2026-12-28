@@ -27,7 +27,7 @@ const questions = [
   ["Ready to send your brief?","Review your answers before sending them to our team."],
 ];
 const tips = ["Let’s find the right solution together.","Every business is different.","You can always change your package later.","No pressure — we’ll work with you on scope.","We’ll confirm delivery dates together.","A few sentences are plenty.","Nice to meet you!","Your email is only used to respond to your enquiry.","Prefer email? That’s completely fine.","Everything stays private until you submit."];
-const primary="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-wp-action px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wp-accent disabled:opacity-50";
+const primary="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-wp-action px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wp-accent disabled:opacity-50";
 const secondary="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-wp-line bg-wp-surface/70 px-5 py-3 text-sm font-bold text-wp-accent hover:bg-wp-raised focus-visible:outline-2 focus-visible:outline-wp-accent disabled:opacity-40";
 const inputClass="w-full min-w-0 rounded-xl border border-wp-line bg-wp-page/65 px-4 py-4 text-base text-wp-ink placeholder:text-wp-muted outline-none focus:border-wp-accent focus:ring-2 focus:ring-wp-accent/30";
 const ease=[.22,1,.36,1] as const;
@@ -143,7 +143,7 @@ export default function Contact(){
             <span className="shrink-0 text-xs font-medium tabular-nums text-wp-muted">{status==="success"?"Complete":`Question ${step+1} of ${questions.length}`}</span>
           </div>
           <div className="wp-aurora-glass relative">
-            <div className="absolute inset-x-0 top-0 h-[2px] overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Project enquiry progress" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={status==="success"?questions.length:step+1}><motion.div initial={false} animate={{scaleX:(step+1)/questions.length}} transition={{duration:reduced?0:.4,ease}} className="h-full origin-left rounded-full bg-gradient-to-r from-[#7069ff] to-[#a9c7ff]"/></div>
+            <div className="absolute inset-x-0 top-0 h-[2px] overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Project enquiry progress" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={status==="success"?questions.length:step+1}><motion.div initial={false} animate={{scaleX:(step+1)/questions.length}} transition={{duration:reduced?0:.4,ease}} className="h-full origin-left rounded-full bg-gradient-to-r from-[#7069ff] to-[#b0b5ff]"/></div>
             <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-6 sm:px-10 sm:pt-9 lg:px-14">
               <span className="text-xs font-medium uppercase tracking-[.15em] text-wp-muted">Project brief</span>
               {selected&&selected.value!=="Not sure"?<span className="text-sm text-wp-muted">{fields.plan} · <span className="font-semibold text-white"><PriceText text={selected.price} animate/></span></span>:<span className="text-xs text-wp-muted">No obligation</span>}

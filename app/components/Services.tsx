@@ -32,8 +32,8 @@ const services: Service[] = [
       "Clear call paths that increase enquiries",
       "Conversion focused page architecture",
     ],
-    accent: "#3b82f6",
-    glow: "rgba(59,130,246,0.24)",
+    accent: "#8278f6",
+    glow: "rgba(130,120,246,0.24)",
     span: 2,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -53,8 +53,8 @@ const services: Service[] = [
       "Fast touch-first interactions",
       "No broken layouts on new devices",
     ],
-    accent: "#06b6d4",
-    glow: "rgba(6,182,212,0.24)",
+    accent: "#2514c6",
+    glow: "rgba(37,20,198,0.24)",
     span: 1,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -95,8 +95,8 @@ const services: Service[] = [
       "Calendar and CRM integration",
       "Less manual admin every week",
     ],
-    accent: "#0ea5e9",
-    glow: "rgba(14,165,233,0.24)",
+    accent: "#341dda",
+    glow: "rgba(52,29,218,0.24)",
     span: 2,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -137,8 +137,8 @@ const services: Service[] = [
       "Accurate local citation footprint",
       "Higher intent traffic from nearby",
     ],
-    accent: "#6366f1",
-    glow: "rgba(99,102,241,0.24)",
+    accent: "#8a6de7",
+    glow: "rgba(138,109,231,0.24)",
     span: 2,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -181,8 +181,8 @@ export default function Services(){
  <div className="relative isolate mx-auto max-w-[1440px] overflow-hidden wp-section-frame bg-wp-raised p-5 sm:p-9 lg:p-12">
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
  <div className="absolute inset-0 bg-gradient-to-br from-wp-surface via-wp-raised to-wp-raised"/>
- <motion.div animate={reduced?{}:{rotate:[-24,-16,-24],y:[0,-18,0]}} transition={{duration:12,repeat:Infinity,ease:"easeInOut"}} className="absolute left-[35%] top-[24%] h-[420px] w-[420px] rounded-full border-[76px] border-[#2375f5] shadow-[inset_12px_18px_30px_#063c9d,20px_35px_65px_#2b64b36b] sm:h-[560px] sm:w-[560px] sm:border-[105px]" style={{background:"transparent",borderTopColor:"#78c7ff",borderRightColor:"#0752d5",borderBottomColor:"#123c9b"}}/>
- <motion.div animate={reduced?{}:{rotate:[-32,-27,-32],y:[0,12,0]}} transition={{duration:10,repeat:Infinity,ease:"easeInOut"}} className="absolute -right-[8%] top-[36%] h-[260px] w-[60%] rounded-[60px] border border-wp-line/80 bg-gradient-to-br from-wp-surface via-wp-raised to-[#2478ef] shadow-[0_30px_60px_#3469b86b]" style={{backgroundImage:"repeating-linear-gradient(90deg,#ffffff60 0px,#ffffff60 3px,transparent 4px,transparent 17px),linear-gradient(145deg,#fff,#a9d8ff,#2678f0)"}}/>
+ <motion.div animate={reduced?{}:{rotate:[-24,-16,-24],y:[0,-18,0]}} transition={{duration:12,repeat:Infinity,ease:"easeInOut"}} className="absolute left-[35%] top-[24%] h-[420px] w-[420px] rounded-full border-[76px] border-[#5132e6] shadow-[inset_12px_18px_30px_#281192,20px_35px_65px_#4835a96b] sm:h-[560px] sm:w-[560px] sm:border-[105px]" style={{background:"transparent",borderTopColor:"#9181f6",borderRightColor:"#3515c7",borderBottomColor:"#311c91"}}/>
+ <motion.div animate={reduced?{}:{rotate:[-32,-27,-32],y:[0,12,0]}} transition={{duration:10,repeat:Infinity,ease:"easeInOut"}} className="absolute -right-[8%] top-[36%] h-[260px] w-[60%] rounded-[60px] border border-wp-line/80 bg-gradient-to-br from-wp-surface via-wp-raised to-[#4f32e1] shadow-[0_30px_60px_#503daf6b]" style={{backgroundImage:"repeating-linear-gradient(90deg,#ffffff60 0px,#ffffff60 3px,transparent 4px,transparent 17px),linear-gradient(145deg,#fff,#b5a9ff,#5134e2)"}}/>
  <div className="absolute -bottom-28 -left-20 h-72 w-[70%] -rotate-12 rounded-[90px] bg-gradient-to-br from-wp-surface to-wp-raised shadow-2xl"/>
  </div>
  <header className="relative mb-8 grid items-center gap-3 lg:grid-cols-[1fr_190px]">
@@ -201,11 +201,11 @@ export default function Services(){
  <ul className="mt-5 space-y-2 text-sm font-medium text-wp-ink">{service.outcomes.map(item=><li key={item} className="flex gap-2"><span className="text-wp-accent">✓</span>{item}</li>)}</ul>
  <div className="mt-auto pt-8"><div className="flex items-end justify-between"><span className="text-5xl font-light tracking-tighter">{service.step}<span className="text-xl text-wp-muted"> / 06</span></span><span className="h-10 w-10 text-wp-accent">{service.icon}</span></div></div>
  </motion.div></AnimatePresence>
- <div aria-hidden="true" className="mt-3 h-2 overflow-hidden rounded-full bg-wp-surface/70"><motion.div data-service-countdown className="h-full w-full origin-left rounded-full bg-blue-700" style={{scaleX:progress}}/></div>
- <div className="mt-5 flex justify-between border-t border-slate-800/50 pt-4"><button type="button" aria-label="Previous service" onClick={()=>setSelected(v=>(v+5)%6)} className="rounded-full bg-wp-surface/70 px-4 py-2 hover:bg-wp-surface">←</button><button type="button" aria-label={paused?"Resume automatic rotation":"Pause automatic rotation"} aria-pressed={paused} onClick={()=>setPaused(v=>!v)} className="rounded-full bg-wp-surface/70 px-4 py-2 text-sm hover:bg-wp-surface">{paused?"▶":"Ⅱ"}</button><button type="button" aria-label="Next service" onClick={()=>setSelected(v=>(v+1)%6)} className="rounded-full bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">→</button></div>
+ <div aria-hidden="true" className="mt-3 h-2 overflow-hidden rounded-full bg-wp-surface/70"><motion.div data-service-countdown className="h-full w-full origin-left rounded-full bg-indigo-700" style={{scaleX:progress}}/></div>
+ <div className="mt-5 flex justify-between border-t border-slate-800/50 pt-4"><button type="button" aria-label="Previous service" onClick={()=>setSelected(v=>(v+5)%6)} className="rounded-full bg-wp-surface/70 px-4 py-2 hover:bg-wp-surface">←</button><button type="button" aria-label={paused?"Resume automatic rotation":"Pause automatic rotation"} aria-pressed={paused} onClick={()=>setPaused(v=>!v)} className="rounded-full bg-wp-surface/70 px-4 py-2 text-sm hover:bg-wp-surface">{paused?"▶":"Ⅱ"}</button><button type="button" aria-label="Next service" onClick={()=>setSelected(v=>(v+1)%6)} className="rounded-full bg-indigo-700 px-4 py-2 text-white hover:bg-indigo-800">→</button></div>
  </div>
  <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-1">
- {[services[(selected+1)%6],services[(selected+2)%6]].map((item,i)=><motion.button key={i} type="button" onClick={()=>setSelected(Number(item.step)-1)} className={`group flex min-h-[190px] flex-col rounded-[22px] border border-wp-line/70 p-5 text-left backdrop-blur-xl transition-colors sm:p-6 ${i===0?"bg-wp-page text-white hover:bg-[#172b4d]":"bg-wp-surface/80 text-wp-ink hover:bg-wp-surface"}`}><motion.div key={item.step} initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.4}} className="flex flex-1 flex-col"><div className="flex items-center justify-between"><span className="text-xs font-medium opacity-80">{item.category}</span><span className="flex h-9 w-9 items-center justify-center rounded-full border border-current text-sm">{item.step}</span></div><div className="mt-4 flex items-center gap-2"><span className="h-6 w-6 shrink-0">{item.icon}</span><h3 className="text-xl font-semibold tracking-tight underline decoration-1 underline-offset-4">{item.title}</h3></div><p className="mt-4 text-xs leading-relaxed opacity-80">{item.description}</p><span className="mt-auto self-end pt-3 text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></motion.div></motion.button>)}
+ {[services[(selected+1)%6],services[(selected+2)%6]].map((item,i)=><motion.button key={i} type="button" onClick={()=>setSelected(Number(item.step)-1)} className={`group flex min-h-[190px] flex-col rounded-[22px] border border-wp-line/70 p-5 text-left backdrop-blur-xl transition-colors sm:p-6 ${i===0?"bg-wp-page text-white hover:bg-[#241d47]":"bg-wp-surface/80 text-wp-ink hover:bg-wp-surface"}`}><motion.div key={item.step} initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.4}} className="flex flex-1 flex-col"><div className="flex items-center justify-between"><span className="text-xs font-medium opacity-80">{item.category}</span><span className="flex h-9 w-9 items-center justify-center rounded-full border border-current text-sm">{item.step}</span></div><div className="mt-4 flex items-center gap-2"><span className="h-6 w-6 shrink-0">{item.icon}</span><h3 className="text-xl font-semibold tracking-tight underline decoration-1 underline-offset-4">{item.title}</h3></div><p className="mt-4 text-xs leading-relaxed opacity-80">{item.description}</p><span className="mt-auto self-end pt-3 text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></motion.div></motion.button>)}
  </div>
  </div>
  <p className="relative mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-wp-muted">Your website is not just a brochure. It should be your hardest working sales asset, running every day to attract, qualify and convert higher-value customers.</p>

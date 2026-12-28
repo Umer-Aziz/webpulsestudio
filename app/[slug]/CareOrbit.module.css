@@ -10,7 +10,7 @@
   position: relative;
   /* A quiet glow behind the sapphire crystal. */
   aspect-ratio: 1.24;
-  background: radial-gradient(ellipse closest-side, #3987ff30, transparent);
+  background: radial-gradient(ellipse closest-side, #8c87ff30, transparent);
 }
 .crystal {
   position: absolute;
@@ -32,7 +32,7 @@
   width: 49%;
   left: 25.5%;
   top: 38%;
-  filter: drop-shadow(0 0 3px #00eaff) drop-shadow(0 0 7px #009dff);
+  filter: drop-shadow(0 0 3px #00eaff) drop-shadow(0 0 7px #2f12ed);
 }
 .signal { stroke-dasharray: 8 92; filter: drop-shadow(0 0 4px white); }
 /* Cut the upper shield silhouette out of the entire moving layer. The cut
@@ -56,7 +56,7 @@
   content: "";
   border: 2px solid #efffff;
   border-radius: 50%;
-  box-shadow: 0 1px 2px #3479de, 0 0 8px #19dfff, inset 0 0 4px #4dcfff;
+  box-shadow: 0 1px 2px #5940d2, 0 0 8px #3b29ef, inset 0 0 4px #6b59f3;
   pointer-events: none;
 }
 .node {
@@ -67,13 +67,13 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #9de7ff;
-  border: 1px solid #4b84bd;
+  color: #a89dff;
+  border: 1px solid #6253b5;
   cursor: pointer;
   touch-action: manipulation;
   background:
-    radial-gradient(ellipse at 25% 15%, #3b6490, transparent 60%),#142c4b;
-  box-shadow: inset 0 0 12px #4088ff44,0 0 12px #249dff40;
+    radial-gradient(ellipse at 25% 15%, #4c418a, transparent 60%),#28204a;
+  box-shadow: inset 0 0 12px #6a4df244,0 0 12px #4e33f040;
   transition: box-shadow .25s;
 }
 .node:nth-child(1) { left: 8%; top: 22.87%; }
@@ -89,7 +89,7 @@
 }
 .node[aria-pressed="true"] svg { transform: rotate(14deg) scale(1.08); }
 .node[aria-pressed="true"] {
-  box-shadow: inset 0 0 12px #76baff, 0 0 0 2px #357eff, 0 0 24px #28caff;
+  box-shadow: inset 0 0 12px #9280f5, 0 0 0 2px #6243f1, 0 0 24px #4b37f0;
 }
 .tip {
   max-width: 54ch;
@@ -120,9 +120,9 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: #111d32e6;
+      background: #16142be6;
       color: var(--wp-accent);
-      border: 1px solid #486c9d;
+      border: 1px solid #5a4e97;
       cursor: pointer;
     }
     /* Both the light and buttons follow the tilted ring in its local coordinates. */
@@ -146,7 +146,7 @@
       height: 7px;
       border-radius: 50%;
       background: white;
-      box-shadow: 0 0 5px 2px cyan, 0 0 14px 4px #009dff;
+      box-shadow: 0 0 5px 2px cyan, 0 0 14px 4px #2f12ed;
       pointer-events: none;
       z-index: -1;
       animation: circuit 6s linear infinite;
