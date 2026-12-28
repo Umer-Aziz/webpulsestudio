@@ -1,11 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import { useCurrency } from "./CurrencyProvider";
 import { openCalendly } from "@/app/lib/calendly";
-import s from "./QuoteReceipt.module.css";
 
 const benefits = [
   "Monthly security scans and hardening",
@@ -16,13 +14,7 @@ const benefits = [
   "Minor content edits",
 ];
 
-const pulse = "M0 39H120 Q126 39 130 29 T143 42 L149 52 160 5 171 73 180 34 Q184 27 190 39 H440";
-
-function Amount({ text }: { text: string }) {
-  return <span className={s.amount}><span key={text}>{text}</span></span>;
-}
-
-export default function QuoteReceipt({ plans, selected, select, care, setCare, founding: controlledFounding, setFounding: onFounding }: {
+export default function QuoteReceipt({ plans, selected, care, setCare, founding: controlledFounding, setFounding: onFounding }: {
   plans: { name: string; price: string }[];
   selected: number;
   select: (index: number) => void;
@@ -34,9 +26,6 @@ export default function QuoteReceipt({ plans, selected, select, care, setCare, f
   const [localFounding, setLocalFounding] = useState(false);
   const founding = controlledFounding ?? localFounding;
   const setFounding = onFounding ?? setLocalFounding;
-  const region = useRef<HTMLElement>(null);
-  const printed = useInView(region, { once: true, amount: "some" });
-  const reduced = useReducedMotion();
   const { currency, rates } = useCurrency();
   const plan = plans[selected];
   const gbp = Number(plan.price.replace(/[£,]/g, ""));
@@ -56,60 +45,31 @@ export default function QuoteReceipt({ plans, selected, select, care, setCare, f
   const query = { quote: plan.name, founding: founding ? "1" : "0", care: care ? "1" : "0" };
 
   return (
-    <section ref={region} id="testimonials" className={s.wrap} aria-labelledby="pricing-configurator-title">
-      <div className={s.form}>
-        <p className={s.eyebrow}>01　 /　 WebPulse Studio</p>
-        <h2 id="pricing-configurator-title">Build your quote</h2>
-        <label className={s.plan}>Website package
-          <select value={selected} onChange={e => select(Number(e.target.value))}>
-            {plans.map((item, i) => <option key={item.name} value={i}>{item.name}</option>)}
-          </select>
-        </label>
-        <label className={s.option}>
-          <input type="checkbox" checked={founding} onChange={e => setFounding(e.target.checked)} />
-          <span><strong>Founding client discount</strong>
-            20% off for an honest review after launch.
-            <small>Limited places · Priority build if approved.</small>
-          </span>
-        </label>
-        <div id="care-plan" className={s.care}>
-          <label className={s.option}>
-            <input type="checkbox" checked={care} onChange={e => setCare(e.target.checked)} />
-            <span><strong>Website care · {monthly}/mo</strong>
-              Daily backups, updates and support.
-              <small>Cancel with 30 days’ written notice.</small>
-            </span>
-          </label>
-          <details>
-            <summary>See all 6 benefits</summary>
-            <ul>{benefits.map(item => <li key={item}>{item}</li>)}</ul>
-            <button type="button" onClick={openCalendly}>Book standalone care ↗</button>
-          </details>
-        </div>
-        <div className={s.actions}>
-          <Link href={{ pathname: "/contact", query, hash: "project-enquiry" }}>Request quote ↗</Link>
-          <button type="button" onClick={openCalendly}>Book strategy call ↗</button>
-        </div>
-      </div>
-      <div className={s.desk} onPointerMove={e => {
-        if (reduced || e.pointerType !== "mouse") return;
-        const rect = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty("--tilt", ((e.clientX - rect.left) / rect.width - .5) * 8 + "deg");
-      }} onPointerLeave={e => e.currentTarget.style.removeProperty("--tilt")}>
-        <div className={s.shadow} data-printed={printed}>
-          <div className={s.paper}>
-            <svg viewBox="0 0 440 78" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" aria-hidden="true">
-              <path d={pulse} /><path d={pulse} className={s.glint} pathLength="100" />
-            </svg>
-            <div className={s.print} aria-live="polite" aria-atomic="true">
-              <h3>WEBPULSE　 /　 ESTIMATE</h3>
-              <div>{plan.name} build <Amount text={money(base)} /></div>
-              <div>Founding offer <Amount text={founding ? "−" + money(base - total) : "—"} /></div>
-              <div className={s.total}>One-time total <Amount text={money(total)} /></div>
-              <div>Monthly care <Amount text={care ? monthly + "/mo" : "—"} /></div>
-              <p>{local === "GBP" ? "Illustrative quote" : "Approximate conversion · Billed in GBP"}</p>
+    <section id="testimonials" className="mt-7 scroll-mt-28 border-t border-white/15 pt-6" aria-labelledby="pricing-configurator-title">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-12">
+        <div>
+          <h2 id="pricing-configurator-title" className="text-xl font-medium tracking-tight">Personalise your quote</h2>
+          <div className="mt-4 divide-y divide-white/10">
+            <label className="flex cursor-pointer items-start gap-3 py-3">
+              <input type="checkbox" checked={founding} onChange={e=>setFounding(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#8c87ff]"/>
+              <span><strong className="block text-sm font-medium">Founding client discount · 20%</strong><span className="mt-1 block text-xs leading-relaxed text-wp-muted">For an honest review after launch. Limited places · Priority build if approved.</span></span>
+            </label>
+            <div id="care-plan" className="scroll-mt-28 py-3">
+              <label className="flex cursor-pointer items-start gap-3">
+                <input type="checkbox" checked={care} onChange={e=>setCare(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#8c87ff]"/>
+                <span><strong className="block text-sm font-medium">Website care · {monthly}/mo</strong><span className="mt-1 block text-xs leading-relaxed text-wp-muted">Daily backups, updates and support. Cancel with 30 days’ written notice.</span></span>
+              </label>
+              <details className="ml-8 mt-2 text-xs text-wp-muted"><summary className="cursor-pointer text-wp-accent">See all 6 benefits</summary><ul className="mt-3 list-disc space-y-1 pl-4">{benefits.map(item=><li key={item}>{item}</li>)}</ul><button type="button" onClick={openCalendly} className="mt-3 text-wp-accent underline">Book standalone care ↗</button></details>
             </div>
           </div>
+        </div>
+        <div className="min-w-0 lg:border-l lg:border-white/10 lg:pl-10" aria-live="polite" aria-atomic="true">
+          <p className="text-sm text-wp-muted">Estimated one-time investment</p>
+          <p key={total} className="wp-currency-value mt-2 text-[clamp(2.7rem,5vw,4.4rem)] font-medium leading-none tracking-[-.05em] text-white">{money(total)}</p>
+          <p className="mt-3 text-sm text-wp-muted">{plan.name} build · {founding?"Includes "+money(discount)+" conditional discount":"Base price "+money(base)}</p>
+          {care&&<p className="mt-2 text-sm text-wp-accent">+ {monthly}/mo website care</p>}
+          <p className="mt-2 text-xs text-wp-muted">{local==="GBP"?"Illustrative quote · Scope confirmed together":"Approximate conversion · Billed in GBP"}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-3"><Link className="inline-flex min-h-12 items-center justify-center rounded-full bg-wp-action px-6 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wp-accent" href={{pathname:"/contact",query,hash:"project-enquiry"}}>Build my project ↗</Link><button type="button" onClick={openCalendly} className="min-h-11 text-sm text-wp-accent hover:underline">Book a call ↗</button></div>
         </div>
       </div>
     </section>
